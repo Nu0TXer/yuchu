@@ -12,7 +12,7 @@ from zipfile import ZipFile, ZIP_STORED, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGE = ROOT / "dist/index.html"
-RELEASE = ROOT.parent / "交付"
+RELEASE = ROOT.parent / "交付" / "场地精修版"
 
 
 def check(condition, message):
@@ -65,7 +65,7 @@ def check_site():
 
 def project_files():
     top = (".gitignore .gitattributes deploy/pages.yml.example README.md 取景依据.md "
-           "建筑照片索引.md 航拍视频候选.md 验收记录.md requirements.txt package.json "
+           "建筑照片索引.md 航拍复查2023-2024.md 道路与地面复核.md 场地校核.md 航拍视频候选.md 验收记录.md requirements.txt package.json "
            "pnpm-lock.yaml views.json yuhuai.glb yuhuai.blend dist/index.html")
     files = {name: ROOT / name for name in top.split()}
     # Explicit directories, with local QA images and code kept out of dist.
@@ -74,7 +74,7 @@ def project_files():
         "tests": {".cjs", ".py", ".json"},
         "renders": {".png", ".jpg", ".json", ".html"},
         "previews": {".png"},
-        "comparisons": {".json", ".png", ".jpg"},
+        "comparisons": {".json", ".png", ".jpg", ".html"},
         "inspection": {".json", ".html", ".jpg", ".png", ".glb"},
     }
     for folder, allowed in rules.items():
@@ -103,6 +103,15 @@ def check_artifacts(files):
     check(len({digest(files["yuhuai.glb"]), geometry["sha256"], blender["glb"], gallery["glb"],
                studies["glb"], browser["modelSha256"], clearance["glb"],
                record("inspection/three/report.json")["fileSha256"]}) == 1, "Model mismatch")
+    site = record("comparisons/site/cameras.json")
+    grade = record("inspection/site_grade.json")
+    check(grade["glb"] == geometry["sha256"] == site["right"]["sha256"], "Stale survey")
+    check(grade["lines"] >= 87 and not grade["failures"], "Unexpected site grade")
+    check(site["left"]["sha256"] == digest(files["inspection/before-site/yuhuai.glb"]), "Previous model")
+    check(len(site["shots"]) == 13 and "comparisons/site/index.html" in files, "Missing site views")
+    check("inspection/profiles.html" in files, "Missing profiles")
+    for frame in site["shots"]:
+        check(digest(files["comparisons/site/" + frame["filename"]]) == frame["sha256"], frame["filename"])
     for rnd, target in [(1, "inspection/mass.glb"), (2, "yuhuai.glb")]:
         comp = record(f"comparisons/round{rnd}/cameras.json")
         check(comp["left"]["sha256"] == digest(files["inspection/baseline/initial.glb"]), "Original model")
@@ -142,7 +151,7 @@ def main():
         return
     files = project_files()
     check_artifacts(files)
-    RELEASE.mkdir(exist_ok=True)
+    RELEASE.mkdir(exist_ok=True, parents=True)
     stand = RELEASE / "聿见_2019校园_离线版.html"
     stand.write_bytes(PAGE.read_bytes())
     check(digest(stand) == digest(PAGE), "Offline file mismatch")

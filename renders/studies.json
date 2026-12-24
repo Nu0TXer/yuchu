@@ -1,5 +1,5 @@
 {
-  "glb": "d86b4ea895ffa0adb981d16d7005edd4f5a924edb32fd5271983846db3cbfbde",
+  "glb": "8aa93b135636ebed118193cb0ae68059651aace095ac2a27fd8d60ef80167dd8",
   "frames": [
     {
       "file": "study-1.png",
@@ -33,11 +33,11 @@
       "height": 1280,
       "mode": 1,
       "lighting": "晴日",
-      "sha256": "97add0508f6342c6d51da13eef7289c10ed93bb268fc5408f967e8663700bf30",
+      "sha256": "c088e266a5252c2eb27a567306e9f09d0c3f4c551df835f3f50b06f8cdb5ebba",
       "rgb": [
-        127.28,
-        122.65,
-        113.37
+        127.03,
+        122.18,
+        113.45
       ],
       "entropy": 6.841
     },
@@ -73,13 +73,13 @@
       "height": 1280,
       "mode": 1,
       "lighting": "晴日",
-      "sha256": "f717d912eedf18800b2659762a10955ba9d799386c9b3f01c1b8c27ff354ec40",
+      "sha256": "39a8dc9694f040bfbe61197f5f40f93531f1b8432b4191cb744fd15f1dabe9c1",
       "rgb": [
-        152.91,
-        179.12,
-        177.15
+        151.5,
+        178.21,
+        176.64
       ],
-      "entropy": 6.366
+      "entropy": 6.441
     },
     {
       "file": "study-3.png",
@@ -113,13 +113,13 @@
       "height": 1280,
       "mode": 1,
       "lighting": "晴日",
-      "sha256": "04504e71276493285733862b9382784b6e9f31d247d9f1b258e2d1949be842ab",
+      "sha256": "a5b288c412741d1ff9526448151e1fff4ab9238178775172511234d9fa86ca9d",
       "rgb": [
-        136.8,
-        152.06,
-        155.04
+        137.1,
+        152.52,
+        155.74
       ],
-      "entropy": 6.97
+      "entropy": 6.961
     },
     {
       "file": "study-4.png",
@@ -153,13 +153,13 @@
       "height": 1280,
       "mode": 1,
       "lighting": "晴日",
-      "sha256": "94f0c3a1a4a7c64a912aaf863dfa391cd3476a63412c8a3fe78d448bef9da2c1",
+      "sha256": "f7478dc09021fbb037961cd9544e076566b52ec7956ecb8d1167ec161ecb83e6",
       "rgb": [
-        125.89,
-        147.55,
-        154.12
+        124.02,
+        146.23,
+        153.13
       ],
-      "entropy": 6.84
+      "entropy": 6.842
     },
     {
       "file": "study-5.png",
@@ -193,13 +193,13 @@
       "height": 1280,
       "mode": 1,
       "lighting": "晴日",
-      "sha256": "73e3dd73f9cc181d2c700c63675f83ab894ee648a06c312a5c14647d2d8e63c0",
+      "sha256": "6b0f1a0cf45a7b9a5aa976a53a6768d5b6c3eda17aa89245c6145ffdf7bf03e3",
       "rgb": [
-        124.98,
-        159.47,
-        144.2
+        123.71,
+        158.56,
+        145.26
       ],
-      "entropy": 6.588
+      "entropy": 6.55
     }
   ]
 }

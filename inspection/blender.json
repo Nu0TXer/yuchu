@@ -1,9 +1,9 @@
 {
   "version": "4.3.2",
-  "glb": "d86b4ea895ffa0adb981d16d7005edd4f5a924edb32fd5271983846db3cbfbde",
-  "blend": "19bca69ca7b0cc139bc27239516a5074d77363f64d8fc016c1724a6e9d554e40",
-  "meshes": 49,
-  "triangles": 161002,
+  "glb": "8aa93b135636ebed118193cb0ae68059651aace095ac2a27fd8d60ef80167dd8",
+  "blend": "15b67584111fadc4e356408677313fa703d756aca58e22b480be9bdc7a9531c3",
+  "meshes": 58,
+  "triangles": 187986,
   "materials": [
     "Bronze and silver",
     "Foliage",
@@ -12,18 +12,18 @@
     "Stone and paving",
     "Window satin blue"
   ],
-  "max_bounds_error": 3.814697265625e-06,
+  "max_bounds_error": 7.62939453125e-06,
   "cameras": [
     {
       "frame": 1,
       "name": "全景",
       "type": "ORTHO",
       "eye": [
-        -102.27298736572266,
-        -79.39046478271484,
+        -104.47298431396484,
+        -88.39046478271484,
         124.80841827392578
       ],
-      "lens_mm_or_ortho_scale": 163.1999969482422
+      "lens_mm_or_ortho_scale": 172.8000030517578
     },
     {
       "frame": 25,
@@ -75,7 +75,7 @@
       "type": "ORTHO",
       "eye": [
         -2.3146700859069824,
-        -9.63272476196289,
+        -10.832725524902344,
         182.2442169189453
       ],
       "lens_mm_or_ortho_scale": 97.5999984741211
@@ -85,8 +85,8 @@
       "name": "食堂与综合楼",
       "type": "ORTHO",
       "eye": [
-        50.05709457397461,
-        -67.30897521972656,
+        51.65709686279297,
+        -73.23897552490234,
         118.55948638916016
       ],
       "lens_mm_or_ortho_scale": 50.0

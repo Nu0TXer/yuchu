@@ -2,6 +2,7 @@
 
 from geometry import *
 import sports
+import sitework
 import geometry
 
 SOUTH = (-pi / 2, pi / 2)
@@ -126,7 +127,7 @@ def gate():
             b(0, y, 0.081, 6.72, 0.039, 0.069, "#808987")
         m.group("Gate - Yuhuai lettering and seal")
         letters(
-            "聿怀初级中学", 0, 4.933, 0.38, 0.92, "#ce2027", step=1.194, width=1.086, relief=0.022
+            "聿怀初级中学", 0, 4.933, 0.38, 0.883, "#ce2027", step=1.181, width=1.045, relief=0.022
         )
         letters(
             "YUHUAI JUNIOR MIDDLE SCHOOL", 0, 4.055, 0.327, 0.31, "#195948", step=0.74, width=0.686
@@ -138,7 +139,7 @@ def stairs(s, front):
     # Glazed half-round D/C landing, open dogleg flights, recessed B/A landings.
     label = ("D" if s < 0 else "C") if front else ("B" if s < 0 else "A")
     m.group("Stair - " + label)
-    X, Z, top = (X_TOWER, Z_TOWER, 16.58) if front else (11.24, CZ, 16.34)
+    X, Z, top = (X_TOWER, Z_TOWER, 17.06) if front else (11.24, CZ, 16.72)
     with m.at(X * s, 0, Z):
         b(-s * 1.391, top / 2, 0, 0.34, top, 4.4, BLUE)
         b(0, top / 2, -2.158, 3.02, top, 0.166, "#4597be")
@@ -241,6 +242,58 @@ def stairs(s, front):
             b(-s * 1.942, F + 0.194, 0.172, 3.83, 0.396, 1.16, BLUE)
 
 
+def west_front():
+    # In the July 2024 high-angle view the two top rows sit in tall shared
+    # recesses. Below them, horizontal sun ledges run across the facade.
+    for x in [-9.94, 9.94]:
+        b(x, F / 2, 3.61, 1.14, F, 0.24, PAPER)
+    for j in range(11):
+        x = (j - 5) * 1.679
+        for k in range(7):
+            y = k * H
+            if k >= 5:
+                pane(x, y + 1.007, 3.519, 1.284, 1.81, role="Wing exterior")
+                b(x, y + 0.066, 3.581, 1.37, 0.233, 0.177, "#7a8c8d")
+            else:
+                pane(x, y + 1.15, 3.52, 1.492, 1.097, role="Wing exterior")
+                if (j + 2 * k) % 4 == 1:
+                    b(x + 0.33, y + 0.333, 3.591, 0.685, 0.401, 0.338, S)
+                    wall(x + 0.33, y + 0.331, 3.775, 0.489, 0.238, "#7e898b")
+    for j in range(12):
+        x = (j - 5.5) * 1.679
+        b(x, 12.294, 3.755, 0.327, 4.563, 0.574, W)
+        b(x, 5.11, 3.664, 0.138, 10.22, 0.354, W)
+    for y in [9.988, 14.364]:
+        b(0, y, 3.762, 18.953, 0.544, 0.588, W)
+    for k in range(5):
+        for y in [1.08, 1.416, 1.76]:
+            b(0, k * H + y, 3.723, 18.55, 0.062, 0.384, "#c6d4d6")
+        b(0, k * H + 0.522, 3.682, 18.55, 0.177, 0.397, "#e4eae9")
+    for dx in [-1, 1]:
+        b(dx * 9.547, F / 2, 3.774, 0.342, F, 0.587, W)
+        for k in range(7):
+            with part("Window - Wing exterior"):
+                wall(dx * 9.931, k * H + 1.193, 3.752, 0.349, 1.28, "#465f67")
+
+
+def west_end():
+    b(0, F / 2, 0.093, 7.16, F, 0.261, I)
+    # Broad recess looking into the end gallery and a much narrower outboard slit.
+    for a, c in [(-3.55, -2.751), (-2.212, 0.621), (2.754, 3.55)]:
+        b((a + c) / 2, F / 2, 0.693, c - a, F, 1.142, W)
+    for a, c in [(-2.751, -2.212), (0.621, 2.754)]:
+        for k in range(7):
+            y = k * H
+            with part("Window - Wing ends"):
+                wall((a + c) / 2, y + 1.131, 0.241, c - a, 1.643, "#475966")
+            b((a + c) / 2, y + 0.24, 0.723, c - a, 0.447, 1.037, "#dce5e9")
+            b((a + c) / 2, y + 0.498, 0.78, c - a, 0.083, 1.14, W)
+            b((a + c) / 2, y + 0.672, 1.165, c - a, 0.041, 0.051, N)
+            if c > 0:
+                b(c - 0.38, y + 1.161, 0.337, 0.186, 1.46, 0.171, "#95a6a8")
+    b(0, F + 0.092, 0.688, 7.154, 0.56, 1.17, W)
+
+
 def wing(s):
     # External classrooms, deep gallery on the forecourt, vertical end fins.
     m.group(("West" if s < 0 else "East") + " - Teaching wing")
@@ -250,6 +303,9 @@ def wing(s):
         for face in (-1, 1):
             with m.at(0, 0, 0, s * face * pi / 2):
                 outside = face == 1
+                if outside and s < 0:
+                    west_front()
+                    continue
                 for j in range(-3, 4):
                     b(3.464 * j, F / 2, 3.557 if outside else 3.526, 0.187, F, 0.227, W)
                 for k in range(7):
@@ -275,23 +331,26 @@ def wing(s):
                             wall(xx - 1.119, y + 0.862, 2.175, 0.711, 1.407, N)
                             wall(xx - 1.119, y + 1.245, 2.186, 0.526, 0.469, J)
         with m.at(0, 0, 10.495):
-            b(0, F / 2, 0.031, 7.12, F, 0.181, V)
-            b(-s * 0.13, F * 0.506, 0.267, 3.478, F * 0.924, 0.277, "#e3e6e4")
-            for dx in (-2.92, 2.92):
-                b(dx, (F + 0.382) / 2, 0.49, 1.148, F + 0.382, 1.043, W)
-                b(dx + s * 0.273, F / 2, 1.035, 0.167, F, 0.126, "#d9e4df")
-            # Unbroken white end wall, recessed vertical slots with narrow ledges.
-            for side in (-1, 1):
-                b(side * 2.03, F / 2, 0.194, 0.692, F - 0.46, 0.097, "#566f7d")
-                b(side * 1.551, F / 2, 0.487, 0.281, F - 0.311, 0.573, PAPER)
-                for k in range(7):
-                    y = k * H
-                    b(side * 2.06, y + 0.309, 0.487, 0.69, 0.54, 0.717, W)
-                    b(side * 2.06, y + 1.843, 0.555, 0.718, 0.068, 0.72, I)
-                    with part("Window - Wing ends"):
-                        wall(side * 2.028, y + 1.154, 0.256, 0.542, 1.12, "#395264")
-            b(-s * 0.036, F * 0.5, 0.818, 2.878, F - 0.4, 0.723, W)
-            b(0, F + 0.09, 0.65, 6.8, 0.707, 1.121, W)
+            if s < 0:
+                west_end()
+            else:
+                b(0, F / 2, 0.031, 7.12, F, 0.181, V)
+                b(-s * 0.13, F * 0.506, 0.267, 3.478, F * 0.924, 0.277, "#e3e6e4")
+                for dx in (-2.92, 2.92):
+                    b(dx, (F + 0.382) / 2, 0.49, 1.148, F + 0.382, 1.043, W)
+                    b(dx + s * 0.273, F / 2, 1.035, 0.167, F, 0.126, "#d9e4df")
+                # Unbroken white end wall, recessed vertical slots with narrow ledges.
+                for side in (-1, 1):
+                    b(side * 2.03, F / 2, 0.194, 0.692, F - 0.46, 0.097, "#566f7d")
+                    b(side * 1.551, F / 2, 0.487, 0.281, F - 0.311, 0.573, PAPER)
+                    for k in range(7):
+                        y = k * H
+                        b(side * 2.06, y + 0.309, 0.487, 0.69, 0.54, 0.717, W)
+                        b(side * 2.06, y + 1.843, 0.555, 0.718, 0.068, 0.72, I)
+                        with part("Window - Wing ends"):
+                            wall(side * 2.028, y + 1.154, 0.256, 0.542, 1.12, "#395264")
+                b(-s * 0.036, F * 0.5, 0.818, 2.878, F - 0.4, 0.723, W)
+                b(0, F + 0.09, 0.65, 6.8, 0.707, 1.121, W)
         b(0, F + 0.084, 0, 7.524, 0.201, 21.55, I)
         b(0, F + 0.212, 0, 7.16, 0.068, 21.06, "#c49477")
         for j in range(-5, 6):
@@ -419,7 +478,9 @@ def atrium(back):
             if j == 0:
                 continue
             t = j * 0.233
-            with m.at(14.761 * sin(t), 0, CZ + 9.275 * cos(t), atan2(9.28 * sin(t), 14.76 * cos(t))):
+            with m.at(
+                14.761 * sin(t), 0, CZ + 9.275 * cos(t), atan2(9.28 * sin(t), 14.76 * cos(t))
+            ):
                 b(0, 1.841, 0, 0.44, 3.59, 0.52, PAPER)
                 b(0, 1.522, 0, 0.457, 1.908, 0.542, "#aca784")
         ribbon(15.175, 9.74, 9.572, 9.927, 0.144, "#357e74", SOUTH, 40)
@@ -512,8 +573,8 @@ def field_facade():
             b(0, 6.191 + k * 0.451, 1.702, 7.78, 0.124, 0.227, B)
         for j in (-3, -1, 1, 3):
             b(j * 1.256, 6.437, 1.704, 0.132, 0.548, 0.24, B)
-        b(0, 0.266, 2.135, 8.9, 0.295, 3.353, "#b9afa0")
-        for j in range(3):
+        b(0, 0.222, 2.135, 8.9, 0.383, 3.353, "#b9afa0")
+        for j in range(4):
             b(0, 0.274 - 0.064 * j, 3.797 + 0.224 * j, 5.46, 0.145, 0.239, "#d9d1bd")
         post(0, 3.221, 0.05, 9.588, "#c8cdcc", 0.339)
         for i in range(16):
@@ -850,38 +911,11 @@ def sculpture(z):
 
 
 def grounds():
-    m.group("Stone - Street island")
-    slab(0, -17, 61, 129, 3.6, 0, 0.39, "#517a80")
-    slab(0, -17, 62, 130, 3.92, 0.39, 1.41, "#b8c6b9", "#95adae")
-    slab(0, -17, 62, 130, 3.95, 1.41, Y, "#a0ba76", "#e9d9b7")
+    sitework.civil()
     with m.at(y=Y):
         m.group("Stone - Streets and courts")
-        slab(1.654, -19.98, 53.214, 119.9, 1.22, -0.03, 0.054, "#d6d3c5")
-        slab(-27.362, -17, 4.308, 126.4, 0.951, 0, 0.039, "#7c8d96")
-        slab(0.2, 43.442, 59.1, 6.57, 1.72, 0, 0.041, "#768993")
-        for j in range(-19, 10):
-            path(-27.35, j * 4, 0.075, 1.9, G, 0.061)
-        for j in range(-6, 8):
-            path(j * 4, 43.442, 2, 0.1, G, 0.061)
-        for j in range(9):
-            path(-17.71 + 0.473 * j, 43.442, 0.291, 5.73, W, 0.069)
-        for x in (-29.208, -25.551):
-            path(x, -18, 0.074, 118.7, G, 0.064)
-        for z in (40.49, 46.39):
-            path(2, z, 50, 0.081, G, 0.073)
-        for x in (-24.348, 26.64):
-            path(x, -21, 0.97, 111.5, "#9bb57d", 0.077)
-        path(-24.258, -12, 1.426, 5.122, "#d0cebf", 0.084)
-        path(0, 28.882, 25.8, 21.6, "#d5cbba", 0.094)
-        for j in range(-10, 11):
-            path(j * 1.184, 28.86, 0.018, 21.42, "#beb7a9", 0.101)
-        for j in range(18):
-            path(0, 18.53 + j * 1.182, 25.28, 0.018, "#beb7a9", 0.103)
-        for s in (-1, 1):
-            path(10.277 * s, 29.2, 0.231, 19.3, "#bc9f86", 0.112)
-            path(17.81 * s, 37.764, 15.278, 3.51, "#95b369", 0.115)
-            path(17.5 * s, 34.256, 12.321, 1.034, "#dcd6c6", 0.082)
         # Courtyard paving and the two light strips visible through the opening.
+        ring(13.45, 5.31, 0.089, 0.181, 0, "#a09987", z=CZ, n=64)
         disc(0, 0.181, CZ, 13.45, 5.31, "#9ba58c", 64)
         disc(0, 0.187, CZ, 12.975, 4.882, "#c4bbaa", 64)
         path(0, CZ, 8.4, 9.1, "#759367", 0.194)
@@ -889,14 +923,38 @@ def grounds():
             path(s * 4.869, CZ, 1.112, 9.31, "#ede5d3", 0.202)
             path(s * 8.71, CZ, 6.42, 1.46, "#e4dac4", 0.202)
         path(0, CZ, 10, 1.16, "#e6dcc4", 0.205)
+        for hand in [-1, 1]:
+            sitework.apron(
+                4.17 * hand - 0.64, 4.17 * hand + 0.64, 14.48, 16.08, 0.206, 0.097, "#ddcfb5"
+            )
 
 
 def campus(z):
     grounds()
     with m.at(y=Y):
+        # The four ribs seen from above have a narrower spread than in v2.
+        # Match the gate photograph without distorting the circular seal.
         gate()
+        faces = m.groups["Gate - Six piers and outer returns"]
+
+        def pier(p):
+            return (p[0] * 0.866, p[1], p[2])
+
+        for j, (a, b0, c, col) in enumerate(faces):
+            faces[j] = (pier(a), pier(b0), pier(c), col)
         for s in [-1, 1]:
+            marks = {name: len(l) for name, l in m.groups.items()}
             wing(s)
+
+            # Maintain the gallery joint at X=13.35 while pulling in the outer face.
+            def align(p):
+                x, y, z = p
+                return (s * 13.35 + (x - s * 13.35) * 0.868, y, 9.65 + (z - 9.65) * 0.972)
+
+            for name, items in m.groups.items():
+                for k in range(marks.get(name, 0), len(items)):
+                    a, b0, c, col = items[k]
+                    items[k] = (align(a), align(b0), align(c), col)
             stairs(s, True)
             stairs(s, False)
         atrium(1)
@@ -910,7 +968,7 @@ def tree(x, z, h, palm=False):
     m.group("Foliage - Palms" if palm else "Foliage - Banyan avenue")
     if not palm:
         c = C(["#49895d", "#5f9948", "#59a15d", "#558447", "#548144", "#398564", "#548d48"])
-        ln((x, 0.03, z), (x, h * 0.62, z), h * 0.041, "#766044", 6, h * 0.022)
+        ln((x, -0.048, z), (x, h * 0.62, z), h * 0.041, "#766044", 6, h * 0.022)
         blob(x, h * 0.729, z, h * 0.326, h * 0.308, h * 0.322, c, 8, 0.177, 0.61)
         for i in range(5):
             a = 1.257 * i + R(-0.335, 0.335)
@@ -934,7 +992,7 @@ def tree(x, z, h, palm=False):
                 0.15,
                 0.65,
             )
-            if z > 35 or abs(x) < 1:
+            if (35 < z < 42 or abs(x) < 1) and h > 4.1:
                 for j in range(5):
                     u = a + 0.54 * sin(4.11 * j + i)
                     blob(
@@ -950,7 +1008,7 @@ def tree(x, z, h, palm=False):
                         0.69,
                     )
     else:
-        ln((x, 0.04, z), (x + 0.22, h * 0.861, z), 0.131, "#927359", 7, 0.101)
+        ln((x, -0.048, z), (x + 0.22, h * 0.861, z), 0.131, "#927359", 7, 0.101)
         for j in range(14):
             t = j * 2.4
             r = h * R(0.21, 0.44)
@@ -970,80 +1028,142 @@ def tree(x, z, h, palm=False):
 
 
 def rear():
-
-    for x, z, w, n, levels in [(-10.44, -65.97, 18.49, 5, 3), (-2.56, -74.37, 34.24, 9, 5)]:
-        m.group("Rear - West return" if levels == 3 else "Rear - Long block")
+    # Both footprints share the Z=-65.5 joint. Only the exposed fourth and
+    # fifth floors have glazing above the west return. Storeys are estimates.
+    x0, joint, x1 = -18.85, -0.65, 15.95
+    for low, a, c, z0, z1, levels, n in [
+        (False, x0, x1, -71.86, -65.5, 5, 10),
+        (True, x0, joint, -65.5, -57.92, 3, 5),
+    ]:
+        m.group("Rear - West return" if low else "Rear - Long block")
+        h = levels * H
+        x, z, w, d = (a + c) / 2, (z0 + z1) / 2, c - a, z1 - z0
         with m.at(x, 0, z):
-            h = H * levels
-            b(0, h / 2, 0, w, h, 7.52, I)
-            for k in (-1, 1):
-                with m.at(0, 0, 0, pi if k < 0 else 0):
-                    for j in range(levels):
-                        y = H * j
-                        for i in range(n):
+            b(0, (h + 0.04) / 2, 0, w, h - 0.04, d, I)
+            b(0, h + 0.028, 0, w + 0.04, 0.102, d, "#9c9d91")
+            for j in range(1, n * 2):
+                mat(w * (j / (n * 2) - 0.5), h + 0.084, 0, 0.024, d - 0.19, "#828983")
+            for hand in [-1, 1]:
+                with m.at(0, 0, 0, hand * pi / 2):
+                    b(0, h + 0.214, w * 0.5, d, 0.38, 0.138, W)
+                    for k in range(levels):
+                        for dx in [-1, 1]:
                             pane(
-                                w * ((i + 0.5) / n - 0.5),
-                                y + 1.14,
-                                3.792,
-                                w / n - 0.47,
-                                1.1,
-                                role="Rear",
+                                d * 0.253 * dx,
+                                H * k + 1.13,
+                                w / 2 + 0.03,
+                                d * 0.327,
+                                1.09,
+                                role="Rear ends",
                             )
-                        b(0, y + 0.49, 3.843, w, 0.211, 0.24, B)
-                        b(0, y + 1.79, 3.895, w, 0.119, 0.4, W)
-                    for i in range(n + 1):
-                        b(w * (i / n - 0.5), h / 2, 3.89, 0.21, h, 0.44, W)
-                    b(0, h + 0.22, 4.04, w + 0.6, 0.435, 0.17, W)
-                    b(0, h + 0.461, 4.04, w + 0.65, 0.096, 0.21, T)
-                with m.at(0, 0, 0, k * pi / 2):
-                    b(0, h + 0.201, w * 0.5 + 0.16, 8.16, 0.392, 0.18, W)
-                    for j in range(levels):
-                        for i in (-1, 1):
-                            pane(1.91 * i, H * j + 1.13, w / 2 + 0.06, 2.7, 1.11, role="Rear ends")
-            b(0, h + 0.048, 0, w + 0.7, 0.17, 8.2, "#95958e")
-            if levels == 3:
-                b(0, 1.949, 4.211, w + 0.24, 0.178, 1.24, B)
-                b(0, h * 0.5, -4.22, w - 0.2, h - 0.3, 1.02, V)
-            else:
-                b(9.46, 1.949, 4.211, 15.22, 0.178, 1.24, B)
-            for k in range(-n + 1, n):
-                mat(k * w / (2 * n), h + 0.147, 0, 0.027, 7.81, "#818888")
-            for j in range(0 if levels == 3 else 5, n + 1):
-                b(w * (j / n - 0.5), 0.98, 4.68, 0.17, 1.93, 0.17, W)
-            for j in (-1, 1):
-                b(j * w * 0.274, h + 0.477, 0, 3.42, 0.66, 2.67, W)
-                for i in (-1, 1):
-                    post(j * w * 0.274 + 0.76 * i, 0, 0.56, h + 0.89, "#759497", h + 0.81, 12)
-            b(w * 0.38, h / 2, 3.896, 2.36, h + 1, 0.72, B)
-            for j in range(levels):
-                wall(w * 0.38, H * j + 1.12, 4.263, 0.56, 1.36, N)
+                    for j in range(1, levels):
+                        b(0, H * j, w / 2 + 0.026, d, 0.104, 0.17, "#cfdadb")
+            for hand in [-1, 1]:
+                if low and hand < 0:
+                    continue
+                with m.at(0, 0, 0, 0 if hand > 0 else pi):
+                    edge = d * 0.5
+                    b(0, h + 0.205, edge, w, 0.387, 0.14, W)
+                    b(0, h + 0.422, edge, w + 0.17, 0.063, 0.191, T)
+                    for k in range(levels):
+                        start = joint - x if hand == 1 and not low and k < 3 else -w / 2
+                        length = w / 2 - start
+                        cnt = 5 if start > -w / 2 else n
+                        y = k * H
+                        for j in range(cnt):
+                            u = start + (j + 0.5) * length / cnt
+                            pane(
+                                u, y + 1.132, edge + 0.04, length / cnt - 0.462, 1.107, role="Rear"
+                            )
+                        for j in range(cnt + 1):
+                            b(start + j * length / cnt, y + H / 2, edge + 0.128, 0.16, H, 0.274, W)
+                        b(
+                            start + length / 2,
+                            y + 0.468,
+                            edge + 0.103,
+                            length,
+                            0.202,
+                            0.221,
+                            "#76b5c8",
+                        )
+                        b(start + length / 2, y + 1.81, edge + 0.131, length, 0.098, 0.384, W)
+            # Roof service rooms follow the staggered outline, away from the joint.
+            for u in [-6.92, 6.77] if low else [-13.36, 1.67, 14.52]:
+                b(u, h + 0.405, 0, 2.94, 0.672, 2.41, "#c5c7bd")
+                b(u, h + 0.768, 0, 3.033, 0.071, 2.5, "#e8e6da")
+                for i in [-1, 1]:
+                    post(u + i * 0.65, 0, 0.445, h + 0.873, "#879898", h + 0.79, 12)
+        start = a if low else joint + 0.06
+        length = c - start
+        mid = (start + c) / 2
+        b(mid, 1.923, z1 + 0.63, length, 0.148, 1.26, "#60a4c4")
+        b(mid, 2.012, z1 + 1.213, length, 0.058, 0.088, I)
+        b(mid, 0.116, z1 + 0.719, length, 0.183, 1.438, "#beb9a9")
+        for j in range(6):
+            u = start + 0.127 + (length - 0.254) * j / 5
+            b(u, 1.022, z1 + 1.069, 0.156, 1.715, 0.162, W)
+        for j in range(2):
+            b(
+                mid - (1.175 if low else 0),
+                0.118 - j * 0.047,
+                z1 + 1.565 + j * 0.254,
+                length - (2.35 if low else 0),
+                0.09,
+                0.26,
+                "#d7d1c3",
+            )
+        # Level entrance at the end bay, continuous ramp down to the apron.
+        if low:
+            sitework.apron(
+                c - 2.35, c, z1 + 1.438, z1 + 3.52, 0.209, sitework.grade(z1 + 3.52), "#dccdb4"
+            )
+        else:
+            # The fence behind the goal leaves a lateral approach at the east end.
+            sitework.panel(c, c + 3.3, -65.17, -63.95, 0.208, 0.208, "#dbcdb8", -0.1362, -0.1545)
+            for zz, ramp_height in [(-65.17, 0.0718), (-63.95, 0.0535)]:
+                q(
+                    (c, 0.039, zz),
+                    (c, 0.208, zz),
+                    (c + 3.3, ramp_height, zz),
+                    (c + 3.3, 0.02, zz),
+                    "#c7b79b",
+                )
+        u = c - 3.21
+        b(u, h * 0.5 + 0.21, z1 + 0.31, 1.97, h + 0.4, 0.635, "#5ca6c5")
+        for j in range(levels):
+            with part("Window - Rear stairs"):
+                wall(u, j * H + 1.14, z1 + 0.637, 0.57, 1.24, N)
+        b(start + 1.61, 1.01, z1 + 0.166, 2.42, 1.69, 0.28, "#597981")
+        for dx in [-1, 1]:
+            wall(start + 1.61 + dx * 0.539, 1.073, z1 + 0.32, 0.979, 1.376, "#364f59")
+        b(start + 1.61, 1.75, z1 + 0.334, 2.29, 0.048, 0.046, V)
 
 
 def outdoors():
     rear()
     m.group("Stone - Athletics")
-    with m.at(13.15, 0.018, -41.44, pi / 2):
+    with m.at(13.15, -0.118, -38.78, pi / 2):
         sports.build(m)
     m.group("Stone - Basketball and badminton")
     # Line markings and fixture counts remain estimates.
-    b(-10.962, 0.101, -44.25, 18.1, 0.085, 18.65, "#bbaa97")
-    for dz in (-4.44, 4.44):
-        with m.at(-10.965, 0, -44.25 + dz):
+    b(-10.924, 0.029, -41.07, 16.55, 0.049, 16.47, "#bf9f86")
+    for dz in (-3.97, 3.97):
+        with m.at(-10.924, 0, -41.07 + dz):
             start = len(m.items)
             sports.court(m)
 
             def scale(p):
                 return (
-                    -10.965 + (p[0] + 10.965) * 0.846,
-                    Y + 0.068 + (p[1] - Y) * 0.723,
-                    -44.25 + dz + (p[2] + 44.25 - dz) * 0.659,
+                    -10.924 + (p[0] + 10.924) * 0.78,
+                    Y + 0.055 + (p[1] - Y - 0.191) * 0.713,
+                    -41.07 + dz + (p[2] + 41.07 - dz) * 0.591,
                 )
 
             for k in range(start, len(m.items)):
                 a, c, d, col = m.items[k]
                 m.items[k] = (scale(a), scale(c), scale(d), col)
-    for z in (-32.25, -28.06):
-        with m.at(-15, 0, z):
+    for z in (-30.26, -26.06):
+        with m.at(-14.35, -0.048, z):
             mat(0, 0.084, 0, 7.65, 3.78, "#acb7aa")
             for s in (-1, 1):
                 mat(0, 0.091, 1.65 * s, 7.02, 0.043, W)
@@ -1066,9 +1186,9 @@ def outdoors():
         b(-21.947 + k * 0.489, 0.332 - k * 0.091, -40.55, 0.488, 0.24, 29.211, "#c8c7bd")
     # Light perimeter mesh behind the goals.
     m.group("Railings - Perimeter and nets")
-    for z in (-17.031, -65.847):
+    for z in (-15.29, -62.28):
         for j in range(-4, 5):
-            b(13.16 + 1.41 * j, 1.603, z, 0.061, 3.18, 0.061, TEAL)
+            b(13.15 + 1.41 * j, 1.603, z, 0.061, 3.18, 0.061, TEAL)
         for j in range(17):
             wall(13.15, 0.23 + j * 0.182, z, 11.32, 0.018, TEAL)
         for j in range(-27, 28):
@@ -1076,62 +1196,50 @@ def outdoors():
 
     def fence(x, z, L, angle=0):
         with m.at(x, 0, z, angle):
-            b(0, 0.24, 0, L, 0.385, 0.233, "#b1b7aa")
+            b(0, 0.204, 0, L, 0.456, 0.233, "#b1b7aa")
             b(0, 1.191, 0, L, 0.069, 0.127, "#679a97")
             n = round(L / 2.83)
             for j in range(n + 1):
                 u = (j / n - 0.5) * L
-                b(u, 0.731, 0, 0.214, 1.371, 0.235, W)
+                b(u, 0.701, 0, 0.214, 1.431, 0.235, W)
                 b(u, 1.441, 0, 0.28, 0.083, 0.319, BLUE)
             for j in range(8 * n):
                 wall(((j + 0.5) / (8 * n) - 0.5) * L, 0.813, 0.04, 0.044, 0.812, N)
 
     fence(-23.56, 13.18, 45.64, pi / 2)
-    fence(-23.56, -46.96, 64.94, pi / 2)
-    fence(25.77, -21.72, 115.44, pi / 2)
-    fence(1.105, -79.44, 49.33)
+    fence(-23.56, -45.245, 61.51, pi / 2)
+    fence(25.77, -20, 112, pi / 2)
+    fence(1.105, -76, 49.33)
     for s in (-1, 1):
         end = 25.77 if s == 1 else 23.56
-        fence(s * (8.8 + end) / 2, 36, end - 8.8)
+        fence(s * (7.61 + end) / 2, 36, end - 7.61)
         b(-23.56, 1.155, -12.05 + s * 2.441, 0.688, 2.175, 0.643, W)
         b(-23.56, 2.276, -12.05 + s * 2.441, 0.819, 0.168, 0.742, B)
     b(-23.56, 2.491, -12.05, 0.803, 0.299, 5.781, V)
-    for i in range(9):
-        b(-23.54, 0.74, -14.14 + i * 0.132, 0.09, 1.321, 0.052, I)
-    # Landscape by street, field and gate.
-    for i in range(13):
-        tree(0.318 + R(-0.19, 0.19), -58.65 + i * 3.63, R(5.44, 6.94))
+    # Sliding gate leaves stacked at either side of a clear central opening.
+    for s in [-1, 1]:
+        for i in range(9):
+            b(-23.54, 0.735, -12.05 + s * (1.19 + i * 0.115), 0.09, 1.331, 0.046, I)
+        for y in [0.155, 0.38, 1.242, 1.364]:
+            b(-23.54, y, -12.05 + s * 1.63, 0.108, 0.049, 1.003, W)
+        b(-23.54, 0.764, -12.05 + s * 1.147, 0.123, 1.402, 0.091, V)
+    sitework.greenery(tree)
+    for z in [-53.6, -50.36, -47.23, -43.2, -39.6, -36.3, -32.57, -28.15, -24.96, -21.31, -18.42]:
+        tree(R(-0.18, 0.18), z, R(5.34, 6.74))
     for i in range(15):
-        tree(26.53, -73.8 + i * 7.424, R(3.8, 5.19), i % 4 == 1)
-    for i in range(16):
-        z = -74.4 + i * 7.211
-        if abs(z + 12) < 4.2:
-            continue
-        tree(-24.37, z, R(3.9, 5.629), i % 3 == 1)
+        tree(26.72, -72.8 + i * 7.424, R(3.8, 5.19), i % 4 == 1)
     for i in range(11):
-        tree(-19.19 + i * 4, -79.931, R(3.8, 5.13))
+        tree(-19.19 + i * 4, -76.552, R(3.8, 5.13))
     for i in range(5):
-        tree(-18.09 + i * 3.681, -58.527, R(4.35, 5.632))
+        tree(-17.87 + i * 3.675, -52.31, R(3.73, 4.698))
     for s in (-1, 1):
-        for i in range(4):
-            tree(s * (10.037 + i * 3.784), 37.572, R(5.11, 6.23))
-        for j in range(15):
-            blob(
-                s * (9.819 + j * 0.946),
-                0.518,
-                38.412,
-                0.731,
-                0.489,
-                0.524,
-                C(["#4b8149", "#57864f", "#5b8b4f"]),
-                6,
-            )
         for i in range(3):
             tree(s * (5.68 + i * 1.65), -6.24, R(5.56, 7.289), True)
         for j in range(3):
             tree(s * (12.36 + j * 3.467), -4.188, R(4.23, 5.1))
         for j in range(3):
-            tree(s * 22.413, 5.138 + j * 10.027, R(4.41, 5.1), True)
+            if s > 0 or j == 0:
+                tree(s * 22.413, 5.138 + j * 10.027, R(4.41, 5.1), True)
         for i in range(3):
             b(s * 8.44, 0.367, 23.66 + i * 2.29, 1.05, 0.537, 1.05, "#908574")
             blob(s * 8.44, 1.11, 23.66 + i * 2.29, 0.662, 0.792, 0.631, "#457844", 8)
@@ -1161,14 +1269,14 @@ def outdoors():
                 orb(x, 3.082, z, 0.168, "#ffed9b", 8, 4)
     for s in (-1, 1):
         for i in range(3):
-            x = s * (13.36 + i * 5.091)
-            post(x, 39.573, 0.061, 3.836, N, 0.064, 8)
-            b(x, 3.847, 39.941, 0.106, 0.093, 0.913, N)
+            x = s * (10.94 + i * 5.083)
+            post(x, 41.487, 0.061, 3.836, N, 0.064, 8)
+            b(x, 3.847, 41.855, 0.106, 0.093, 0.913, N)
             with part("Lamp - Opal"):
-                b(x, 3.767, 40.267, 0.239, 0.116, 0.559, "#fff2a9")
-    for x in (1.891, 24.315):
-        for z in (-58.11, -24.05):
-            post(x, z, 0.092, 5.665, "#bdbeb4", 0.09, 8)
+                b(x, 3.767, 42.181, 0.239, 0.116, 0.559, "#fff2a9")
+    for x in (1.891, 24.71):
+        for z in (-55.41, -24.05):
+            post(x, z, 0.092, 5.665, "#bdbeb4", 0.019, 8)
             b(x, 5.746, z, 0.121, 0.618, 1.543, N)
             for k in (-1, 0, 1):
                 with part("Lamp - Sports"):
@@ -1191,7 +1299,9 @@ def festival_screen():
     ribbon(15.392, 10.015, 3.476, 9.964, 0.113, "#58463c", arc, 64)
     for j in range(-150, 151):
         t = arc[1] * j / 150
-        with m.at(15.423 * sin(t), 0, CZ + 10.046 * cos(t), atan2(10.046 * sin(t), 15.423 * cos(t))):
+        with m.at(
+            15.423 * sin(t), 0, CZ + 10.046 * cos(t), atan2(10.046 * sin(t), 15.423 * cos(t))
+        ):
             b(0, 6.747, 0, 0.045, 6.556, 0.107, C(["#896a52", "#805f4c", "#8b6f59", "#936f55"]))
     for y in (3.509, 5.477, 7.238, 9.913):
         ribbon(15.451, 10.077, y, y + 0.04, 0.071, "#6d5848", arc, 56)

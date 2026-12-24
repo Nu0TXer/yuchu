@@ -1,103 +1,103 @@
 {
   "browser": "159.0.8154.113",
-  "meshSha256": "d86b4ea895ffa0adb981d16d7005edd4f5a924edb32fd5271983846db3cbfbde",
+  "meshSha256": "8aa93b135636ebed118193cb0ae68059651aace095ac2a27fd8d60ef80167dd8",
   "shots": [
     {
       "i": 0,
       "mode": 1,
       "name": "全景",
-      "delta": 1.64,
+      "delta": 1.7,
       "outlierPercent": 0.01
     },
     {
       "i": 1,
       "mode": 1,
       "name": "正门",
-      "delta": 4.49,
-      "outlierPercent": 0.03
+      "delta": 4.64,
+      "outlierPercent": 0.05
     },
     {
       "i": 2,
       "mode": 1,
       "name": "玻璃双塔",
-      "delta": 3.89,
-      "outlierPercent": 0.01
+      "delta": 4.06,
+      "outlierPercent": 0.02
     },
     {
       "i": 3,
       "mode": 1,
       "name": "环形教学楼",
-      "delta": 2.83,
-      "outlierPercent": 0
+      "delta": 2.88,
+      "outlierPercent": 0.01
     },
     {
       "i": 4,
       "mode": 1,
       "name": "地球仪",
-      "delta": 3.38,
-      "outlierPercent": 0.02
+      "delta": 3.4,
+      "outlierPercent": 0.01
     },
     {
       "i": 5,
       "mode": 1,
       "name": "运动场",
-      "delta": 2.13,
-      "outlierPercent": 0.01
+      "delta": 2.41,
+      "outlierPercent": 0
     },
     {
       "i": 6,
       "mode": 1,
       "name": "食堂与综合楼",
-      "delta": 2.65,
+      "delta": 2.74,
       "outlierPercent": 0.01
     },
     {
       "i": 7,
       "mode": 1,
       "name": "校外平视",
-      "delta": 3.49,
-      "outlierPercent": 0.03
+      "delta": 3.87,
+      "outlierPercent": 0.01
     },
     {
       "i": 8,
       "mode": 1,
       "name": "天井仰望",
-      "delta": 2.29,
+      "delta": 2.28,
       "outlierPercent": 0
     },
     {
       "i": 9,
       "mode": 1,
       "name": "场边回望",
-      "delta": 2.27,
-      "outlierPercent": 0
+      "delta": 2.45,
+      "outlierPercent": 0.01
     },
     {
       "i": 0,
       "mode": 0,
       "name": "全景",
-      "delta": 1.55,
-      "outlierPercent": 0
+      "delta": 1.61,
+      "outlierPercent": 0.01
     },
     {
       "i": 1,
       "mode": 2,
       "name": "正门",
-      "delta": 3.35,
+      "delta": 3.45,
       "outlierPercent": 0.01
     },
     {
       "i": 2,
       "mode": 3,
       "name": "玻璃双塔",
-      "delta": 2.23,
-      "outlierPercent": 0
+      "delta": 2.26,
+      "outlierPercent": 0.01
     },
     {
       "i": 7,
       "mode": 3,
       "name": "校外平视",
-      "delta": 2.01,
+      "delta": 2.19,
       "outlierPercent": 0.01
     }
   ],

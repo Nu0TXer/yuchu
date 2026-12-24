@@ -98,16 +98,25 @@ function draw(quick=false){
   }
   current={camera,scale:camera.k*W/w}
   frames++
+  const show=!quick&&markers&&loc===0&&!compare
+  for(const b of pins)b.hidden=!show
+  if(!show)return
+  // Read the actual button boxes together. Font metrics and the dot vary with the viewport.
+  const sizes=pins.map(b=>[Math.ceil(b.offsetWidth/2)+2,b.offsetHeight+3])
   const occupied=[]
   pins.forEach((b,i)=>{
-    if(quick||!markers||loc!==0||compare){b.hidden=true;return}
-    const [k,...p]=viewer.tags[i],xy=viewer.pt(camera,p)
-    const x=xy[0]*W/w,y=xy[1]*H/h-(small?8:16)
-    const half=(small?8:15)+scenes[k].name.length*(small?5:6.2)
-    const bh=small?23:33
-    b.hidden=!!(x<half||x>W-half||y<bounds[1]+bh||y>bounds[1]+bounds[3]||
-      occupied.some(([u,v,m])=>Math.abs(u-x)<m+half&&Math.abs(v-y)<bh))
-    if(!b.hidden){b.style.left=x+'px';b.style.top=y+'px';occupied.push([x,y,half])}
+    const [, ...p]=viewer.tags[i],xy=viewer.pt(camera,p)
+    const x=xy[0]*W/w,base=xy[1]*H/h
+    const [half,bh]=sizes[i]
+    const stem=small?8:16
+    const fits=y=>x>=half&&x<=W-half&&y>=bounds[1]+bh&&y<=bounds[1]+bounds[3]&&
+      !occupied.some(([u,v,m,n])=>Math.abs(u-x)<m+half&&v-n<y&&v>y-bh)
+    const shift=[0,Math.ceil(bh*.61),bh].find(d=>fits(base-stem-d))
+    if(shift===undefined){b.hidden=true;return}
+    const y=base-stem-shift
+    b.style.left=x+'px';b.style.top=y+'px'
+    b.style.setProperty('--pin-stem',stem+shift+'px')
+    occupied.push([x,y,half,bh])
   })
 }
 function request(){
@@ -222,7 +231,7 @@ function bird(){
     else{loc=0;o={...scenes[0]}}
   }else{
     previous={loc,o:{...o}}
-    overhead=true;loc=0;o={...scenes[0],x:0,z:-17,a:0,e:Math.PI/2,w:84,h:138}
+    overhead=true;loc=0;o={...scenes[0],x:0,z:-8,a:0,e:Math.PI/2,w:84,h:151}
   }
   sync();draw()
 }
@@ -331,7 +340,7 @@ function readView(){
   const [i,t,x,y,z,a,e,w,h,d=0,top=0,m=0,marks=1]=raw.map(Number)
   if(!Number.isInteger(i)||!Number.isInteger(t)||!scenes[i]||!themes[t]||
     Math.abs(x)>124||Math.abs(z)>124||Math.abs(y)>85||Math.abs(a)>200||Math.abs(e)>1.571||
-    w<1||w>310||h<.5||h>500||d<0||d>50||(d>0&&d<1)||
+    w<1||w>310||h<.5||h>500||d<0||d>70||(d>0&&d<1)||
     ![top,m,marks].every(v=>v===0||v===1)||m>top||(top&&(i||d||Math.abs(e-Math.PI/2)>.001||Math.abs(a)>.001)))return false
   o={x,y,z,a,e,w,h,projection:d?'perspective':'orthographic'}
   if(d)o.d=d

@@ -91,6 +91,7 @@ footer{border-top:1px solid #cbd8d5;padding:22px 0 50px;overflow-wrap:anywhere}
 <input id="slider" type="range" min="0" max="100" value="50" aria-label="拖动比较两个版本">
 </div></div>
 <figcaption><span id="camera"></span><a id="open" href="#">并排原图 ↗</a></figcaption></figure>
+<p><a href="../comparisons/site/index.html#13">查看本轮 13 景对照与路口高位</a>　<a href="profiles.html">沿街与场地剖面</a>　<a href="../场地校核.md">校核依据</a></p>
 <p class="muted">另见 <a href="baseline/original-previews.jpg">初稿十景</a>、<a href="../comparisons/round1/cameras.json">第一轮机位</a>、<a href="../comparisons/round2/cameras.json">第二轮机位</a> 和 <a href="../取景依据.md">取景依据</a>。</p>
 </section>
 <section id="gallery">
@@ -104,7 +105,7 @@ footer{border-top:1px solid #cbd8d5;padding:22px 0 50px;overflow-wrap:anywhere}
 <div class="scroll"><table>
 <thead><tr><th>环境</th><th>视口</th><th>渲染</th><th>首屏</th><th>拖动采样</th><th>平均帧率</th><th>截图</th></tr></thead>
 <tbody>${b.profiles.map(p=>`<tr><td>${names[p.id]}</td><td>${p.width} × ${p.height}</td><td>${p.renderer}</td><td>${p.firstReadyMs} ms</td><td>${p.drag? p.drag.frames+' 帧 / '+(p.drag.durationMs/1000).toFixed(2)+' 秒':'—'}</td><td>${p.drag?p.drag.fps+' fps':'—'}</td><td><a href="browser/${p.screenshots[0]}">查看</a></td></tr>`).join('')}</tbody></table></div>
-<p>导览实测 ${(tour.tourDurationMs/1000).toFixed(1)} 秒，共 ${tour.timeline.length} 段。已检查暂停、继续、拖动接管和复位。离线分享码、本地 /yuhuai/ 链接和刷新后的视角均已验证。测试拦截复制动作以核对链接内容。</p>
+<p>导览实测 ${(tour.tourDurationMs/1000).toFixed(1)} 秒，共 ${tour.timeline.length} 段。已检查暂停、继续、拖动接管和复位。离线分享码、本地 /yuchu/ 与 /yuhuai/ 链接和刷新后的视角均已验证。测试拦截复制动作以核对链接内容。</p>
 <p>${layout.length} 组布局检查覆盖 ${new Set(layout.map(v=>v.width+'x'+v.height)).size} 个视口，检查按钮裁切、重叠与中心点击位置。</p>
 <p>绕地球仪向左右移动时，镜头半径从 12.98 缩至 6.93。分别保存并重开两个侧面视角，再拖回正面，核对镜头位置和缩放。<a href="orbit/sides.jpg">查看侧面取景</a>　<a href="orbit/record.json">环绕记录</a>　<a href="orbit/sources.jpg">资料入口</a></p>
 <p><a href="browser/overview.jpg">全部浏览器截图</a>　<a href="layout/map-sizes.jpg">各尺寸示意图</a>　<a href="browser/report.json">交互报告</a>　<a href="layout/results.json">布局报告</a></p>

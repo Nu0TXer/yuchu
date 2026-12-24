@@ -18,7 +18,7 @@ const report={
 }
 const server=createServer((req,res)=>{
   report.localRequests.push(req.url)
-  if(req.url==='/yuhuai/'||req.url==='/yuhuai/index.html'){
+  if(['/yuhuai/','/yuchu/','/yuhuai/index.html','/yuchu/index.html'].includes(req.url)){
     res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'})
     res.end(bytes)
   } else {
@@ -299,6 +299,14 @@ async function online(browser){
   await p.waitForFunction(()=>yh.state().loc===0)
   assert((await state(p)).o.w>0)
   log.invalidHashRecovered=true
+  const high='#yh/0,1,-4.24419,1.67,41.56214,-0.91856,0.38795,86.28025,48.57259,58.20232,0,0,0'
+  await p.goto(report.origin+'/yuchu/'+high)
+  await ready(p)
+  await p.reload()
+  await ready(p)
+  assert.equal(await code(p),high)
+  await shot(p,log,'crossroads')
+  log.oblique=await code(p)
   await p.close()
 }
 async function tour(browser){
@@ -375,7 +383,8 @@ async function main(){
     await tour(browser)
     assert.deepEqual(report.errors,[])
     assert(report.localRequests.filter(url=>url==='/yuhuai/').length>=2)
-    assert(report.localRequests.every(url=>['/yuhuai/','/favicon.ico'].includes(url)))
+    assert(report.localRequests.filter(url=>url==='/yuchu/').length>=2)
+    assert(report.localRequests.every(url=>['/yuhuai/','/yuchu/','/favicon.ico'].includes(url)))
     const images=report.profiles.flatMap(pr=>pr.screenshots).map(file=>path.join(out,file))
     await thumbnailSheet(images,path.join(out,'overview.jpg'),4,368,230)
     assert.equal(digest(fs.readFileSync(html)),report.htmlSha256,'测试期间网页被更新，需重新测试')

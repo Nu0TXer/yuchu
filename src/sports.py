@@ -12,7 +12,10 @@ def build(m, study=False):
     bright = "#9DBFC0"
     post = "#FBF2D8"
     # Four half-straights and the two semicircles make one 100-unit lap.
-    z0, straight = 0, (100 - 2 * pi * 7.45) / 4
+    radius = 7.45 if study else 7.985
+    lane = 0.49 if study else 0.445
+    z0, straight = 0, (100 - 2 * pi * radius) / 4
+    outer = radius + lane * 6
 
     def turf(x, z, w, d, y, color):
         a, b, c, e = x - w * 0.5, x + w * 0.5, z0 + z - d * 0.5, z0 + z + d * 0.5
@@ -32,25 +35,27 @@ def build(m, study=False):
         for i in range(len(a)):
             m.quad(a[i - 1], a[i], b[i], b[i - 1], color)
 
-    connect(loop(10.74, 0.01), loop(10.74, 0.128), "#AEA887")
-    connect(loop(10.74, 0.128), loop(10.60, 0.178), stone)
-    connect(loop(10.60, 0.178), loop(10.42, 0.178), "#4F9690")
-    connect(loop(10.42, 0.178), loop(7.42, 0.178), "#dc744d" if study else "#c75b46")
-    connect(loop(7.42, 0.178), loop(7.28, 0.178), "#4D9D75")
+    connect(loop(outer + 0.35, 0.01), loop(outer + 0.35, 0.146), "#AEA887")
+    connect(loop(outer + 0.35, 0.146), loop(outer + 0.21, 0.178), stone)
+    connect(loop(outer + 0.21, 0.178), loop(outer + 0.03, 0.178), "#4F9690")
+    connect(
+        loop(outer + 0.03, 0.178), loop(radius - 0.03, 0.178), "#dc744d" if study else "#c75b46"
+    )
+    connect(loop(radius - 0.03, 0.178), loop(radius - 0.17, 0.178), "#4D9D75")
     # Continuous striping around both semicircles and both straights.
     for n in range(7):
-        r = 7.45 + n * 0.49
+        r = radius + n * lane
         half = 0.031 if n in (0, 6) else 0.019
         connect(loop(r + half, 0.195), loop(r - half, 0.195), chalk)
     for side in (1, -1):
         x = 9.2 * side
-        turf(x, side * 8.92, 0.084, 2.93, 0.204, white)
-        for lane in range(6):
-            z = side * (7.695 + lane * 0.49)
-            turf(x - side * (0.23 + lane * 0.59), z, 0.075, 0.39, 0.211, white)
-            turf(-side * (6.8 - lane * 0.76), z, 0.09, 0.33, 0.209, "#F6BB58")
+        turf(x, side * (radius + 3 * lane), 0.084, 6 * lane, 0.204, white)
+        for i in range(6):
+            z = side * (radius + (i + 0.5) * lane)
+            turf(x - side * (0.23 + i * 0.59), z, 0.075, 0.39, 0.211, white)
+            turf(-side * (6.8 - i * 0.76), z, 0.09, 0.33, 0.209, "#F6BB58")
 
-    grass = loop(7.28, 0.178)
+    grass = loop(radius - 0.17, 0.178)
     for i, p in enumerate(grass):
         m.tri((0, 0.178, z0), grass[i - 1], p, "#65AD6B")
 
@@ -97,7 +102,7 @@ def build(m, study=False):
         # Small white goal with a slanted back and cream woven net lines.
         for k in (-1, 1):
             z = z0 + k * 0.91
-            m.box(s * X, 0.62, z, 0.07, 0.82, 0.07, white)
+            m.box(s * X, 0.608, z, 0.07, 0.849, 0.07, white)
             m.beam((s * X, 1.014, z), (s * (X + 0.60), 0.25, z), 0.024, white, n=4)
             m.box(s * (X + 0.3), 0.255, z, 0.60, 0.038, 0.038, white)
         m.box(s * X, 1.027, z0, 0.07, 0.067, 1.88, white)

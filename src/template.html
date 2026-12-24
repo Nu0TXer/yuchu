@@ -43,7 +43,7 @@ button.sel,.primary,#tour{background:var(--deep);color:#fffdf2}
 #pins{position:fixed;inset:0;pointer-events:none}
 .pin{position:absolute;pointer-events:auto;transform:translate(-50%,-100%);height:28px;padding:0 11px;font-size:12px;letter-spacing:.02em;box-shadow:0 2px 9px #10384b36;border:1px solid var(--edge);background:var(--card);gap:5px}
 .pin:before{content:'';width:6px;height:6px;border-radius:50%;background:var(--hot)}
-.pin:after{content:'';position:absolute;top:100%;height:16px;width:1px;box-shadow:0 1px 3px #08395090;background:#fffaf3;left:50%}
+.pin:after{content:'';position:absolute;top:100%;height:var(--pin-stem,16px);width:1px;box-shadow:0 1px 3px #08395090;background:#fffaf3;left:50%}
 #bottom{position:fixed;bottom:var(--safeB);left:var(--left);right:var(--right);display:flex;flex-direction:column;align-items:center;gap:11px;pointer-events:none}
 #dock,#stamp,#compare{pointer-events:auto}
 #dock{padding:6px;display:flex;max-width:100%;align-items:center}
@@ -114,7 +114,7 @@ button.sel,.primary,#tour{background:var(--deep);color:#fffdf2}
  #bottom{gap:8px}
  #foot{justify-content:center}#hint{display:none}
  #stamp{font-size:11px}
- .pin{font-size:10px;padding:0 6px;height:21px;gap:3px}.pin:before{width:4px;height:4px}.pin:after{height:8px}
+ .pin{font-size:10px;padding:0 6px;height:21px;gap:3px}.pin:before{width:4px;height:4px}.pin:after{height:var(--pin-stem,8px)}
  #toast{top:23%}
 }
 @media(max-width:380px) and (min-height:561px){
@@ -136,7 +136,7 @@ button.sel,.primary,#tour{background:var(--deep);color:#fffdf2}
  #locs button:nth-child(8){margin-left:0}#locs button:nth-child(8):before{display:none}
  #compare{padding:6px 11px;font-size:11px;height:29px}
  #diagram{padding:7px;gap:3px}#diagram h2{font-size:14px}#diagram p{font-size:10px}
- .pin{font-size:10px;padding:0 6px;height:19px}.pin:after{height:8px}.pin:before{display:none}
+ .pin{font-size:10px;padding:0 6px;height:19px}.pin:after{height:var(--pin-stem,8px)}.pin:before{display:none}
 }
 @media(max-height:560px) and (max-width:705px){
  #dock #tour svg{display:none}

@@ -92,12 +92,12 @@ function createCampusGL(canvas,viewer,g){
       float contact=.29*exp(-r*.036)+.069*exp(-r*.008);
       frag.rgb*=1.-contact*vec3(1.,.83,.72);
     }
-    if(d>0.&&eye.z>47.98){
+    if(d>0.&&eye.y<8.&&eye.z>island.y+island.w-.02){
       vec3 ray=uv.x*X+uv.y*Y-Z;
       float t=(1.602-eye.y)/ray.y;
       vec3 p=eye+ray*t;
-      if(ray.y<0.&&t>nearZ&&t<400.&&p.z>=47.98){
-        vec2 v=(p.xz-vec2(0.,48.))/1.68;
+      if(ray.y<0.&&t>nearZ&&t<400.&&p.z>=island.y+island.w-.02){
+        vec2 v=(p.xz-vec2(0.,island.y+island.w))/1.68;
         vec2 joint=abs(v-round(v));
         float tile=.988+.009*cos(dot(floor(v),vec2(16.,21.)));
         float f=tile-.081*clamp(1.-min(joint.x,joint.y)*80.,0.,1.);

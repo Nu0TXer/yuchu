@@ -189,7 +189,7 @@ const ModelViewer=(()=>{
     const top=rgb(D?t.sky:t.top),bot=rgb(D?t.horizon:t.bot),radius=clamp(Math.round(camV.k*.18),1,7)
     // Outside the diorama, a mathematical pavement continues up to the slab edge.
     // This is a background only, it never moves or removes a building.
-    const forecourt=D&&pos[2]>47.98,ground=[213,199,177].map((v,i)=>v*t.sun[i]*.92+t.tint[i])
+    const limit=g.island[1]+g.island[3],forecourt=D&&pos[1]<8&&pos[2]>limit-.02,ground=[213,199,177].map((v,i)=>v*t.sun[i]*.92+t.tint[i])
     const [ix,iz,rx,rz]=g.island,showShadow=!D&&eye[1]>.16
     const near=radius*w,occlusion=fast?0:.04
     let seed=2027
@@ -210,9 +210,9 @@ const ModelViewer=(()=>{
         if(groundZ>0&&groundZ*depth<1){
           const sx=(x-w0)*ik/D
           const pz=pos[2]+groundZ*(sx*C[0][2]+sy*C[1][2]-eye[2])
-          if(pz>=47.98){
+          if(pz>=limit-.02){
             const px=pos[0]+groundZ*(sx*C[0][0]+sy*C[1][0]-eye[0])
-            const u=px/1.68,v=(pz-48)/1.68
+            const u=px/1.68,v=(pz-limit)/1.68
             const tile=.988+.009*Math.cos(Math.floor(u)*16+Math.floor(v)*21)
             const joint=Math.min(Math.abs(u-Math.round(u)),Math.abs(v-Math.round(v)))
             const f=tile-.081*clamp(1-joint*80,0,1)

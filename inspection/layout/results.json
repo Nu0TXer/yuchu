@@ -45,7 +45,7 @@
     "width": 375,
     "height": 812,
     "view": "overview",
-    "buttons": 27,
+    "buttons": 28,
     "issues": []
   },
   {
@@ -66,7 +66,7 @@
     "width": 390,
     "height": 844,
     "view": "overview",
-    "buttons": 27,
+    "buttons": 28,
     "issues": []
   },
   {
@@ -87,7 +87,7 @@
     "width": 430,
     "height": 932,
     "view": "overview",
-    "buttons": 27,
+    "buttons": 28,
     "issues": []
   },
   {
@@ -129,7 +129,7 @@
     "width": 667,
     "height": 375,
     "view": "overview",
-    "buttons": 26,
+    "buttons": 27,
     "issues": []
   },
   {
@@ -150,7 +150,7 @@
     "width": 844,
     "height": 390,
     "view": "overview",
-    "buttons": 26,
+    "buttons": 27,
     "issues": []
   },
   {
@@ -171,7 +171,7 @@
     "width": 915,
     "height": 412,
     "view": "overview",
-    "buttons": 26,
+    "buttons": 27,
     "issues": []
   },
   {
@@ -213,7 +213,7 @@
     "width": 1366,
     "height": 768,
     "view": "overview",
-    "buttons": 27,
+    "buttons": 28,
     "issues": []
   },
   {
