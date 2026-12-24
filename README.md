@@ -1,6 +1,6 @@
 # 聿见 · 汕头市聿怀初级中学
 
-**[Nu0TXer/yuchu](https://github.com/Nu0TXer/yuchu) · 私有工程，未启用 GitHub Pages。**
+**[在线漫游](https://nu0txer.github.io/yuchu/)**　·　[从校门口看双塔](https://nu0txer.github.io/yuchu/#yh/7,1,0,7.786,36,0,-0.14643,26.12,19.59,36.5,0,0,0)　·　[私有工程](https://github.com/Nu0TXer/yuchu)
 
 从 GitHub 的 **Code → Download ZIP** 下载并解压，双击 `dist/index.html`。也可单独下载 [index.html](dist/index.html) 原文件。GitHub 文件预览中无法直接操作三维场景。
 
@@ -122,4 +122,10 @@ python src/serve.py --port 8080
 
 浏览器打开 [http://127.0.0.1:8080/yuchu/](http://127.0.0.1:8080/yuchu/)。本机也保留旧预览路径 `/yuhuai/`，便于复核原验收记录。两条路径都只提供同一份网页。
 
-仓库 `Nu0TXer/yuchu` 用于私有保存，分支为 `main`。推送代码不会发布网页。[部署模板](deploy/pages.yml.example)放在工作流目录之外，仅供将来另行决定上线时参考。若将来公开展示，只需提供 `dist/index.html`。建模源文件、工作记录、图集和临时目录无需随站点一同发布。
+### 正式网站与私有工程
+
+[网站](https://nu0txer.github.io/yuchu/)面向所有访客，无需登录。在线网页包含渲染所需的脚本和完整 GLB，访客可保存网页并提取模型。其余工程资料保留在私有仓库。
+
+- `main` 保存完整工程，推送到这里不会更新网站。
+- `gh-pages` 是独立发布分支，GitHub Pages 从根目录发布。只包含与 `dist/index.html` 字节一致的 `index.html` 和空标记 `.nojekyll`。网站启用了 HTTPS。
+- 更新网站时先从 `main` 构建并完成验证，再单独更新发布分支中的 `index.html`。请勿将整个主分支合入发布分支。[备用模板](deploy/pages.yml.example)没有启用。
