@@ -1,0 +1,362 @@
+{
+  "fileSha256": "d86b4ea895ffa0adb981d16d7005edd4f5a924edb32fd5271983846db3cbfbde",
+  "chromium": "159.0.8154.113",
+  "revision": "179",
+  "meshes": 49,
+  "triangles": 161002,
+  "details": [
+    {
+      "name": "Stone_-_Street_island",
+      "material": "Stone and paving",
+      "triangles": 432,
+      "positionSha256": "006122c1dabd7f598d203fcb58d9d0da4bf4be35571dd61912323a31acd69c62",
+      "colorSha256": "c31e1d74191799c7968b269390c5c23e660dc788f56ecfb13c30d0e4e06e64d1"
+    },
+    {
+      "name": "Stone_-_Streets_and_courts",
+      "material": "Stone and paving",
+      "triangles": 782,
+      "positionSha256": "9b3edf89b2e05d463f32b9bf4b30e315498683a38464f75fa5d8523389505fe7",
+      "colorSha256": "8262f2f473313cffe4817a2fa1115f60370c775f82081632b5f069cbe6f5e50b"
+    },
+    {
+      "name": "Gate_-_Six_piers_and_outer_returns",
+      "material": "Porcelain and plaster",
+      "triangles": 2868,
+      "positionSha256": "bc0fc670801b47ac2001110b2fffd3879e7060d01d2bd6ef9a1374bb97ba8a53",
+      "colorSha256": "eb5a31e44ecbac769d19803805a8d594ee6cca8fef74f11b9a0f2d764b8959b6"
+    },
+    {
+      "name": "Gate_-_Yuhuai_lettering_and_seal",
+      "material": "Porcelain and plaster",
+      "triangles": 4231,
+      "positionSha256": "5d910ef9acd6ced97ad64c3afe479b77b2e59901d2ef56634e3a6e96d5a2548b",
+      "colorSha256": "10421ee8326be2d77d30fe8390fdf4c8dcfc78f033e63fc489cdb3669d2a9413"
+    },
+    {
+      "name": "West_-_Teaching_wing",
+      "material": "Porcelain and plaster",
+      "triangles": 4138,
+      "positionSha256": "ef961609efb58e3e8d37e9942b3135da28f2ac9b5b0780faa400698ec8cfc51f",
+      "colorSha256": "68084a929b3656eb90630c366bfcbbe4961fef8f010ad933b665d45c495c40ad"
+    },
+    {
+      "name": "Window_-_Wing_gallery",
+      "material": "Window satin blue",
+      "triangles": 168,
+      "positionSha256": "8029fba818241d5e476e212c3e5b6025a422cef7eb61e6b0143cdc00c54350fd",
+      "colorSha256": "7ab544bd44a7e1a5fe5b71c7795adc29a4488e61f79d5b34c6fcd0ba5339a001"
+    },
+    {
+      "name": "Window_-_Wing_exterior",
+      "material": "Window satin blue",
+      "triangles": 168,
+      "positionSha256": "327d3c3ed672797628c23f001ad2ea168b0700fa259b9a887ba289e3090ae212",
+      "colorSha256": "d2f837e5c550e123815a82979d24e82d00aa9e3d763c14365adf87d5c422891d"
+    },
+    {
+      "name": "Window_-_Wing_ends",
+      "material": "Window satin blue",
+      "triangles": 56,
+      "positionSha256": "c41b560644a835aabb2789371692e3bd23b6d78620d191ecbc5c4b75386084ad",
+      "colorSha256": "7d03770eabb969b32c648d9f99cd21aa9eb23d47850ee74e41cc39f275dc4f2b"
+    },
+    {
+      "name": "Stair_-_D",
+      "material": "Porcelain and plaster",
+      "triangles": 10670,
+      "positionSha256": "c339be78b4a5b14171d61635c3f3820eeeb17862a83393ef4178100e0ffea535",
+      "colorSha256": "7d12940cc02a25c009ca8dbec8a5f9812876420c58af651676b616a70e9428b9"
+    },
+    {
+      "name": "Window_-_Tower_D",
+      "material": "Window satin blue",
+      "triangles": 196,
+      "positionSha256": "2a380d38e29f6f6969596d7e4de29f4dab2b1d4954726aa4c0a7855fa82fcc2e",
+      "colorSha256": "74d4b3a2dff8644a3a74283b7fe57d1ff117a56cf4bd6517747ea9a61ce34cdb"
+    },
+    {
+      "name": "Stair_-_B",
+      "material": "Porcelain and plaster",
+      "triangles": 3888,
+      "positionSha256": "dd6000ba981f9d8d08b3f8446002e128dfca6cbd7560d89ac7cc3ff80c780ae1",
+      "colorSha256": "d8b32dc9ccc3e1e7983dd657f978954214add22a591574e9533ffccb3d055b53"
+    },
+    {
+      "name": "Window_-_Stair_B",
+      "material": "Window satin blue",
+      "triangles": 12,
+      "positionSha256": "79649659911659f038a14c42f9f4f46d46380d194ef0aa87dc29306757609bfb",
+      "colorSha256": "be76c3fc3aba6bc4d102a597ab39412ddd6812260a8d9e8c48ad2d8bfd36001e"
+    },
+    {
+      "name": "East_-_Teaching_wing",
+      "material": "Porcelain and plaster",
+      "triangles": 4138,
+      "positionSha256": "94a824510cb6dc1a57f5ed9729bc7c083e78bb75d3b96aebdbd2cbbb6242b094",
+      "colorSha256": "a335dc571614593316137ecf719db2353dfa9b7f46cdfbc0ba3ea4fc62ccb769"
+    },
+    {
+      "name": "Stair_-_C",
+      "material": "Porcelain and plaster",
+      "triangles": 11301,
+      "positionSha256": "edea2c40df1b4b4949653ab5d4417a21f726e7440c2088cf479880c7622ed672",
+      "colorSha256": "6379948a2127b05caa3f3d08996c403dc6359f0bc8532e6265adb90dfe09b01e"
+    },
+    {
+      "name": "Window_-_Tower_C",
+      "material": "Window satin blue",
+      "triangles": 196,
+      "positionSha256": "b5ca033493aa20814eea93262aa174d7eddd44ea6465604dbb6ac8d772db3492",
+      "colorSha256": "ff15270034d28858ab2fda27d51b1de6fe919d0aa91ac36de520e85bd76dab93"
+    },
+    {
+      "name": "Stair_-_A",
+      "material": "Porcelain and plaster",
+      "triangles": 3888,
+      "positionSha256": "0fd71a1c9a1ebccab334f31a4e99820cefd90f61b6bdfd999063cd1ae77cb7fc",
+      "colorSha256": "d8b32dc9ccc3e1e7983dd657f978954214add22a591574e9533ffccb3d055b53"
+    },
+    {
+      "name": "Window_-_Stair_A",
+      "material": "Window satin blue",
+      "triangles": 12,
+      "positionSha256": "e1cc51f5aeb1fce99b101fb66f285ca58cc7b945871420c1ee9bf1903c454e90",
+      "colorSha256": "287871c5ae365ebb1cfd83a558180d67594434b760df082492bb200793d97277"
+    },
+    {
+      "name": "Atrium_-_Back_galleries",
+      "material": "Porcelain and plaster",
+      "triangles": 19240,
+      "positionSha256": "693cefdaad987be469c46fb2ae34a5f4668eb967df9148a64671f5379ee41c13",
+      "colorSha256": "4bcf13479e5c66d1e85bf07a215732d6ab9ad153d4f1cc6965df68ea23785350"
+    },
+    {
+      "name": "Window_-_Inner_gallery",
+      "material": "Window satin blue",
+      "triangles": 234,
+      "positionSha256": "853696c3544838989563f22a947b460522ab5820e6197b6abe34d23f3b0e3b56",
+      "colorSha256": "0ad9549589cd7824b760479c8332eaa18de97583a53afd1cac4bc54967ac7402"
+    },
+    {
+      "name": "Crown_-_Blue_pergola",
+      "material": "Porcelain and plaster",
+      "triangles": 1572,
+      "positionSha256": "c4835e25d9615e462eb6cd27d576296838843c29b3e430627c31e0dfbe0aa9ed",
+      "colorSha256": "02198a5188f355c712e38ca148315ee2e7742a43a2b759fc757b5ddde6517e99"
+    },
+    {
+      "name": "Atrium_-_Front_galleries",
+      "material": "Porcelain and plaster",
+      "triangles": 10906,
+      "positionSha256": "2180fd26cdb10aa14bd32d8a72302d6adc0114bfc712b8cc0710640aabc14573",
+      "colorSha256": "5071ab6195d4fd48492bb2dfe56d1c4a22050a3b10ce96ce1c745f20f1774a64"
+    },
+    {
+      "name": "Front_arc_-_Tiled_piers_and_parapet",
+      "material": "Porcelain and plaster",
+      "triangles": 1284,
+      "positionSha256": "ac540da0c44398b4509c4b4c9e3c9e3989e9c00554d4023911bce9c42796b4cd",
+      "colorSha256": "cc31b607e5a7a1437d40eb8dd7c1e98f9ee44d86766805d235c591f970dbe3a6"
+    },
+    {
+      "name": "Crown_-_Verified_roof_inscription",
+      "material": "Porcelain and plaster",
+      "triangles": 8188,
+      "positionSha256": "75a41749119980f3943019f3a8ad7594c3591accb99c13e03a65fb655007516d",
+      "colorSha256": "f0f6413c76c22897401ea87264a43a2c498c7dfe781153a4ea78f0279a459008"
+    },
+    {
+      "name": "Field_side_-_Stepped_bays",
+      "material": "Porcelain and plaster",
+      "triangles": 5936,
+      "positionSha256": "3acdb53430cb841fae9b7b443de4ec57fc7b583a108f08cfc87c6919e0c3ed9e",
+      "colorSha256": "a9c3ba1f660414cecb5c23ae9f42ed6ae39f6b3094e48c55a9f1a3bce39a84a6"
+    },
+    {
+      "name": "Window_-_Field_side",
+      "material": "Window satin blue",
+      "triangles": 192,
+      "positionSha256": "1154496704387054bc62e267ee3ba49a388e41ef41d330bbe6cf6e35e72289eb",
+      "colorSha256": "59c05b0cb4a13858f256a164b72c7469d36d1c2d88dcce23e11f45be24f14f5e"
+    },
+    {
+      "name": "Window_-_Field_returns",
+      "material": "Window satin blue",
+      "triangles": 48,
+      "positionSha256": "1fec877ffa6224687d69a1e7c7133a7cfcd18be65836b1b333ac26fa1b12b177",
+      "colorSha256": "75b7b10a02908a4764625804f831901445fd266b80799fde374920dfd9a9091c"
+    },
+    {
+      "name": "Field_side_-_Crest_wall",
+      "material": "Porcelain and plaster",
+      "triangles": 874,
+      "positionSha256": "3a29f7ad3e1631ffcabe6b21069a0620e0cbd3ba6b18665515de9bdd023e19d7",
+      "colorSha256": "8a0e858837d0bbc3479707f86275b8d223dfc556e3da56bdececc3eae6fa36c1"
+    },
+    {
+      "name": "Field_side_-_Colonnade_and_platform",
+      "material": "Porcelain and plaster",
+      "triangles": 684,
+      "positionSha256": "c8bf8f1d8805c665a1a14672dceb4a0190b9709611db27f87b2ee3f2a20c848c",
+      "colorSha256": "6b10afcc22a7744b847ca5d90eb35cb75705e7222c8d3445e11cf279d786e132"
+    },
+    {
+      "name": "Window_-_Podium",
+      "material": "Window satin blue",
+      "triangles": 10,
+      "positionSha256": "bf1db434da5a1298c984599e87fc5f75645c4508cc55300903354cb0f069089e",
+      "colorSha256": "4a77a68d04d6c4ba14e55fca28bb222b5525c0b6c0ce13e44f2ff6cea88fcfd4"
+    },
+    {
+      "name": "Hall_-_Bronze_fins_2018",
+      "material": "Porcelain and plaster",
+      "triangles": 6546,
+      "positionSha256": "f21fc4a361c551b4b9521a7009dcba35038d66d2f443d7e3ea24854b5f2a3b3e",
+      "colorSha256": "c68507bc513025dbbc149cd0b3520bc47c957d403f07a24353159ad3a73f4eca"
+    },
+    {
+      "name": "Hall_-_Duan_Yi_Cheng_Ai",
+      "material": "Porcelain and plaster",
+      "triangles": 3196,
+      "positionSha256": "a54c09cd10e9993846d0f98aebc692cafe4dc4a7a72658c759210e63eca031ef",
+      "colorSha256": "7c912cbebf914bf35a48242e929c4d16a9b3afb6145e74ebef8666371f7f8a13"
+    },
+    {
+      "name": "Hall_-_Vertical_stone_panels",
+      "material": "Porcelain and plaster",
+      "triangles": 234,
+      "positionSha256": "f7afdf040d4b4cfd5aca42f2f516c456e326e698f6ad9688fd7279e79a449ba0",
+      "colorSha256": "d2124cc2ed6a8e68a1d4c2ce6d3529e9254ddf7b56fe9204aea6ebafc75df3af"
+    },
+    {
+      "name": "Book_-_Plinth_and_leaves",
+      "material": "Porcelain and plaster",
+      "triangles": 1120,
+      "positionSha256": "dbf2f67f8ab8b11bff18a610db1fb0d1f6c3f2b590d88739dc0960a522bb0f00",
+      "colorSha256": "945c9e9eeb0df6ee19ce2fa923dfb608cd5c622d612a35bc00f7eaa8ddd93c9d"
+    },
+    {
+      "name": "Metal_-_Globe_and_relief",
+      "material": "Bronze and silver",
+      "triangles": 3120,
+      "positionSha256": "d990d28f0ab3722aafd84a18e5d1feab163ae96d332d98d412ca1152ad46ecb8",
+      "colorSha256": "4776e6104c56ac52c20c4c02616a916d3ea05c3206157b9711f3011a1fa896ec"
+    },
+    {
+      "name": "Metal_-_Graticule_and_orbits",
+      "material": "Bronze and silver",
+      "triangles": 2740,
+      "positionSha256": "bc76783ade0ba1e6c6d638a72b22487471395e12a6cd3974fa94bae19cd27718",
+      "colorSha256": "f3075fc5e504a0d3e25662cc2457feff6a388894d59a34e8d4fa606e597e976f"
+    },
+    {
+      "name": "Foliage_-_Flower_bowls",
+      "material": "Foliage",
+      "triangles": 2592,
+      "positionSha256": "1e259c0e8450ed1cbc0022d9e066ccb5ac0020a8efd6575bd103c9bbb4742cdb",
+      "colorSha256": "f6058b5c5c243abe5c40211a011dbbaee786ff8b0e4025ef054f5bbb41929c4b"
+    },
+    {
+      "name": "Rear_-_West_return",
+      "material": "Porcelain and plaster",
+      "triangles": 1472,
+      "positionSha256": "47fd8686cedc795782005ea939e373b43695e3b228e6ae34c5ec8c40cdf18b38",
+      "colorSha256": "e0a0715ca72ea7f1b16dee09d7717444bbc80967d2b5c65b2415d644d86ae7bd"
+    },
+    {
+      "name": "Window_-_Rear",
+      "material": "Window satin blue",
+      "triangles": 240,
+      "positionSha256": "fae4e550d367f497fb3025763859b249043325a5c136de2a057f365ad955d8c1",
+      "colorSha256": "a1280611f43c3003633ec7fcb272c393795471acda8cd695c223164a76b5a2f8"
+    },
+    {
+      "name": "Window_-_Rear_ends",
+      "material": "Window satin blue",
+      "triangles": 64,
+      "positionSha256": "5c07d7a9cb9538cc64f01486013e9e255a7f396e9af1114517f32e60916cc2b2",
+      "colorSha256": "7ce768c187a47fe59d5cd8bc0f04d2c9d3465e51aa4d1148925c60cb2a5c61e4"
+    },
+    {
+      "name": "Rear_-_Long_block",
+      "material": "Porcelain and plaster",
+      "triangles": 2884,
+      "positionSha256": "d18c73c8705bfde032adc782c1fe056c291f9f9c92ff795b2c878a7d8ed5fe21",
+      "colorSha256": "59413996b7a06585057f15068f12dde02f4393e822482a2cdc0ba26ec647163f"
+    },
+    {
+      "name": "Stone_-_Athletics",
+      "material": "Stone and paving",
+      "triangles": 2122,
+      "positionSha256": "af1c3da361694f47174ba5f612f0e66a253416f4781a327a21ed95a56b5bef1b",
+      "colorSha256": "e1c0bdcc2f2a333c4c8a7ad1143ad9d0bb587fc1da1dcddda83508361089e241"
+    },
+    {
+      "name": "Stone_-_Basketball_and_badminton",
+      "material": "Stone and paving",
+      "triangles": 1644,
+      "positionSha256": "bfd956fb0ba22f1df25fd337356983b74721c4c9ab8d2fd6f3611b9ac9526f47",
+      "colorSha256": "2660537efceef3b355365213ca3513dfa73b7b46b85c62b38ec67906c05d10d8"
+    },
+    {
+      "name": "Canopy_-_West_touchline",
+      "material": "Porcelain and plaster",
+      "triangles": 468,
+      "positionSha256": "0209f61ae9ee41de683d5f864bb5d1540eba8e40bc147bd26c696296c388b466",
+      "colorSha256": "7b8325f5e79c97c68168085704ea7ff1ded1f880a22e042f0e3447aa2aca44e6"
+    },
+    {
+      "name": "Railings_-_Perimeter_and_nets",
+      "material": "Porcelain and plaster",
+      "triangles": 5280,
+      "positionSha256": "4ad6708539022fb2adbae521d9645a3a125051fc38053bc917ed9f0aef9d1f1d",
+      "colorSha256": "5a55465459a21974dcba8a3b0c0833ff9a2d358ef22d70cd55eb6f030e8294c1"
+    },
+    {
+      "name": "Foliage_-_Banyan_avenue",
+      "material": "Foliage",
+      "triangles": 26568,
+      "positionSha256": "fff2ccdfa31c4f180ca09cb320d7b8702af164731127602efad14360f89d95ba",
+      "colorSha256": "5ef2252c3361ccbfff57b4b62ca49ce3b79f29cfe4c8022b23221b9e2c659544"
+    },
+    {
+      "name": "Foliage_-_Palms",
+      "material": "Foliage",
+      "triangles": 2632,
+      "positionSha256": "d034aedde222866d233733df181535c58323c2d81b8ddbe8bf64430f49d00558",
+      "colorSha256": "7f329bb7ec1760f2517f1b99dca80ef7f60dd8ba85945e09167125fc8ac3ac72"
+    },
+    {
+      "name": "Furniture_-_Street_lighting",
+      "material": "Porcelain and plaster",
+      "triangles": 784,
+      "positionSha256": "14d16f1408a972bea24116b82fc4d13bf085c1affabe66e247c355bd43ba7769",
+      "colorSha256": "23f61a0f9f1e3847e4644bf73ccaa423c47524585d017d78f0693206f28861b3"
+    },
+    {
+      "name": "Lamp_-_Opal",
+      "material": "Lamp opal",
+      "triangles": 840,
+      "positionSha256": "c0036255b2e6c1fa8be090b2a3c146881ca039a28ff4f2a902796be855aea950",
+      "colorSha256": "1e6e456857759b458dba8e07d55d70ab2ec64b0bf2d98a48d62f7084112a1280"
+    },
+    {
+      "name": "Lamp_-_Sports",
+      "material": "Lamp opal",
+      "triangles": 144,
+      "positionSha256": "b93205e570cd6fb6317ede689ad61f244b7c96fd7931b7c178b80b262cd040d0",
+      "colorSha256": "3df173f5fa0dd44e73aca584d73c67b8afdabc87a7ba676ddec9061af5e38808"
+    }
+  ],
+  "min": [
+    -31,
+    0,
+    -82.1108627319336
+  ],
+  "max": [
+    31,
+    18.27899932861328,
+    48
+  ]
+}

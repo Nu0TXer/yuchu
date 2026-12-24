@@ -1,0 +1,22 @@
+{
+  "name": "yuhuai-campus",
+  "version": "2.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.12"
+  },
+  "description": "Local regression tests for 聿见",
+  "scripts": {
+    "render": "node tests/render.cjs",
+    "parity": "node tests/parity.cjs",
+    "three": "node tests/three.cjs",
+    "layout": "node tests/layout.cjs",
+    "compare": "node tests/compare.cjs",
+    "test": "node tests/browser.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1",
+    "sharp": "0.35.5",
+    "three": "0.179.1"
+  }
+}

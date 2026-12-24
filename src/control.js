@@ -1,0 +1,415 @@
+/* The UI is deliberately separate from the render surface. Exports only contain
+ * the model. Legacy #yh codes remain readable after adding perspective cameras. */
+'use strict'
+const el=id=>document.getElementById(id),viewer=ModelViewer,{themes,scenes}=viewer
+let land=el('land'),ctx,g,gpu=null,ready=false,frames=0
+const limit=(v,l,h)=>Math.min(h,Math.max(l,v))
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+let o={...scenes[0]},loc=0,mode=1,markers=true,overhead=false,compare=false
+let pending=0,settle=0,note=0,current=null,previous=null
+let tour=false,paused=false,elapsed=0,begin=0,raf=0,lastTick=0
+const stop=(id)=>clearTimeout(id)
+const msg=(s,time=1900)=>{
+  stop(note);el('toast').textContent=s;el('toast').hidden=false
+  note=setTimeout(()=>el('toast').hidden=true,time)
+}
+const icons=[
+  '<path d="M2 18h20M4 21h16M6 15a6 6 0 0 1 12 0M3 11 1 10m5-4L5 4m16 7 2-1M18 6l1-2M12 4V1"/>',
+  '<circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5M18.5 18.5 20 20M4 20l1.5-1.5M18.5 5.5 20 4"/>',
+  '<path d="M2 17h20M5 21h14M6 17a6 6 0 0 1 12 0M3 11 1 10m5-3L4 5m17 6 2-1M18 7l2-2M12 2v6m-2-2 2 2 2-2"/>',
+  '<path d="M21 15a9 9 0 1 1-12-12 9 9 0 0 0 12 12Z"/>'
+]
+const icon=s=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+s+'</svg>'
+function button(id,label,act){
+  const b=document.createElement('button')
+  b.innerHTML=label;b.onclick=act;el(id).appendChild(b);return b
+}
+const times=themes.map((t,k)=>{
+  const b=button('time',icon(icons[k])+t.name,()=>{mode=k;sync();draw()})
+  b.title=t.name;b.setAttribute('aria-label',t.name);return b
+})
+const locs=scenes.map((s,k)=>{
+  const b=button('locs',s.name,()=>go(k))
+  b.title=s.name+' ('+k+')';return b
+})
+const pins=viewer.tags.map(([k])=>{
+  const b=button('pins',scenes[k].name,()=>go(k))
+  b.className='pin';b.hidden=true;return b
+})
+function check(b,v){
+  b.classList.toggle('sel',v);b.setAttribute('aria-pressed',String(v))
+}
+function sync(){
+  times.forEach((b,i)=>check(b,i===mode))
+  locs.forEach((b,i)=>check(b,i===loc&&!overhead))
+  document.body.classList.toggle('night',mode===3)
+  document.body.classList.toggle('split',compare)
+  document.body.classList.toggle('detail',loc!==0||o.w<70)
+  el('caption').hidden=!loc||overhead
+  el('caption').innerHTML='<strong>'+scenes[loc].name+'</strong>'+scenes[loc].caption
+  el('tourText').textContent=tour?'暂停导览':paused?'继续导览':'校园导览'
+  const b=el('tour')
+  b.querySelector('svg')?.remove()
+  b.insertAdjacentHTML('afterbegin',icon(tour?'<path d="M8 4v16M16 4v16" stroke-width="4"/>':'<path fill="currentColor" d="M5 3 20 12 5 21Z"/>'))
+  el('progress').style.transform='scaleX('+(elapsed/60000)+')'
+  el('marks').setAttribute('aria-pressed',String(markers))
+  check(el('bird'),overhead);check(el('compare'),compare)
+  el('compare').hidden=!overhead
+  el('diagram').hidden=!compare
+}
+function layout(W,H){
+  const mobile=W<=900&&H>560,narrow=H<=560,pad=narrow?5:mobile?6:12
+  const edge=Math.max(el('head').getBoundingClientRect().bottom,el('time').getBoundingClientRect().bottom)
+  const top=edge+pad
+  const bar=el('bottom').getBoundingClientRect()
+  const floor=Math.min(bar.top,mobile?el('tools').getBoundingClientRect().top:H)-pad
+  const flank=mobile?5:Math.min(80,W-el('tools').getBoundingClientRect().left+pad)
+  let x=flank,y=top,w=Math.max(1,W-2*flank),h=Math.max(1,floor-top)
+  if(compare){
+    let box
+    if(H>W&&mobile){
+      const half=h*.485
+      box=[x+4,y+h-half,Math.max(1,w-8),half];h=half
+    }else{
+      const half=w*.49
+      const panel=Math.min(h*.88,half)
+      box=[x+w*.75-panel/2,y,panel,h];w=half
+    }
+    const [left,t,width,height]=box
+    Object.assign(el('diagram').style,{left:left+'px',top:t+'px',width:width+'px',height:height+'px'})
+  }
+  return [x,y,w,h]
+}
+function draw(quick=false){
+  if(!g)return
+  const W=innerWidth,H=innerHeight,small=W<901||H<=560
+  const ratio=quick?Math.min(gpu?1.35:1,Math.sqrt((gpu?1230000:235000)/(W*H))):
+    Math.min(small?2.1:2.4,Math.max(1.65,devicePixelRatio),Math.sqrt((small?1680000:3900000)/(W*H)))
+  const w=Math.max(1,Math.round(W*ratio)),h=Math.max(1,Math.round(H*ratio))
+  const bounds=layout(W,H)
+  const rect=bounds.map((x,i)=>x*(i%2?h/H:w/W))
+  if(land.width!==w||land.height!==h){land.width=w;land.height=h}
+  let camera
+  if(gpu)camera=gpu(o,w,h,mode,small,quick,rect)
+  else{
+    const {pixels,camV}=viewer.render(g,o,w,h,mode,small,quick,false,rect)
+    ctx.putImageData(new ImageData(pixels,w,h),0,0)
+    camera=camV
+  }
+  current={camera,scale:camera.k*W/w}
+  frames++
+  const occupied=[]
+  pins.forEach((b,i)=>{
+    if(quick||!markers||loc!==0||compare){b.hidden=true;return}
+    const [k,...p]=viewer.tags[i],xy=viewer.pt(camera,p)
+    const x=xy[0]*W/w,y=xy[1]*H/h-(small?8:16)
+    const half=(small?8:15)+scenes[k].name.length*(small?5:6.2)
+    const bh=small?23:33
+    b.hidden=!!(x<half||x>W-half||y<bounds[1]+bh||y>bounds[1]+bounds[3]||
+      occupied.some(([u,v,m])=>Math.abs(u-x)<m+half&&Math.abs(v-y)<bh))
+    if(!b.hidden){b.style.left=x+'px';b.style.top=y+'px';occupied.push([x,y,half])}
+  })
+}
+function request(){
+  if(pending||!g)return
+  pending=requestAnimationFrame(()=>{
+    pending=0;draw(true);stop(settle)
+    settle=setTimeout(()=>{sync();draw()},170)
+  })
+}
+function clearMotion(){
+  cancelAnimationFrame(pending);pending=0;cancelAnimationFrame(raf);stop(settle)
+}
+function cancel(){
+  clearMotion()
+  if(tour||paused){tour=paused=false;elapsed=0;sync()}
+}
+function go(n){
+  if(!scenes[n])return
+  cancel();overhead=compare=false;previous=null;loc=n;o={...scenes[n]}
+  sync();draw()
+}
+function zoom(f){
+  const low=o.d?Math.max(2,o.d*.25):4
+  const high=o.d?o.d*2.6:300
+  const wide=limit(o.w*f,low,high)
+  o.h*=wide/o.w;o.w=wide;request()
+}
+function pan(dx,dy){
+  const s=current?.scale||1
+  const b=viewer.basis(o.a,o.e)
+  for(let i=0;i<3;i++){
+    const key='xyz'[i]
+    let next=o[key]-(b[0][i]*dx+b[1][i]*dy)/s
+    const offset=(o.d||0)*b[2][i]
+    if(i===1)next=limit(next,o.d?1.92-offset:-8,o.d?28-offset:35)
+    else next=limit(next,-72-offset,72-offset)
+    o[key]=next
+  }
+  request()
+}
+function orbit(dx,dy){
+  const old=viewer.basis(o.a,o.e)[2],previousA=o.a
+  if(overhead){overhead=compare=false;previous=null;sync()}
+  o.a-=dx*.0075
+  if(o.d&&loc!==4){
+    // Turn around the optical centre. A look up from the courtyard must not
+    // arc through an upper gallery when the visitor drags down on screen.
+    o.e=limit(o.e+dy*.0054,-1.53,.89)
+    const after=viewer.basis(o.a,o.e)[2]
+    for(let i=0;i<3;i++)o['xyz'[i]]+=o.d*(old[i]-after[i])
+  }else if(o.d){
+    o.a=limit(o.a,-1.49,1.49)
+    // Glide inside the line of C and D while orbiting the book. Applying
+    // differences makes the move reversible, also after sharing a side view.
+    const side=a=>{
+      const t=limit((Math.abs(a)-.29)/.63,0,1)
+      return t*t*(3-2*t)
+    }
+    const from=side(previousA),to=side(o.a)
+    const radius=5.65+(o.d-5.65)/(1-.825*from)
+    // Preserve a closer camera taken over during the guided approach.
+    const gain=limit((radius-5.65)/(scenes[4].d-5.65),0,1)
+    o.d=5.65+(radius-5.65)*(1-.825*to)
+    o.y+=2.56*gain*(from-to)
+    const zoom=(1-.483*to*gain)/(1-.483*from*gain)
+    o.w*=zoom;o.h*=zoom
+    o.e=limit(o.e+dy*.0054,Math.asin(limit((1.93-o.y)/o.d,-.98,.97)),1.10)
+  }else o.e=limit(o.e+dy*.0054,0,Math.PI/2)
+  request()
+}
+const fingers=new Map()
+function pair(){
+  const [a,b]=[...fingers.values()]
+  return [(a.x+b.x)*.5,(a.y+b.y)*.5,Math.max(1,Math.hypot(a.x-b.x,a.y-b.y))]
+}
+function bindCanvas(){
+  land.oncontextmenu=e=>e.preventDefault()
+  land.onpointerdown=e=>{
+    cancel();land.setPointerCapture(e.pointerId);fingers.set(e.pointerId,{x:e.clientX,y:e.clientY})
+  }
+  land.onpointermove=e=>{
+    const last=fingers.get(e.pointerId)
+    if(!last)return
+    const before=fingers.size===2?pair():null
+    fingers.set(e.pointerId,{x:e.clientX,y:e.clientY})
+    if(before){
+      const after=pair()
+      pan(after[0]-before[0],after[1]-before[1])
+      zoom(before[2]/after[2])
+    }else if(fingers.size===1){
+      if(e.shiftKey||e.buttons===2)pan(e.clientX-last.x,e.clientY-last.y)
+      else orbit(e.clientX-last.x,e.clientY-last.y)
+    }
+  }
+  land.onpointerup=land.onpointercancel=land.onlostpointercapture=e=>{
+    fingers.delete(e.pointerId)
+    if(!fingers.size&&!pending){stop(settle);settle=setTimeout(()=>{sync();draw()},100)}
+  }
+  land.addEventListener('wheel',e=>{
+    e.preventDefault()
+    if(tour||paused)cancel()
+    zoom(Math.exp(limit(e.deltaY,-170,170)*.00165))
+  },{passive:false})
+}
+el('plus').onclick=()=>{cancel();zoom(.79)}
+el('minus').onclick=()=>{cancel();zoom(1.2658)}
+function bird(){
+  cancel()
+  if(overhead){
+    overhead=compare=false
+    if(previous){loc=previous.loc;o=previous.o;previous=null}
+    else{loc=0;o={...scenes[0]}}
+  }else{
+    previous={loc,o:{...o}}
+    overhead=true;loc=0;o={...scenes[0],x:0,z:-17,a:0,e:Math.PI/2,w:84,h:138}
+  }
+  sync();draw()
+}
+el('bird').onclick=bird
+el('compare').onclick=()=>{compare=!compare;sync();draw()}
+el('home').onclick=()=>go(0)
+el('marks').onclick=()=>{
+  markers=!markers
+  if(markers&&loc)go(0)
+  else{sync();draw()}
+}
+// The bounded shots use independent short tracks. No diagonal flight through
+// buildings is inferred between photographs with unknown connecting positions.
+const route=scenes[9]?[7,2,4,8,3,9,5,6,0]:[7,2,4,8,3,5,6,0]
+const duration=60000/route.length
+function frame(ms){
+  const index=Math.min(route.length-1,Math.floor(ms/duration)),next=route[index],v=scenes[next]
+  let p=limit((ms-index*duration)/duration,0,1)
+  p=reduced?.5:p*p*(3-2*p)
+  const s=p*2-1
+  o={...v}
+  let scale=1
+  switch(next){
+    case 7:
+      o.d*=1.045-.09*p
+      o.e=Math.asin(v.d*Math.sin(v.e)/o.d)
+      scale=1.065-.135*p
+      break
+    case 2:o.a+=.17*s;o.e-=.08*s;scale=1.05-.085*s;break
+    case 4:{
+      // Move up the centre of the open forecourt, then look down at the
+      // globe. Even at the end the lens remains several units from the pots.
+      const approach=limit((p-.06)/.94,0,1)
+      const blend=(start,end)=>start+(end-start)*approach
+      o.a=blend(v.a-.085,.224)
+      o.y=blend(v.y,3.67)
+      o.e=blend(v.e,.125)
+      o.d=blend(v.d,5.65)
+      scale=blend(1.018,8.35/v.w)
+      break
+    }
+    case 8:{
+      const eye=viewer.basis(v.a,v.e)[2]
+      o.e-=.18*s;o.a+=.22*s
+      const now=viewer.basis(o.a,o.e)[2]
+      for(let j=0;j<3;j++)o['xyz'[j]]+=o.d*(eye[j]-now[j])
+      break
+    }
+    case 3:o.a+=.19*s;o.e+=.15*s;scale=.94+.12*p;break
+    case 9:scale=1.09-.13*p;break
+    case 5:o.a-=.15*s;o.e-=.1*s;scale=1.04-.07*s;break
+    case 6:o.a+=.18*s;o.e+=.13*s;scale=1+.06*s;break
+    case 0:o.a+=.18*(1-p);o.e-=.20*(1-p);scale=.72+.28*p;break
+  }
+  o.w*=scale;o.h*=scale
+  if(loc!==next){loc=next;sync()}
+  el('progress').style.transform='scaleX('+(ms/60000)+')'
+}
+function tick(now){
+  if(!tour)return
+  elapsed=limit(now-begin,0,60000)
+  if(elapsed>=60000){go(0);return}
+  const interval=reduced?380:gpu?24:52
+  if(now-lastTick>=interval){
+    frame(elapsed);draw(!reduced);lastTick=now
+  }
+  raf=requestAnimationFrame(tick)
+}
+function pause(){
+  if(!tour)return
+  clearMotion();tour=false;paused=true;sync();draw()
+}
+el('tour').onclick=()=>{
+  if(tour){pause();return}
+  clearMotion()
+  if(!paused){overhead=compare=false;previous=null;elapsed=0}
+  tour=true;paused=false;lastTick=begin=performance.now()-elapsed
+  frame(elapsed);sync();draw(!reduced);raf=requestAnimationFrame(tick)
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
+el('stamp').onclick=()=>{pause();el('info').showModal()}
+addEventListener('keydown',e=>{
+  if(document.querySelector('dialog[open]')||e.metaKey||e.ctrlKey||e.altKey)return
+  if(/^[0-9]$/.test(e.key))go(+e.key)
+  else if(e.key.toLowerCase()==='m')bird()
+  else if(e.key.toLowerCase()==='l')el('marks').click()
+  else if(e.key==='Home'||e.key==='Escape')go(0)
+  else if(e.code==='Space'&&(tour||paused||e.target===land||e.target===document.body)){e.preventDefault();el('tour').click()}
+  else if(e.key.startsWith('Arrow')){
+    e.preventDefault();cancel()
+    orbit(({ArrowLeft:13,ArrowRight:-13})[e.key]||0,({ArrowUp:15,ArrowDown:-15})[e.key]||0)
+  }else if(e.key==='+'||e.key==='=')el('plus').click()
+  else if(e.key==='-')el('minus').click()
+})
+let resize
+addEventListener('resize',()=>{stop(resize);resize=setTimeout(()=>draw(),90)})
+function shareCode(){
+  const a=Math.atan2(Math.sin(o.a),Math.cos(o.a))
+  const vals=[loc,mode,...[o.x,o.y,o.z,a,o.e,o.w,o.h,o.d||0].map(f=>+f.toFixed(5)),+overhead,+compare,+markers]
+  return '#yh/'+vals.join(',')
+}
+function readView(){
+  if(!location.hash.startsWith('#yh/'))return false
+  const raw=location.hash.slice(4).split(',')
+  if(![9,13].includes(raw.length)||!raw.every(s=>s.trim()&&Number.isFinite(+s)))return false
+  const [i,t,x,y,z,a,e,w,h,d=0,top=0,m=0,marks=1]=raw.map(Number)
+  if(!Number.isInteger(i)||!Number.isInteger(t)||!scenes[i]||!themes[t]||
+    Math.abs(x)>124||Math.abs(z)>124||Math.abs(y)>85||Math.abs(a)>200||Math.abs(e)>1.571||
+    w<1||w>310||h<.5||h>500||d<0||d>50||(d>0&&d<1)||
+    ![top,m,marks].every(v=>v===0||v===1)||m>top||(top&&(i||d||Math.abs(e-Math.PI/2)>.001||Math.abs(a)>.001)))return false
+  o={x,y,z,a,e,w,h,projection:d?'perspective':'orthographic'}
+  if(d)o.d=d
+  loc=i;mode=t;markers=!!marks;overhead=!!top;compare=!!m
+  return true
+}
+addEventListener('hashchange',()=>{
+  cancel();previous=null
+  if(!readView()){mode=1;markers=true;go(0)}
+  else{sync();draw()}
+})
+const offline=location.protocol==='file:'
+function popup(photo,v){
+  el('et').textContent=photo?'保存这一景':'分享这个角度'
+  el('em').textContent=photo?'可下载原图，或长按图片保存。':offline?'把这段代码加在同一份离线文件的网址末尾，按回车即可恢复机位和光线。':'复制链接，与朋友分享当前的机位和光线。'
+  el('photo').hidden=!photo;el('linkbox').hidden=photo;el('copy').hidden=photo
+  el('download').hidden=!photo
+  if(photo){
+    el('photo').src=v;el('download').href=v
+    el('download').download='聿见_'+(overhead?'俯视':scenes[loc].name)+'_'+themes[mode].name+'.png'
+  }else el('linkbox').value=v
+  el('export').showModal()
+  if(!photo)el('linkbox').select()
+}
+el('copy').onclick=async()=>{
+  el('linkbox').select()
+  try{await navigator.clipboard.writeText(el('linkbox').value)}
+  catch{if(!document.execCommand('copy'))return}
+  el('export').close();msg('已复制')
+}
+el('share').onclick=async()=>{
+  pause()
+  const code=shareCode(),url=location.href.split('#')[0]+code
+  if(offline){popup(false,code);return}
+  try{await navigator.clipboard.writeText(url);msg('已复制当前视角链接')}catch{popup(false,url)}
+}
+el('save').onclick=()=>{
+  if(!g)return
+  pause()
+  const c=document.createElement('canvas')
+  const w=c.width=overhead?1800:loc===0&&innerWidth>900?2560:2048,h=c.height=overhead?2480:loc===7?Math.round(w*.75):Math.round(w*.625)
+  const {pixels}=viewer.render(g,o,w,h,mode,(innerWidth<901||innerHeight<=560),false,true)
+  c.getContext('2d').putImageData(new ImageData(pixels,w,h),0,0)
+  popup(true,c.toDataURL('image/png'))
+}
+window.yh={
+  state:()=>({loc,mode,markers,tour,paused,top:overhead,compare,o:{...o},ready,frames,renderer:gpu?'WebGL2':'CPU',elapsed}),
+  go,shareCode
+}
+function useCPU(){
+  const other=land.cloneNode(false)
+  land.replaceWith(other);land=other
+  gpu=null;ctx=land.getContext('2d',{alpha:false})
+  bindCanvas()
+}
+function boot(){
+  readView();sync()
+  let data=el('data').textContent.trim()
+  let binary
+  if(Uint8Array.fromBase64)binary=Uint8Array.fromBase64(data)
+  else{
+    const bytes=atob(data)
+    binary=new Uint8Array(bytes.length)
+    for(let i=0;i<bytes.length;i++)binary[i]=bytes.charCodeAt(i)
+  }
+  data=null;el('data').remove()
+  g=viewer.model(binary.buffer)
+  binary=null
+  if(!new URLSearchParams(location.search).has('cpu')){
+    try{gpu=createCampusGL(land,viewer,g)}
+    catch(error){console.warn('WebGL2 不可用，改用软件光栅化。',error)}
+  }
+  if(gpu){
+    bindCanvas()
+    land.addEventListener('webglcontextlost',()=>{useCPU();draw()},{once:true})
+  }else useCPU()
+  draw()
+  el('start').hidden=true;ready=true
+}
+try{boot()}catch(error){el('start').textContent='无法读取三维校园，请使用新版浏览器。';console.error(error)}
+

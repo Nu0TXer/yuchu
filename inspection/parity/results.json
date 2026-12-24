@@ -1,0 +1,109 @@
+{
+  "browser": "159.0.8154.113",
+  "meshSha256": "d86b4ea895ffa0adb981d16d7005edd4f5a924edb32fd5271983846db3cbfbde",
+  "shots": [
+    {
+      "i": 0,
+      "mode": 1,
+      "name": "全景",
+      "delta": 1.64,
+      "outlierPercent": 0.01
+    },
+    {
+      "i": 1,
+      "mode": 1,
+      "name": "正门",
+      "delta": 4.49,
+      "outlierPercent": 0.03
+    },
+    {
+      "i": 2,
+      "mode": 1,
+      "name": "玻璃双塔",
+      "delta": 3.89,
+      "outlierPercent": 0.01
+    },
+    {
+      "i": 3,
+      "mode": 1,
+      "name": "环形教学楼",
+      "delta": 2.83,
+      "outlierPercent": 0
+    },
+    {
+      "i": 4,
+      "mode": 1,
+      "name": "地球仪",
+      "delta": 3.38,
+      "outlierPercent": 0.02
+    },
+    {
+      "i": 5,
+      "mode": 1,
+      "name": "运动场",
+      "delta": 2.13,
+      "outlierPercent": 0.01
+    },
+    {
+      "i": 6,
+      "mode": 1,
+      "name": "食堂与综合楼",
+      "delta": 2.65,
+      "outlierPercent": 0.01
+    },
+    {
+      "i": 7,
+      "mode": 1,
+      "name": "校外平视",
+      "delta": 3.49,
+      "outlierPercent": 0.03
+    },
+    {
+      "i": 8,
+      "mode": 1,
+      "name": "天井仰望",
+      "delta": 2.29,
+      "outlierPercent": 0
+    },
+    {
+      "i": 9,
+      "mode": 1,
+      "name": "场边回望",
+      "delta": 2.27,
+      "outlierPercent": 0
+    },
+    {
+      "i": 0,
+      "mode": 0,
+      "name": "全景",
+      "delta": 1.55,
+      "outlierPercent": 0
+    },
+    {
+      "i": 1,
+      "mode": 2,
+      "name": "正门",
+      "delta": 3.35,
+      "outlierPercent": 0.01
+    },
+    {
+      "i": 2,
+      "mode": 3,
+      "name": "玻璃双塔",
+      "delta": 2.23,
+      "outlierPercent": 0
+    },
+    {
+      "i": 7,
+      "mode": 3,
+      "name": "校外平视",
+      "delta": 2.01,
+      "outlierPercent": 0.01
+    }
+  ],
+  "adapter": {
+    "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A78B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "webgl2": true,
+    "accelerated": true
+  }
+}

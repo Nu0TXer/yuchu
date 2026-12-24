@@ -1,0 +1,125 @@
+# 聿见 · 汕头市聿怀初级中学
+
+**[Nu0TXer/yuchu](https://github.com/Nu0TXer/yuchu) · 私有工程，未启用 GitHub Pages。**
+
+从 GitHub 的 **Code → Download ZIP** 下载并解压，双击 `dist/index.html`。也可单独下载 [index.html](dist/index.html) 原文件。GitHub 文件预览中无法直接操作三维场景。
+
+![从天山北路望向旧校门和玻璃双塔](inspection/browser/desktop-view7.jpg)
+
+作品取景于天山北路 18 号，以 2019 年前后为主，综合了不同日期的影像，采用相对尺寸。旧校名与校训沿用有出处的读法，门头和前廊能否对应同一拍摄日尚待确认。作品用于校园记忆和空间展示。
+
+| 想看什么 | 打开文件 |
+| --- | --- |
+| 在校门外看双塔，或从天井里仰望 | [互动网页](dist/index.html)，分别按 7 和 8 |
+| 浏览 30 张无界面高清图 | [高清图集](renders/index.html) · [Cycles 和取景总览](renders/overview.jpg) · [网页图集总览](inspection/preview-sheet.jpg) |
+| 拖动查看两轮同机位变化 | [本地验收图册](inspection/index.html) · [第一轮](comparisons/round1/overview.jpg) · [第二轮](comparisons/round2/overview.jpg) |
+| 在 Blender 中修改或导入其他查看器 | [yuhuai.blend](yuhuai.blend) · [yuhuai.glb](yuhuai.glb) |
+| 对照片、年份及推断提出核对 | [取景依据](取景依据.md) · [建筑照片索引](建筑照片索引.md) · [视频候选](航拍视频候选.md) |
+| 查实测数据、版本及限制 | [验收记录](验收记录.md) · [浏览器报告](inspection/browser/report.json) · [几何记录](inspection/geometry.json) |
+
+## 漫游
+
+- 拖动或单指转动，滚轮或双指捏合缩放。Shift 加拖动、右键拖动或双指一起移动可平移。方向键转向，+ 和 − 调整距离。点击地标直接聚焦。
+- 数字键 0 至 6 依次进入全景、正门、玻璃双塔、环形教学楼、地球仪、运动场、食堂与综合楼。7 校外平视，8 天井仰望，9 场边回望。0、Home 或关闭对话框后的 Esc 返回全景。L 切换地标。
+- 按 M 进入俯视后选择“对照 2019 示意图”。宽屏左右并列，窄竖屏上下排列。图形依位置关系重绘，比例为估算。再次按 M 可返回。
+- “校园导览”约一分钟，分九段切换。可暂停、继续或直接拖动接管。没有足够资料验证完整步行路线。四档光照可随时切换，截图单独渲染，不含文字控件或对照卡片。
+- 离线分享提供以 `#yh/` 开头的代码。对方需持有同一 HTML，把代码接在浏览器地址末尾即可恢复。通过 HTTP 打开时分享当前路径加视角码，回环地址仅限本机。模型、图形、着色器全在网页内，仅在主动打开取景来源时需要联网。
+- 单独拷走 `dist/index.html` 可以改名。两个图册均使用相对目录，需先解压完整工程或对应图集包。手机浏览器需支持运行本地 HTML，部分聊天软件内置预览会禁用脚本。
+
+## 工程结构与编辑方式
+
+本次从附件中的 Yuhuai 工程另存精修，原工程和原单页均未覆盖。保留了原型的几何生成、二进制格式和交互思路，重建主要楼体及场地。**几何的可重建源是 [model.py](src/model.py)、[geometry.py](src/geometry.py)、[sports.py](src/sports.py)**。以此生成 GLB，再供网页、Blender 与预览共用。`views.json` 统一保存 10 台相机与地标，[build.py](src/build.py)生成 `src/scenes.js` 并打包网页。修改相机请改 [views.json](views.json)。网页样式和自绘示意图在 [template.html](src/template.html)，交互在 [control.js](src/control.js)。
+
+- [Blender 文件](yuhuai.blend)可直接编辑。时间轴第 1、25、49、73、97、121、145、169、193、217 帧分别对应 0 至 9。使用小键盘 0 看相机，F12 渲染当前景。默认 1600 × 1000、48 采样。交付图另以 2048 像素宽、32 采样与降噪输出，机位 7 使用 4 比 3。街景仅对相机隐藏人工底座切边，并由世界材质补地平线以下的铺地。街道和建筑保留。网页坐标转至 Blender 为 `(x, -z, y)`。
+- 工程按校门与楼梯、窗面、雕塑与前廊、环楼、场地与后楼、环境分组，可在大纲中单独选择。`Window` 和 `Lamp` 前缀区分窗灯和灯具。**如需手工修改，请另存副本**。重跑 [blender_scene.py](src/blender_scene.py)会从 GLB 重新生成同名工程，手工修改不会自动反写网页。
+- GLB 有 49 组具名网格、6 种材质、161,002 个三角面。每组为独立三角形列表、无索引、无外部贴图或节点变换，位置 Float32，颜色为线性归一化 RGBA8 `COLOR_0`。实体字由简体字形轮廓三角化，交付不含字体文件。任意 Blender 默认导出可能带索引、变换或纹理，替换前须通过模型检查。
+- [WebGL2](src/webgl.js)合批绘制，低倍率正交拖动时略去小于像素的末端细节。小屏的静止像素比上限为 2.1，阴影图 1280，拖动降低分辨率。无 WebGL2 时回退[软件光栅器](src/renderer.js)，可在网址末尾加 `?cpu` 检查。离线成图由软件光栅器输出，和 Cycles 的光照、反射不同。
+
+## 在当前电脑复现
+
+只浏览或打开已交付的 Blender、GLB 文件无需重建。以下为 PowerShell 7 步骤，从工程根目录执行。当前电脑使用 Python 3.12.6、Node.js 24.24.0、现有 Chrome 与工作区中的便携 Blender 4.3.2。`work` 是本机工具目录，未打入作品包。当前 Node 脚本优先读取本地依赖，也能定位现有运行环境里的 sharp、Playwright 和旁边的 Three.js。
+
+```powershell
+Set-Location -LiteralPath 'F:\yc\Yuhuai'
+$env:PYTHONUTF8 = '1'
+$env:PYTHONPATH = 'F:\yc\work\pydeps'
+$env:BLENDER_USER_RESOURCES = 'F:\yc\work\blender-config'
+$blender = 'F:\yc\work\blender-4.3.2-windows-x64\blender.exe'
+$env:BROWSER_CHANNEL = 'chrome'
+$env:THREE_PATH = 'F:\yc\work\three'
+python -c "import numpy,fontTools,mapbox_earcut"
+& $blender --version
+```
+
+先复开现有文件并检查已构建的网页，无需覆盖模型。
+
+```powershell
+python src/package_release.py --check-site
+& $blender -b --factory-startup --disable-autoexec --python-exit-code 1 yuhuai.blend --python tests/blender_check.py
+node tests/three.cjs
+```
+
+如需从源重建，先保留自己的改动，再依次执行下列命令。每条命令成功后继续。重建后 Blender 的文件摘要可能变化，依据实测更新验收快照。
+
+```powershell
+python src/model.py --mass
+python src/model.py 'C:\Windows\Fonts\simkai.ttf' --index 0
+python src/build.py
+& $blender -b --factory-startup --disable-autoexec --python-exit-code 1 --python src/blender_scene.py
+& $blender -b --factory-startup --disable-autoexec --python-exit-code 1 yuhuai.blend --python tests/blender_check.py -- 2048 32 7 0 4 3 8 9 2 1 5 6
+node tests/cycles.cjs
+node tests/details.cjs
+node tests/render.cjs
+node tests/compare.cjs both inspection/baseline/initial.glb
+node tests/three.cjs
+node tests/parity.cjs
+node tests/layout.cjs
+node tests/browser.cjs
+node tests/orbit.cjs
+node tests/clearance.cjs
+node tests/report.cjs
+python src/package_release.py
+```
+
+- `--mass` 保留第一轮体块，`inspection/baseline/initial.glb` 是随包保存的未修改初稿，可独立重做两轮对照。`tests/baseline.cjs` 只在需重新拍摄原版网页时使用，需另备原附件工程路径。
+- 可省去字体参数自动搜寻。脚本逐个测试本地候选字体和 TTC 字库，检查校名、题字、校训等所需字符。本机选用 `simkai.ttf` 的索引 0。换字库会改变轮廓和三角面数。先用 `node tests/model.cjs yuhuai.glb` 检查，再核验“聿、怀、毅”等字形、缺面和字距。仅在确认改动符合预期后同步 [expected.json](tests/expected.json)，保留回归断言。
+- 书球默认 `--globe-z 20.1`，允许 19.45 至 21.25。可用 `python src/model.py --globe-z 19.8 -o ../试排书球.glb` 另存试排版本。若定稿位置改变，需一起核对地标、相机、导览和 [补充机位](tests/details.cjs)。
+- `tests/clearance.cjs` 读取实际导览轨迹，`tests/report.cjs` 核对网页、GLB 和预览摘要后生成图册。完整浏览器回归会实际播放约一分钟。若某条命令报错，应先查阅该次输出，避免把旧验证数据当作新结果。
+
+### 在另一台电脑
+
+先解压 `聿见_完整工程.zip`，进入含本文件的 `Yuhuai` 目录。使用 Python 3.12、Node.js 22.12 以上、pnpm 与 Blender 4.3.2。下面是替代当前机器初始化步骤的安装命令，首次下载依赖需要网络。安装好 Blender 并将其加入当前终端的 PATH 后执行。
+
+```powershell
+python -m venv .venv
+$env:PATH = (Resolve-Path -LiteralPath '.venv\Scripts').Path + ';' + $env:PATH
+$env:PYTHONUTF8 = '1'
+python -m pip install -r requirements.txt
+pnpm.cmd install --frozen-lockfile
+pnpm.cmd exec playwright install chromium
+$blender = (Get-Command blender.exe).Source
+```
+
+使用上述重建命令时，在没有楷体的环境中用 `python src/model.py` 自动选字库，或传入当地可合法使用的简体中文字体及索引。另一台干净机器上的全新安装未实测。核对原版的最直接办法是保留随包 GLB 和 BLEND，只运行检查。
+
+## 离线包与 GitHub Pages
+
+在根目录运行 `python src/package_release.py`，会核对来源摘要、成图、文档链接和压缩包回读结果，再把以下文件写入工程同级的 `交付` 目录。同名输出会更新。
+
+| 文件 | 内容 |
+| --- | --- |
+| `聿见_2019校园_离线版.html` | 与 `dist/index.html` 逐字节一致 |
+| `yuhuai-pages.zip` | 根目录只有 `index.html` |
+| `聿见_高清图集.zip` | `renders` 与 `previews` 两目录，解压后开 `renders/index.html` |
+| `聿见_完整工程.zip` | 一层 `Yuhuai`，含源代码、模型、图集、两轮对照、来源笔记、检查记录、工作流与发布目录 |
+| `SHA256SUMS.txt` | 上述四个文件的 SHA-256 |
+
+用以下命令预览发布子路径。服务仅监听本机，按 Ctrl+C 停止。
+
+```powershell
+python src/serve.py --port 8080
+```
+
+浏览器打开 [http://127.0.0.1:8080/yuchu/](http://127.0.0.1:8080/yuchu/)。本机也保留旧预览路径 `/yuhuai/`，便于复核原验收记录。两条路径都只提供同一份网页。
+
+仓库 `Nu0TXer/yuchu` 用于私有保存，分支为 `main`。推送代码不会发布网页。[部署模板](deploy/pages.yml.example)放在工作流目录之外，仅供将来另行决定上线时参考。若将来公开展示，只需提供 `dist/index.html`。建模源文件、工作记录、图集和临时目录无需随站点一同发布。

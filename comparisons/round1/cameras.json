@@ -1,0 +1,293 @@
+{
+  "round": 1,
+  "order": [
+    "初稿",
+    "体块"
+  ],
+  "left": {
+    "sha256": "b80908b970f8e122abedb922768c0f4cfbb11c903286f506e22b863e446ac8a8",
+    "bytes": 4410376,
+    "meshes": 13,
+    "triangles": 91720,
+    "colors": 1819,
+    "groups": [
+      {
+        "name": "01 - Chamfered base and streets",
+        "triangles": 432,
+        "min": [
+          -37.04999923706055,
+          0,
+          -47.04999923706055
+        ],
+        "max": [
+          37.04999923706055,
+          1.600000023841858,
+          47.04999923706055
+        ],
+        "material": "White tile and sky blue"
+      },
+      {
+        "name": "02 - Courtside paths and border",
+        "triangles": 4948,
+        "min": [
+          -35.45000076293945,
+          1.5700000524520874,
+          -45.650001525878906
+        ],
+        "max": [
+          35.75,
+          3.9700000286102295,
+          45.849998474121094
+        ],
+        "material": "White tile and sky blue"
+      },
+      {
+        "name": "03 - West teaching wing",
+        "triangles": 4304,
+        "min": [
+          -26.716999053955078,
+          1.600000023841858,
+          2.5850000381469727
+        ],
+        "max": [
+          -18.299999237060547,
+          16.756000518798828,
+          34.415000915527344
+        ],
+        "material": "White tile and sky blue"
+      },
+      {
+        "name": "04 - East teaching wing",
+        "triangles": 4304,
+        "min": [
+          18.299999237060547,
+          1.600000023841858,
+          2.5850000381469727
+        ],
+        "max": [
+          26.716999053955078,
+          16.756000518798828,
+          34.415000915527344
+        ],
+        "material": "White tile and sky blue"
+      },
+      {
+        "name": "05 - Curved classrooms and balconies",
+        "triangles": 33230,
+        "min": [
+          -25.90999984741211,
+          1.600000023841858,
+          -5.460000038146973
+        ],
+        "max": [
+          25.90999984741211,
+          17.190000534057617,
+          18.309999465942383
+        ],
+        "material": "White tile and sky blue"
+      },
+      {
+        "name": "06 - Gateway and old name",
+        "triangles": 8238,
+        "min": [
+          -11.885000228881836,
+          1.6200000047683716,
+          35.29499816894531
+        ],
+        "max": [
+          11.885000228881836,
+          8.71500015258789,
+          36.74150085449219
+        ],
+        "material": "White tile and sky blue"
+      },
+      {
+        "name": "07 - Book and planet",
+        "triangles": 8134,
+        "min": [
+          -7.335000038146973,
+          1.3700000047683716,
+          18.100000381469727
+        ],
+        "max": [
+          7.335000038146973,
+          8.401000022888184,
+          24.070528030395508
+        ],
+        "material": "White tile and sky blue"
+      },
+      {
+        "name": "08 - A and B stair cores",
+        "triangles": 1252,
+        "min": [
+          -19.719999313354492,
+          1.600000023841858,
+          3.690000057220459
+        ],
+        "max": [
+          19.719999313354492,
+          16.788000106811523,
+          8.567000389099121
+        ],
+        "material": "White tile and sky blue"
+      },
+      {
+        "name": "09 - Running track and pitch",
+        "triangles": 2200,
+        "min": [
+          -28.47587776184082,
+          1.621999979019165,
+          -29.6299991607666
+        ],
+        "max": [
+          29.079999923706055,
+          3.6552250385284424,
+          -8.710000038146973
+        ],
+        "material": "White tile and sky blue"
+      },
+      {
+        "name": "10 - C and D glass towers",
+        "triangles": 5776,
+        "min": [
+          -19.325000762939453,
+          1.600000023841858,
+          24.540000915527344
+        ],
+        "max": [
+          19.325000762939453,
+          17.8799991607666,
+          31.136999130249023
+        ],
+        "material": "White tile and sky blue"
+      },
+      {
+        "name": "11 - Canteen and service wing",
+        "triangles": 4056,
+        "min": [
+          -28.100000381469727,
+          1.100000023841858,
+          -42.8650016784668
+        ],
+        "max": [
+          29.19499969482422,
+          12.789999961853027,
+          -33.888999938964844
+        ],
+        "material": "White tile and sky blue"
+      },
+      {
+        "name": "12 - Gardens and street trees",
+        "triangles": 12672,
+        "min": [
+          -32.212303161621094,
+          1.3600000143051147,
+          -46.17147445678711
+        ],
+        "max": [
+          35.186378479003906,
+          16.523500442504883,
+          40.02114486694336
+        ],
+        "material": "White tile and sky blue"
+      },
+      {
+        "name": "13 - Lights and furniture",
+        "triangles": 2174,
+        "min": [
+          -31.097000122070312,
+          1.600000023841858,
+          -32.88999938964844
+        ],
+        "max": [
+          31.097000122070312,
+          18.59000015258789,
+          40.935001373291016
+        ],
+        "material": "White tile and sky blue"
+      }
+    ]
+  },
+  "right": {
+    "sha256": "7804824b60e908042c16c2280f487712ecfed9573c6f85f218a2b3d3c4fb6930",
+    "bytes": 145604,
+    "meshes": 1,
+    "triangles": 3004,
+    "colors": 25,
+    "groups": [
+      {
+        "name": "Stone - Street island",
+        "triangles": 3004,
+        "min": [
+          -37,
+          0,
+          -59
+        ],
+        "max": [
+          37,
+          17.600000381469727,
+          47
+        ],
+        "material": "Stone and paving"
+      }
+    ]
+  },
+  "shots": [
+    {
+      "filename": "01_俯视.png",
+      "widthEach": 880,
+      "height": 1184,
+      "mode": 1,
+      "camera": {
+        "name": "俯视",
+        "projection": "orthographic",
+        "target": [
+          0,
+          5,
+          -6
+        ],
+        "out": [
+          0,
+          1,
+          6.123233995736766e-17
+        ],
+        "a": 0,
+        "e": 1.5707963267948966,
+        "w": 82,
+        "h": 116,
+        "distance": null,
+        "horizontalSpan": 86.21621621621621,
+        "verticalSpan": 116
+      },
+      "meanDeltaRGB": 36.85
+    },
+    {
+      "filename": "02_正门.png",
+      "widthEach": 1216,
+      "height": 760,
+      "mode": 1,
+      "camera": {
+        "name": "正门",
+        "projection": "orthographic",
+        "target": [
+          0,
+          9.99,
+          35.9
+        ],
+        "out": [
+          0.0009997998400332517,
+          0.01999866669333308,
+          0.9997995067666161
+        ],
+        "a": 0.001,
+        "e": 0.02,
+        "w": 56,
+        "h": 22,
+        "distance": null,
+        "horizontalSpan": 56,
+        "verticalSpan": 35
+      },
+      "meanDeltaRGB": 28.79
+    }
+  ]
+}

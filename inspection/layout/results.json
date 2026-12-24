@@ -1,0 +1,254 @@
+[
+  {
+    "width": 320,
+    "height": 568,
+    "view": "overview",
+    "buttons": 27,
+    "issues": []
+  },
+  {
+    "width": 320,
+    "height": 568,
+    "view": "compare",
+    "buttons": 9,
+    "issues": []
+  },
+  {
+    "width": 320,
+    "height": 568,
+    "view": "perspective",
+    "buttons": 23,
+    "issues": []
+  },
+  {
+    "width": 360,
+    "height": 640,
+    "view": "overview",
+    "buttons": 27,
+    "issues": []
+  },
+  {
+    "width": 360,
+    "height": 640,
+    "view": "compare",
+    "buttons": 9,
+    "issues": []
+  },
+  {
+    "width": 360,
+    "height": 640,
+    "view": "perspective",
+    "buttons": 23,
+    "issues": []
+  },
+  {
+    "width": 375,
+    "height": 812,
+    "view": "overview",
+    "buttons": 27,
+    "issues": []
+  },
+  {
+    "width": 375,
+    "height": 812,
+    "view": "compare",
+    "buttons": 9,
+    "issues": []
+  },
+  {
+    "width": 375,
+    "height": 812,
+    "view": "perspective",
+    "buttons": 23,
+    "issues": []
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "view": "overview",
+    "buttons": 27,
+    "issues": []
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "view": "compare",
+    "buttons": 9,
+    "issues": []
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "view": "perspective",
+    "buttons": 23,
+    "issues": []
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "view": "overview",
+    "buttons": 27,
+    "issues": []
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "view": "compare",
+    "buttons": 9,
+    "issues": []
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "view": "perspective",
+    "buttons": 23,
+    "issues": []
+  },
+  {
+    "width": 568,
+    "height": 320,
+    "view": "overview",
+    "buttons": 26,
+    "issues": []
+  },
+  {
+    "width": 568,
+    "height": 320,
+    "view": "compare",
+    "buttons": 23,
+    "issues": []
+  },
+  {
+    "width": 568,
+    "height": 320,
+    "view": "perspective",
+    "buttons": 22,
+    "issues": []
+  },
+  {
+    "width": 667,
+    "height": 375,
+    "view": "overview",
+    "buttons": 26,
+    "issues": []
+  },
+  {
+    "width": 667,
+    "height": 375,
+    "view": "compare",
+    "buttons": 23,
+    "issues": []
+  },
+  {
+    "width": 667,
+    "height": 375,
+    "view": "perspective",
+    "buttons": 22,
+    "issues": []
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "view": "overview",
+    "buttons": 26,
+    "issues": []
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "view": "compare",
+    "buttons": 23,
+    "issues": []
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "view": "perspective",
+    "buttons": 22,
+    "issues": []
+  },
+  {
+    "width": 915,
+    "height": 412,
+    "view": "overview",
+    "buttons": 26,
+    "issues": []
+  },
+  {
+    "width": 915,
+    "height": 412,
+    "view": "compare",
+    "buttons": 23,
+    "issues": []
+  },
+  {
+    "width": 915,
+    "height": 412,
+    "view": "perspective",
+    "buttons": 22,
+    "issues": []
+  },
+  {
+    "width": 1024,
+    "height": 768,
+    "view": "overview",
+    "buttons": 28,
+    "issues": []
+  },
+  {
+    "width": 1024,
+    "height": 768,
+    "view": "compare",
+    "buttons": 24,
+    "issues": []
+  },
+  {
+    "width": 1024,
+    "height": 768,
+    "view": "perspective",
+    "buttons": 23,
+    "issues": []
+  },
+  {
+    "width": 1366,
+    "height": 768,
+    "view": "overview",
+    "buttons": 27,
+    "issues": []
+  },
+  {
+    "width": 1366,
+    "height": 768,
+    "view": "compare",
+    "buttons": 24,
+    "issues": []
+  },
+  {
+    "width": 1366,
+    "height": 768,
+    "view": "perspective",
+    "buttons": 23,
+    "issues": []
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "view": "overview",
+    "buttons": 28,
+    "issues": []
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "view": "compare",
+    "buttons": 24,
+    "issues": []
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "view": "perspective",
+    "buttons": 23,
+    "issues": []
+  }
+]
