@@ -1,6 +1,6 @@
 {
-  "glb": "8aa93b135636ebed118193cb0ae68059651aace095ac2a27fd8d60ef80167dd8",
-  "html": "0066be436c18764cdad4e365a0eb89e6366e01135ae00d55db9404b0ab025a9b",
+  "glb": "1d0ac14e63990ec74dead18384f015d10d549b820a9e919465286ff664cc2514",
+  "html": "f23a6dcb7c873d74a3db16be050a8df5147cbb6debcd1af5388290e89d8618de",
   "route": [
     7,
     2,
@@ -17,7 +17,7 @@
       "id": 7,
       "name": "校外平视",
       "eyes": 201,
-      "minDistance": 7.5024915353393125,
+      "minDistance": 1.0058011387046863,
       "nearestGroup": "Stone - Street island",
       "atSample": 200,
       "maxStep": 0.024903368862567277,

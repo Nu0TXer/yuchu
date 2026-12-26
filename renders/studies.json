@@ -1,5 +1,5 @@
 {
-  "glb": "8aa93b135636ebed118193cb0ae68059651aace095ac2a27fd8d60ef80167dd8",
+  "glb": "1d0ac14e63990ec74dead18384f015d10d549b820a9e919465286ff664cc2514",
   "frames": [
     {
       "file": "study-1.png",
@@ -33,13 +33,13 @@
       "height": 1280,
       "mode": 1,
       "lighting": "晴日",
-      "sha256": "c088e266a5252c2eb27a567306e9f09d0c3f4c551df835f3f50b06f8cdb5ebba",
+      "sha256": "3cada439d73d351a05b33dbabf213574e3186eecd61aea0bd14eb97dd28606db",
       "rgb": [
-        127.03,
-        122.18,
-        113.45
+        126.97,
+        122.37,
+        113.43
       ],
-      "entropy": 6.841
+      "entropy": 6.839
     },
     {
       "file": "study-2.png",
@@ -73,13 +73,13 @@
       "height": 1280,
       "mode": 1,
       "lighting": "晴日",
-      "sha256": "39a8dc9694f040bfbe61197f5f40f93531f1b8432b4191cb744fd15f1dabe9c1",
+      "sha256": "6e5b56ab31ef1daaa6e1fa26ab98be119f51e706d9ceeda90a4acfecfa8e1208",
       "rgb": [
-        151.5,
-        178.21,
-        176.64
+        150.79,
+        177.3,
+        175.79
       ],
-      "entropy": 6.441
+      "entropy": 6.416
     },
     {
       "file": "study-3.png",
@@ -113,13 +113,13 @@
       "height": 1280,
       "mode": 1,
       "lighting": "晴日",
-      "sha256": "a5b288c412741d1ff9526448151e1fff4ab9238178775172511234d9fa86ca9d",
+      "sha256": "26d7ff04c4670ec8014cc1cc6a62581d3898b25ef2ad7d4c4aa235be540bb027",
       "rgb": [
-        137.1,
-        152.52,
-        155.74
+        136.73,
+        151.69,
+        154.61
       ],
-      "entropy": 6.961
+      "entropy": 6.944
     },
     {
       "file": "study-4.png",
@@ -153,13 +153,13 @@
       "height": 1280,
       "mode": 1,
       "lighting": "晴日",
-      "sha256": "f7478dc09021fbb037961cd9544e076566b52ec7956ecb8d1167ec161ecb83e6",
+      "sha256": "216da887940c4f2b5007de0a846d8c26ed8edeadec6864b1b7be269ba9fec299",
       "rgb": [
-        124.02,
-        146.23,
-        153.13
+        124.15,
+        146.27,
+        153.04
       ],
-      "entropy": 6.842
+      "entropy": 6.83
     },
     {
       "file": "study-5.png",
@@ -193,13 +193,13 @@
       "height": 1280,
       "mode": 1,
       "lighting": "晴日",
-      "sha256": "6b0f1a0cf45a7b9a5aa976a53a6768d5b6c3eda17aa89245c6145ffdf7bf03e3",
+      "sha256": "ed133754ffcae71821d7c6032f410ad5e02ca6cc5c0ca0c1e91e0adc66b35122",
       "rgb": [
-        123.71,
-        158.56,
-        145.26
+        122.33,
+        157.27,
+        142.69
       ],
-      "entropy": 6.55
+      "entropy": 6.534
     }
   ]
 }

@@ -10,7 +10,9 @@
 
 | 想看什么 | 打开文件 |
 | --- | --- |
-| 查看本轮场地修订 | [13 个同机位滑动对比](comparisons/site/index.html) · [路口高位](comparisons/site/index.html#13) · [路线剖面](inspection/profiles.html) |
+| 查看本轮校园与街坊 | [六组同机位对照](inspection/neighborhood/index.html) · [总览](inspection/neighborhood/overview.jpg) · [楼位及依据](街区与楼位复核.md) |
+| 核对近年影像 | [2025、2026 年实拍](校园实拍复核2025-2026.md) · [双向行车与高位镜头](街景与航拍复核2025-2026.md) |
+| 对照更早的场地版本 | [13 个同机位滑动对比](comparisons/site/index.html) · [路口高位](comparisons/site/index.html#13) · [路线剖面](inspection/profiles.html) |
 | 追溯现场依据 | [2023、2024 年影像](航拍复查2023-2024.md) · [街道与地面](道路与地面复核.md) · [楼位与坡面](场地校核.md) |
 | 在校门外看双塔，或从天井里仰望 | [互动网页](dist/index.html)，分别按 7 和 8 |
 | 浏览 30 张无界面高清图 | [高清图集](renders/index.html) · [Cycles 和取景总览](renders/overview.jpg) · [网页图集总览](inspection/preview-sheet.jpg) |
@@ -21,7 +23,8 @@
 
 ## 漫游
 
-- 拖动或单指转动，滚轮或双指捏合缩放。Shift 加拖动、右键拖动或双指一起移动可平移。方向键转向，+ 和 − 调整距离。点击地标直接聚焦。
+- **鼠标拖动或单指滑动**可平移全景与俯视图。双击或轻点两下选中建筑、路面或树冠，按 **R** 绕刚刚选中的位置旋转，按 **P** 切回平移。滚轮和双指缩放跟随指针或双指中点。可在屏幕上直接切换平移和旋转。
+- 校外平视等透视特写默认转头或环绕，也可选择平移。双指滑动、Shift 加拖动、右键拖动均可临时平移。方向键转向，+ 和 − 调整距离。**B** 切换周边建筑、车辆和树带，街区显隐只保留在本次浏览。分享链接能恢复焦点和拖动方式。见[手势实测](inspection/navigation/overview.jpg)。
 - 数字键 0 至 6 依次进入全景、正门、玻璃双塔、环形教学楼、地球仪、运动场、食堂与综合楼。7 校外平视，8 天井仰望，9 场边回望。0、Home 或关闭对话框后的 Esc 返回全景。L 切换地标。
 - 按 M 进入俯视后选择“对照 2019 示意图”。宽屏左右并列，窄竖屏上下排列。图形依位置关系重绘，比例为估算。再次按 M 可返回。
 - “校园导览”约一分钟，分九段切换。可暂停、继续或直接拖动接管。没有足够资料验证完整步行路线。四档光照可随时切换，截图单独渲染，不含文字控件或对照卡片。
@@ -30,11 +33,11 @@
 
 ## 工程结构与编辑方式
 
-本次从附件中的 Yuhuai 工程另存精修，原工程和原单页均未覆盖。保留了原型的几何生成、二进制格式和交互思路，重建主要楼体及场地。**几何的可重建源是 [model.py](src/model.py)、[geometry.py](src/geometry.py)、[sports.py](src/sports.py) 和 [sitework.py](src/sitework.py)**。以此生成 GLB，再供网页、Blender 与预览共用。`views.json` 统一保存 10 台相机与地标，[build.py](src/build.py)生成 `src/scenes.js` 并打包网页。修改相机请改 [views.json](views.json)。网页样式和自绘示意图在 [template.html](src/template.html)，交互在 [control.js](src/control.js)。
+本次从附件中的 Yuhuai 工程另存精修，原工程和原单页均未覆盖。保留了原型的几何生成、二进制格式和交互思路，重建主要楼体及场地。**几何的可重建源是 [model.py](src/model.py)、[geometry.py](src/geometry.py)、[sports.py](src/sports.py)、[sitework.py](src/sitework.py) 和 [district.py](src/district.py)**。以此生成 GLB，再供网页、Blender 与预览共用。`views.json` 统一保存 10 台相机与地标，[build.py](src/build.py)生成 `src/scenes.js` 并打包网页。修改相机请改 [views.json](views.json)。网页样式和自绘示意图在 [template.html](src/template.html)，交互在 [control.js](src/control.js)。
 
 - [Blender 文件](yuhuai.blend)可直接编辑。时间轴第 1、25、49、73、97、121、145、169、193、217 帧分别对应 0 至 9。使用小键盘 0 看相机，F12 渲染当前景。默认 1600 × 1000、48 采样。交付图另以 2048 像素宽、32 采样与降噪输出，机位 7 使用 4 比 3。街景仅对相机隐藏人工底座切边，并由世界材质补地平线以下的铺地。街道和建筑保留。网页坐标转至 Blender 为 `(x, -z, y)`。
-- 工程按校门与楼梯、窗面、雕塑与前廊、环楼、场地与后楼、环境分组，可在大纲中单独选择。`Window` 和 `Lamp` 前缀区分窗灯和灯具。**如需手工修改，请另存副本**。重跑 [blender_scene.py](src/blender_scene.py)会从 GLB 重新生成同名工程，手工修改不会自动反写网页。
-- GLB 有 58 组具名网格、6 种材质、187,986 个三角面。每组为独立三角形列表、无索引、无外部贴图或节点变换，位置 Float32，颜色为线性归一化 RGBA8 `COLOR_0`。实体字由简体字形轮廓三角化，交付不含字体文件。任意 Blender 默认导出可能带索引、变换或纹理，替换前须通过模型检查。
+- 工程按校门与楼梯、窗面、雕塑与前廊、环楼、场地与后楼、环境及周边街区分组，可在大纲中单独选择。`Window` 和 `Lamp` 名称标识区分窗灯和灯具。**如需手工修改，请另存副本**。重跑 [blender_scene.py](src/blender_scene.py)会从 GLB 重新生成同名工程，手工修改不会自动反写网页。
+- GLB 有 70 组具名网格、6 种材质、257,372 个三角面。每组为独立三角形列表、无索引、无外部贴图或节点变换，位置 Float32，颜色为线性归一化 RGBA8 `COLOR_0`。实体字由简体字形轮廓三角化，交付不含字体文件。任意 Blender 默认导出可能带索引、变换或纹理，替换前须通过模型检查。
 - [WebGL2](src/webgl.js)合批绘制，低倍率正交拖动时略去小于像素的末端细节。小屏的静止像素比上限为 2.1，阴影图 1280，拖动降低分辨率。无 WebGL2 时回退[软件光栅器](src/renderer.js)，可在网址末尾加 `?cpu` 检查。离线成图由软件光栅器输出，和 Cycles 的光照、反射不同。
 
 ## 在当前电脑复现
@@ -75,19 +78,23 @@ node tests/render.cjs
 node tests/compare.cjs both inspection/baseline/initial.glb
 node tests/site_compare.cjs
 node tests/site_compare.cjs --check
+node tests/district_compare.cjs
+node tests/district_compare.cjs --check
 node tests/site_grade.cjs
 node tests/profiles.cjs
+node tests/profiles-browser.cjs
 node tests/three.cjs
 node tests/parity.cjs
 node tests/layout.cjs
 node tests/browser.cjs
 node tests/orbit.cjs
 node tests/clearance.cjs
+node tests/navigation.cjs
 node tests/report.cjs
 python src/package_release.py
 ```
 
-- `--mass` 保留第一轮体块，`inspection/baseline/initial.glb` 是随包保存的未修改初稿，可独立重做早期对照。场地复核另从 `inspection/before-site/` 读取上一轮发布版。`tests/baseline.cjs` 只在需重新拍摄原版网页时使用，需另备原附件工程路径。
+- `--mass` 保留第一轮体块，`inspection/baseline/initial.glb` 是随包保存的未修改初稿，可独立重做早期对照。场地复核读取 `inspection/before-site/`，街区对照另从 `inspection/before-neighborhood/` 读取上一轮发布版。`tests/baseline.cjs` 只在需重新拍摄原版网页时使用，需另备原附件工程路径。
 - 可省去字体参数自动搜寻。脚本逐个测试本地候选字体和 TTC 字库，检查校名、题字、校训等所需字符。本机选用 `simkai.ttf` 的索引 0。换字库会改变轮廓和三角面数。先用 `node tests/model.cjs yuhuai.glb` 检查，再核验“聿、怀、毅”等字形、缺面和字距。仅在确认改动符合预期后同步 [expected.json](tests/expected.json)，保留回归断言。
 - 书球默认 `--globe-z 20.1`，允许 19.45 至 21.25。可用 `python src/model.py --globe-z 19.8 -o ../试排书球.glb` 另存试排版本。若定稿位置改变，需一起核对地标、相机、导览和 [补充机位](tests/details.cjs)。
 - `tests/clearance.cjs` 读取实际导览轨迹，`tests/report.cjs` 核对网页、GLB 和预览摘要后生成图册。完整浏览器回归会实际播放约一分钟。若某条命令报错，应先查阅该次输出，避免把旧验证数据当作新结果。
@@ -110,14 +117,14 @@ $blender = (Get-Command blender.exe).Source
 
 ## 离线包与 GitHub Pages
 
-在根目录运行 `python src/package_release.py`，会核对来源摘要、成图、文档链接和压缩包回读结果，再把以下文件写入工程同级的 `交付/场地精修版` 目录。同名输出会更新。
+在根目录运行 `python src/package_release.py`，会核对来源摘要、成图、文档链接和压缩包回读结果，再把以下文件写入工程同级的 `交付/街区漫游版` 目录。同名输出会更新。
 
 | 文件 | 内容 |
 | --- | --- |
 | `聿见_2019校园_离线版.html` | 与 `dist/index.html` 逐字节一致 |
 | `yuhuai-pages.zip` | 根目录只有 `index.html` |
 | `聿见_高清图集.zip` | `renders` 与 `previews` 两目录，解压后开 `renders/index.html` |
-| `聿见_完整工程.zip` | 一层 `Yuhuai`，含源代码、模型、图集、三轮对照、剖面、来源笔记、检查记录、工作流与发布目录 |
+| `聿见_完整工程.zip` | 一层 `Yuhuai`，含源代码、模型、图集、四轮对照、剖面、来源笔记、检查记录、工作流与发布目录 |
 | `SHA256SUMS.txt` | 上述四个文件的 SHA-256 |
 
 用以下命令预览发布子路径。服务仅监听本机，按 Ctrl+C 停止。

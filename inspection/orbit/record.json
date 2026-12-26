@@ -1,5 +1,5 @@
 {
-  "htmlSha256": "0066be436c18764cdad4e365a0eb89e6366e01135ae00d55db9404b0ab025a9b",
+  "htmlSha256": "f23a6dcb7c873d74a3db16be050a8df5147cbb6debcd1af5388290e89d8618de",
   "sides": [
     {
       "side": -1,
@@ -148,6 +148,14 @@
     {
       "text": "前廊侧视 ↗",
       "href": "https://static.nfnews.com/content/202004/28/c3466897.html"
+    },
+    {
+      "text": "2025 卫星影像 ↗",
+      "href": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=116.7153%2C23.3933%2C19"
+    },
+    {
+      "text": "2026 天山北路 ↗",
+      "href": "https://www.bilibili.com/video/BV1FiZVBJEJi/?t=900"
     }
   ]
 }

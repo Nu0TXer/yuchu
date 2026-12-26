@@ -12,7 +12,7 @@ from zipfile import ZipFile, ZIP_STORED, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGE = ROOT / "dist/index.html"
-RELEASE = ROOT.parent / "交付" / "场地精修版"
+RELEASE = ROOT.parent / "交付" / "街区漫游版"
 
 
 def check(condition, message):
@@ -65,6 +65,7 @@ def check_site():
 
 def project_files():
     top = (".gitignore .gitattributes deploy/pages.yml.example README.md 取景依据.md "
+           "街区与楼位复核.md 校园实拍复核2025-2026.md 街景与航拍复核2025-2026.md "
            "建筑照片索引.md 航拍复查2023-2024.md 道路与地面复核.md 场地校核.md 航拍视频候选.md 验收记录.md requirements.txt package.json "
            "pnpm-lock.yaml views.json yuhuai.glb yuhuai.blend dist/index.html")
     files = {name: ROOT / name for name in top.split()}
@@ -106,12 +107,25 @@ def check_artifacts(files):
     site = record("comparisons/site/cameras.json")
     grade = record("inspection/site_grade.json")
     check(grade["glb"] == geometry["sha256"] == site["right"]["sha256"], "Stale survey")
-    check(grade["lines"] >= 87 and not grade["failures"], "Unexpected site grade")
+    check(grade["lines"] >= 106 and not grade["failures"], "Unexpected site grade")
     check(site["left"]["sha256"] == digest(files["inspection/before-site/yuhuai.glb"]), "Previous model")
     check(len(site["shots"]) == 13 and "comparisons/site/index.html" in files, "Missing site views")
     check("inspection/profiles.html" in files, "Missing profiles")
     for frame in site["shots"]:
         check(digest(files["comparisons/site/" + frame["filename"]]) == frame["sha256"], frame["filename"])
+    traces = record("inspection/profiles-browser/report.json")
+    check(traces["glb"] == geometry["sha256"] and traces["passed"], "Retest profiles")
+    check(traces["htmlSha256"] == digest(files["inspection/profiles.html"]), "Stale profiles page")
+    check(all(c["lines"] == grade["lines"] and not c["errors"] for c in traces["checks"]), "Profile coverage")
+    district = record("inspection/neighborhood/cameras.json")
+    check(district["left"]["sha256"] == digest(files["inspection/before-neighborhood/yuhuai.glb"]), "Street baseline")
+    check(district["right"]["sha256"] == geometry["sha256"] and len(district["shots"]) == 6, "Stale comparison")
+    check(district["overviewSha256"] == digest(files["inspection/neighborhood/overview.jpg"]), "Wrong preview")
+    for frame in district["shots"]:
+        check(digest(files["inspection/neighborhood/" + frame["filename"]]) == frame["sha256"], frame["filename"])
+    nav = record("inspection/navigation/report.json")
+    check(nav["htmlSha256"] == digest(PAGE) and nav["passed"] and not nav["errors"], "Retest navigation")
+    check(len(nav["profiles"]) >= 3, "Missing navigation profiles")
     for rnd, target in [(1, "inspection/mass.glb"), (2, "yuhuai.glb")]:
         comp = record(f"comparisons/round{rnd}/cameras.json")
         check(comp["left"]["sha256"] == digest(files["inspection/baseline/initial.glb"]), "Original model")

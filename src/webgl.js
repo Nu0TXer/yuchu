@@ -123,7 +123,7 @@ function createCampusGL(canvas,viewer,g){
   }
   const building=link(vertex,fragment),background=link(skyVertex,skyFrag)
   const colors=new Uint8Array(g.size*4),normals=new Int8Array(g.size*4)
-  let sparse=[]
+  let sparse=[],sparseCampus=0
   for(let i=0;i<g.size;i+=3){
     for(let j=0;j<3;j++){
       for(let n=0;n<3;n++){
@@ -138,6 +138,7 @@ function createCampusGL(canvas,viewer,g){
     let max=0
     for(let k=0;k<3;k++)max=Math.max(max,Math.abs(p[s+k]-p[s+k+3]),Math.abs(p[s+k]-p[s+k+6]))
     if(max>.085)sparse.push(i,i+1,i+2)
+    if(i+3===g.campusSize)sparseCampus=sparse.length
   }
   for(const [loc,data,n,type] of [[0,g.p,3,gl.FLOAT],[1,normals,4,gl.BYTE],[2,colors,4,gl.UNSIGNED_BYTE]]){
     const buf=gl.createBuffer()
@@ -179,8 +180,8 @@ function createCampusGL(canvas,viewer,g){
     use(background)
     gl.drawArrays(gl.TRIANGLES,0,3)
     use(building)
-    if(quick&&!c.d&&c.k<8)gl.drawElements(gl.TRIANGLES,sparseCount,gl.UNSIGNED_INT,0)
-    else gl.drawArrays(gl.TRIANGLES,0,g.size)
+    if(quick&&!c.d&&c.k<8)gl.drawElements(gl.TRIANGLES,g.showDistrict?sparseCount:sparseCampus,gl.UNSIGNED_INT,0)
+    else gl.drawArrays(gl.TRIANGLES,0,g.visibleSize)
     return c
   }
 }

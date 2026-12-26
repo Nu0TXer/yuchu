@@ -1,0 +1,51 @@
+{
+  "htmlSha256": "f23a6dcb7c873d74a3db16be050a8df5147cbb6debcd1af5388290e89d8618de",
+  "profiles": [
+    {
+      "id": "desktop",
+      "width": 1280,
+      "height": 820,
+      "renderer": "WebGL2",
+      "districtTriangles": 64046,
+      "zoomDriftPx": 5.684341886080802e-14,
+      "panDriftPx": 1.1368683772161603e-13,
+      "mapRangeZ": [
+        -95,
+        70
+      ],
+      "hit": [
+        14.051816461752276,
+        16.266000747680664,
+        19.05672132628021
+      ]
+    },
+    {
+      "id": "portrait",
+      "width": 390,
+      "height": 844,
+      "renderer": "WebGL2",
+      "pinchDriftPx": 0.0000031933853424758286
+    },
+    {
+      "id": "cpu",
+      "width": 1280,
+      "height": 820,
+      "renderer": "CPU",
+      "districtTriangles": 64046,
+      "zoomDriftPx": 5.684341886080802e-14,
+      "panDriftPx": 1.1368683772161603e-13,
+      "mapRangeZ": [
+        -95,
+        70
+      ],
+      "hit": [
+        14.051816461752276,
+        16.266000747680664,
+        19.05672132628021
+      ]
+    }
+  ],
+  "errors": [],
+  "browser": "159.0.8154.113",
+  "passed": true
+}

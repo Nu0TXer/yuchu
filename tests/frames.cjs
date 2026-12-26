@@ -2,7 +2,7 @@ const {sharp,path,root,fs,assert}=require('./util.cjs')
 const r=require('../src/renderer.js')
 const {digest}=require('./model.cjs')
 const views=require('../views.json')
-const map={name:'俯视',projection:'orthographic',a:0,e:Math.PI/2,x:0,y:5,z:-8,w:84,h:151}
+const map={name:'俯视',projection:'orthographic',a:0,e:Math.PI/2,x:-1.5,y:5,z:-12.5,w:115,h:174}
 function geometry(b){
   return r.model(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength))
 }

@@ -1,0 +1,59 @@
+{
+  "glb": "1d0ac14e63990ec74dead18384f015d10d549b820a9e919465286ff664cc2514",
+  "htmlSha256": "204ec82cf3186f63629000010250c81519ef186aa1324f3dc118f0f107d80b8d",
+  "routes": 32,
+  "lines": 106,
+  "samples": 144531,
+  "offline": true,
+  "errors": [],
+  "checks": [
+    {
+      "width": 320,
+      "height": 568,
+      "touchEmulation": true,
+      "errors": [],
+      "lines": 106,
+      "readings": 318,
+      "maxOverflowPx": 0,
+      "externalRequests": [],
+      "passed": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "touchEmulation": true,
+      "errors": [],
+      "lines": 106,
+      "readings": 318,
+      "maxOverflowPx": 0,
+      "externalRequests": [],
+      "passed": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "touchEmulation": true,
+      "errors": [],
+      "lines": 106,
+      "readings": 318,
+      "maxOverflowPx": 0,
+      "externalRequests": [],
+      "passed": true
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "touchEmulation": false,
+      "errors": [],
+      "lines": 106,
+      "readings": 318,
+      "maxOverflowPx": 0,
+      "externalRequests": [],
+      "passed": true
+    }
+  ],
+  "started": "2026-12-26T12:52:30.915Z",
+  "chromium": "159.0.8154.113",
+  "passed": true,
+  "completed": "2026-12-26T12:52:35.325Z"
+}

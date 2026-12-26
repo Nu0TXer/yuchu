@@ -10,7 +10,7 @@ async function compare(round,initial,revised) {
   assert.equal(details.left.triangles,91720)
   assert.notEqual(details.left.sha256,details.right.sha256)
   // Freeze the two original planning cameras independently of later layout edits.
-  const top=round===1?{...map,z:-6,w:82,h:116}:map
+  const top=round===1?{...map,x:0,z:-6,w:82,h:116}:map
   const front=round===1?{name:'正门',projection:'orthographic',x:0,y:9.99,z:35.9,a:.001,e:.02,w:56,h:22}:views[1]
   // One wider fixed camera over the rear strip keeps both the old (Z≈−39) and
   // revised (Z≈−70) buildings visible without translating either model.

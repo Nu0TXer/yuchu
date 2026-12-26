@@ -41,11 +41,13 @@ const ModelViewer=(()=>{
     const toSRGB=x=>x<.003131?x*12.92:1.055*Math.pow(x,1/2.4)-.055
     const srgb=Uint8Array.from({length:256},(_,i)=>Math.round(255*toSRGB(i/255)))
     const surface=new Uint8Array(size/3)
-    let cnt=0,span=0
+    let cnt=0,span=0,campusSize=size
     const platform=data.meshes.find(m=>/street island|chamfered base/i.test(m.name))||data.meshes[0]
     const {min:low,max:high}=data.accessors[platform.primitives[0].attributes.POSITION]
     const island=[(high[0]+low[0])/2,(high[2]+low[2])/2,(high[0]-low[0])/2,(high[2]-low[2])/2]
     parts.forEach(({p:prim,name,material},idx)=>{
+      if(name.startsWith('District - '))campusSize=Math.min(campusSize,cnt)
+      else if(cnt>campusSize)throw Error('District must be the last batch')
       let f=prim.attributes
       const read=(k,C)=>{
         const a=data.accessors[k],v=data.bufferViews[a.bufferView]
@@ -81,7 +83,12 @@ const ModelViewer=(()=>{
       for(let i=0;i<v.length;i+=3)span=Math.max(span,v[i]*v[i]+(v[i+1]-6)**2+v[i+2]*v[i+2])
       cnt+=v.length/3
     })
-    return {p,nm,col,part,light,surface,island,size,names:parts.map(i=>i.name),diameter:2.03*Math.sqrt(span)+3,bounds:new Float32Array(p.length)}
+    return {p,nm,col,part,light,surface,island,size,campusSize,visibleSize:size,
+      get showDistrict(){return this.visibleSize===size},
+      set showDistrict(on){
+        const limit=on?size:campusSize
+        if(this.visibleSize!==limit){this.visibleSize=limit;this.cache=null}
+      },names:parts.map(i=>i.name),diameter:2.03*Math.sqrt(span)+3,bounds:new Float32Array(p.length)}
   }
   // Sutherland–Hodgman clipping in camera space, used only for the few triangles
   // intersecting the eye plane. Projected z is affine in screen coordinates.
@@ -102,8 +109,8 @@ const ModelViewer=(()=>{
     const v=g.bounds,X=c.b[0],Y=c.b[1],Z=c.b[2],k=c.d?1:c.k
     const xx=X[0]*k,zz=X[2]*k,yx=Y[0]*k,yy=Y[1]*k,yz=Y[2]*k,zx=Z[0],zy=Z[1],zZ=Z[2]
     const cx=(c.d?0:c.cx)-dot(c.t,X)*k,cy=(c.d?0:c.cy)-dot(c.t,Y)*k,cz=c.d?dot(c.eye,Z):0
-    const p=g.p,f=c.k*c.d
-    for(let i=0;i<v.length;i+=3){
+    const p=g.p,f=c.k*c.d,end=3*g.visibleSize
+    for(let i=0;i<end;i+=3){
       let x=p[i],y=p[i+1],z=p[i+2],depth=zx*x+zy*y+zZ*z
       v[i]=cx+x*xx+z*zz;v[i+1]=cy+x*yx+y*yy+z*yz;v[i+2]=c.d?cz-depth:depth
     }
@@ -126,7 +133,7 @@ const ModelViewer=(()=>{
         for(let i=left+w*y,end=right+w*y;i<end;i++,z+=step)if(z>zbuf[i]){zbuf[i]=z;if(idxs)idxs[i]=id}
       }
     }
-    for(let j=0;j<v.length;j+=9){
+    for(let j=0;j<end;j+=9){
       let x0=v[j],y0=v[j+1],z0=v[j+2],x1=v[j+3],y1=v[j+4],z1=v[j+5],x2=v[j+6],y2=v[j+7],z2=v[j+8]
       if(c.d){
         if(Math.min(z0,z1,z2)<NEAR){

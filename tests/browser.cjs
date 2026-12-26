@@ -146,6 +146,24 @@ async function drag(p,x,y,dx,dy,shift=false) {
   await settle(p)
 }
 async function benchmark(p,log,cdp=null) {
+  // The default gesture pans. Explicitly select orbit before timing rotation.
+  assert.equal(await p.getAttribute('#pan','aria-pressed'),'true')
+  const startPose=(await state(p)).o
+  if(cdp){
+    const finger=(type,x)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:x?[{id:1,x,y:Math.round(log.height*.46)}]:[]})
+    const x=Math.round(log.width*.46)
+    await finger('touchStart',x)
+    for(let i=1;i<=4;i++)await finger('touchMove',x+8*i)
+    await p.waitForTimeout(120) // Lift at rest so Chrome does not suppress the next tap as a fling stop.
+    await finger('touchEnd')
+  }else await drag(p,600,360,40,18)
+  const moved=(await state(p)).o
+  assert.equal(moved.a,startPose.a)
+  assert(moved.x!==startPose.x||moved.z!==startPose.z)
+  await p.click('#home');await atView(p,0)
+  if(cdp)await p.tap('#rotate')
+  else await p.click('#rotate')
+  await p.waitForSelector('#rotate[aria-pressed=true]')
   // Chrome dispatches continuous mouse/touch events. Count app renders, not vsync callbacks.
   const [x,y]=[Math.round(log.width*.46),Math.round(log.height*.46)]
   const touch=(type,xy)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:xy?[{id:1,x:xy[0],y:xy[1]}]:[]})

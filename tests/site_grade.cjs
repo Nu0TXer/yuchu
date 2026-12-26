@@ -156,8 +156,8 @@ function check(name,axis,lines,from,to,opt={}){
 }
 const trio=(x,d=.2)=>[round(x-d),x,round(x+d)]
 const roadway={asphalt:true,grade:.0001,range:[.0059,.0061]}
-check('天山北路双向八车道','x',[42.96,44.89,46.81,48.74,53.27,55.19,57.11,59.04],-33.6,28.5,roadway)
-check('春江路双向及丁字口','z',[-30.02,-27.06],-75.4,47,roadway)
+check('天山北路双向八车道','x',[42.96,44.89,46.81,48.74,53.27,55.19,57.11,59.04],-53.88,50.88,roadway)
+check('春江路双向及丁字口','z',[-30.02,-27.06],-85.8,47,roadway)
 check('正门车道至校内前坪','z',[-1,-.52,0,.52,1],45,23.3,{needRamp:true,range:[.005,.113]})
 check('正门外步道至路口','x',trio(38.99),0,-24.8,{range:[.088,.11]})
 check('天山北路两端坡口及中分带','z',[-19.12,-18.5,-17.9,-17.28],39,62.3,{crossing:[[42,49.69,14],[52.31,60,14]],needRamp:true,range:[.005,.11]})
@@ -185,6 +185,13 @@ check('前坪分流至地球仪两侧','x',trio(23.3),-5.75,5.75)
 check('前廊西侧至天井','z',trio(-5.1,.14),23.3,9.4,{jump:.105,stairs:1})
 check('前廊东侧至天井','z',trio(5.1,.14),23.3,9.4,{jump:.105,stairs:1})
 check('侧门沿春江路步道至后楼外墙','z',trio(-24.23),-12.05,-74)
+check('后街东西向车道','x',[-84.45,-81.61],-53.95,50.94,roadway)
+check('春江路西侧支路','x',[-53.41,-50.44],-53.95,-26,roadway)
+check('西侧支路的两处坡口','z',trio(-33.21),-59,-45.9,{needRamp:true,range:[.005,.106]})
+check('东墙外小路至街口','z',trio(28.83),-82,38.81,{needRamp:true,range:[.005,.106]})
+check('盲道接坡口穿过中分带至对面树带','z',trio(-18.21),38.7,68.85,{needRamp:true,range:[.005,.106]})
+check('看台下沿至侧门连廊','z',trio(-19.99,.09),-54.72,-9.15,{range:[.027,.094]})
+check('后楼西端错台外侧','z',trio(-19.31),-73.21,-56.45,{range:[.048,.081]})
 const lines=sections.flatMap(s=>s.lines),samples=lines.reduce((n,l)=>n+l.samples,0)
 const report={glb:info.sha256,triangles:info.triangles,datum:Y,headroom,pitch,courtPaint,
   method:'沿固定 X 或 Z 剖切 GLB 三角面，分段读取最上层铺面，逐段检查接缝、坡度及上方障碍。相邻分段各计算本侧端点。排除展示底座与标线，单独核查斑马线覆盖和白条数量。',

@@ -68,6 +68,8 @@ folders = {}
 
 
 def folder(name):
+    if name.startswith("District - "):
+        return "07  街区与周边树带"
     if name.startswith(("Gate", "Stair", "East", "West")):
         return "01  正门、两翼与四座楼梯"
     if name.startswith(("Window",)):
@@ -297,5 +299,3 @@ bpy.ops.wm.save_as_mainfile(filepath=str(TARGET), compress=True)
 print(
     f"{TARGET.name} | {len(meshes)} meshes | {expected:,} triangles | {len(cameras.objects)} cameras"
 )
-
-

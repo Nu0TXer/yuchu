@@ -1,6 +1,6 @@
 {
-  "glb": "8aa93b135636ebed118193cb0ae68059651aace095ac2a27fd8d60ef80167dd8",
-  "blend": "15b67584111fadc4e356408677313fa703d756aca58e22b480be9bdc7a9531c3",
+  "glb": "1d0ac14e63990ec74dead18384f015d10d549b820a9e919465286ff664cc2514",
+  "blend": "e0c9f24a0134108d05b7649234bc95565a95b3abbaa3fd70e5c6cbd6f4acfdc4",
   "frames": [
     {
       "file": "cycles-00.png",
@@ -8,10 +8,10 @@
       "height": 1280,
       "name": "全景",
       "frame": 1,
-      "seconds": "00:24.52",
+      "seconds": "00:08.36",
       "samples": 32,
-      "sha256": "f77c64f13493ff2cdbf3edb41266e1711913f6fbdc50fecd6d28aebae3588e50",
-      "idat": "20de1aa043eb5c844c42ea3b160dbbaf39bb3189834483891c4330278cb9ec77"
+      "sha256": "06ee9472c9aa44df1fbb87e66a46b51078c3dd94f76a237f54aff2611d5cdf8f",
+      "idat": "3fa017f26c766e94145dbb2df8edcb091bb41039a64cb4425bda79c103572d92"
     },
     {
       "file": "cycles-01.png",
@@ -19,10 +19,10 @@
       "height": 1280,
       "name": "正门",
       "frame": 25,
-      "seconds": "00:11.84",
+      "seconds": "00:09.47",
       "samples": 32,
-      "sha256": "987492c46087d10bfbcb573dacb1cb809f3f8d87ab3ce964d74ac0fcfc03f7bc",
-      "idat": "bc3f9b049ab3b1fc88284b1cdc90b314e9dec1f5f14c79e90dbee1c2ad292056"
+      "sha256": "44533bad5f008babce5e521c7bb97533fb22be1018f72fb600f80980eb4b0924",
+      "idat": "208120c5f05b57aab15280acbaf96e0db74d85e3c6f596300c4f19f6dd8b8fad"
     },
     {
       "file": "cycles-02.png",
@@ -30,10 +30,10 @@
       "height": 1280,
       "name": "玻璃双塔",
       "frame": 49,
-      "seconds": "00:19.27",
+      "seconds": "00:10.83",
       "samples": 32,
-      "sha256": "7663ba6bd4aac4c4170f703ebc55bb3a5322ca8f1fb44179fa0ce959196c2f52",
-      "idat": "7927c457fd21c763ea2b090fb82bdc19c0bc17675f288c2e1451f8ca47f525fc"
+      "sha256": "b5acbd85d27b95210e82b5862c036b42f211cb09c0e6403bf5bc8fd4bce2e67b",
+      "idat": "91f5e7d6b968ded9c2dd3d917cfd3de8ce403ec4c60086bc41425cff3802d79a"
     },
     {
       "file": "cycles-03.png",
@@ -41,10 +41,10 @@
       "height": 1280,
       "name": "环形教学楼",
       "frame": 73,
-      "seconds": "00:21.16",
+      "seconds": "00:09.68",
       "samples": 32,
-      "sha256": "5f4d3510aa031e0291852c599c400b908b08ff354104152ce56aff5945abf665",
-      "idat": "acf6c6f2ef550d876061994ed8e68084a838be7b032fd81299c7b66e66d7ff69"
+      "sha256": "58687844b2c1df0dc754651065317ef5aa9de4fecff2f9d40da60b5f3c6edf2a",
+      "idat": "53f5beca880a45f4d74cb729ec92e8076bacea65b683f61b9a766324222836b3"
     },
     {
       "file": "cycles-04.png",
@@ -52,10 +52,10 @@
       "height": 1280,
       "name": "地球仪",
       "frame": 97,
-      "seconds": "00:24.09",
+      "seconds": "00:10.21",
       "samples": 32,
-      "sha256": "c3f33f4e4a9fb4c4de219a8a01b835c26fc88e53ae364ddd4b157e627999176a",
-      "idat": "f88b11b70adb6d81d0ad56850be008975982057fe0a2abb6b33ff6a0e933c57a"
+      "sha256": "e4a68bda567c476e34fc0c66aa0b7d14ed96608910d14196cba38f026bbc34eb",
+      "idat": "4061ab3023569e324ca03d2e03dc1721a8746589b57976125d0d577e874d2a88"
     },
     {
       "file": "cycles-05.png",
@@ -63,10 +63,10 @@
       "height": 1280,
       "name": "运动场",
       "frame": 121,
-      "seconds": "00:19.12",
+      "seconds": "00:09.32",
       "samples": 32,
-      "sha256": "6f8d0526eaa5e40f0507fd8efda0ed5e2cace4100025e97e0cdd36d395f1f7f6",
-      "idat": "eb1ec04cfb5fd56b6171e0f102edaaa0554de4a49fdd07be9dc6fb5986b6287e"
+      "sha256": "37e9e7964a58ec16de98426a2796ddddec21830672eafa26ea0c3bedfe175135",
+      "idat": "8c76a13b10023ac5df06ee7b894c90385d65da6b602f9c80cb078b486a0126de"
     },
     {
       "file": "cycles-06.png",
@@ -74,10 +74,10 @@
       "height": 1280,
       "name": "食堂与综合楼",
       "frame": 145,
-      "seconds": "00:08.53",
+      "seconds": "00:09.66",
       "samples": 32,
-      "sha256": "4666152154bdb12ce024aabc52c4c6a0c0a44291dad6a3848dbbc1c25d32b207",
-      "idat": "d1c8a3caed08361eb9af623a51a92c39398747b2e916420872530ade3a20519a"
+      "sha256": "0ac9fe7c898c3f8d65e364ac8d9a10c3e5b5fa4cd67f8669c4f53a2f1f7f026a",
+      "idat": "64237858aff654b4eb925e560f939bca30ab8b05cf16303f7c3afb4371a516e0"
     },
     {
       "file": "cycles-07.png",
@@ -85,10 +85,10 @@
       "height": 1536,
       "name": "校外平视",
       "frame": 169,
-      "seconds": "00:26.66",
+      "seconds": "00:14.55",
       "samples": 32,
-      "sha256": "da5490408e29c66419c291facb02fb9d813fb9629583a8498e10240b2deb384f",
-      "idat": "46725735ebfcde0b3e8c9e19cb02e31b1741b9d3aeedabf95d6e1e389946985f"
+      "sha256": "876b945f99f950750c0a9bbc0cbb162e77966e4552d3f722c121667a0d11f90f",
+      "idat": "dba00e4a2b2954a716e489d7db232ef6bcc7b2f7bd6044e1848efdb5ad398bd0"
     },
     {
       "file": "cycles-08.png",
@@ -96,10 +96,10 @@
       "height": 1280,
       "name": "天井仰望",
       "frame": 193,
-      "seconds": "00:22.21",
+      "seconds": "00:11.43",
       "samples": 32,
-      "sha256": "692dbf952a1c9f251f6fd6195a2f2ba533a535ebe6a86d8287aa130f68367a45",
-      "idat": "9df0fc3e1e5d724cdd0485de0a9757d642d4f183039ed11e5ec7aeb8dc4bc1a5"
+      "sha256": "536cf87cf643bf9bc0756366d07ddc8da8e3378752e7e7c28ae9ddf16192a699",
+      "idat": "21b9cb388d5b1aa7368450356dcfc414d2e66b4de941838c1c42303fa83b3d04"
     },
     {
       "file": "cycles-09.png",
@@ -107,10 +107,10 @@
       "height": 1280,
       "name": "场边回望",
       "frame": 217,
-      "seconds": "00:19.81",
+      "seconds": "00:10.46",
       "samples": 32,
-      "sha256": "947976cefd143c71b3d1bababc3a2a4e32a05a8f005482f91b39c0888734861b",
-      "idat": "7a145b235b75f50b94197ada8b31ff9d921301ead4d97fe68ae7450d8084cb1c"
+      "sha256": "619ce680a912e77b5a518f6bd5ea90a3f193e61c387a9bab5eaad740e2a638a2",
+      "idat": "ee3eb754603abcc9865c6f501199bcc28a2da8b7ca12d00acdec4a45b3f6eb80"
     }
   ]
 }

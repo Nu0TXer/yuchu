@@ -113,6 +113,12 @@ def pavement():
     for lo, hi in [(-54.67, -52.6), (-32.5, -31.4), (-23.61, -22.53)]:
         for z in (lo, hi):
             strip(-19.63, -2.04, z - 0.025, z + 0.025, 0.034, "#bcb8a8")
+    # Expansion joints on the unpainted area between courts and side gate.
+    for i in range(11):
+        x = -19.89 + i * 1.71
+        strip(x, x + 0.017, -23.45, -17.3, 0.033, "#b9b7aa")
+    for i in range(4):
+        mat(-10.96, 0.034, -22.82 + i * 1.71, 17.88, 0.019, "#bcbaaf")
     # At the change of slope, set a narrow concrete channel with inset gratings.
     m.group("Stone - Drainage")
     for z in [-16.93, -55.05]:
@@ -135,24 +141,25 @@ def crossing():
     # Break the lane lines at the crossings and through the mouth of the T.
     for z in [43.925, 45.85, 47.775, 54.225, 56.15, 58.075]:
         x0 = -15.76
-        for j in range(11):
+        for j in range(17):
             if z < 50 and -7.2 < x0 + 4 * j < 5.4:
                 continue
             strip(x0 + j * 4, x0 + 1.82 + j * 4, z - 0.04, z + 0.04, 0.018, EDGE)
-        if z > 47:
-            for j in range(3):
-                mat(-31.88 + j * 4, 0.018, z, 1.86, 0.078, EDGE)
-    for a, c in [(-33.8, -20.39), (-15.94, 28.77)]:
+        for j in range(8):
+            x = -51.88 + j * 4
+            if x < -33.8 or z > 47:
+                mat(x, 0.018, z, 1.86, 0.078, EDGE)
+    for a, c in [(-54, -20.39), (-15.94, 51)]:
         for z in [49.5, 52.5, 59.81]:
             mat((a + c) / 2, 0.017, z, c - a, 0.075, EDGE)
-    for a, c in [(-21.98, -20.3), (-15.9, -5.6), (5.6, 28.78)]:
+    for a, c in [(-54, -33.8), (-21.98, -20.3), (-15.9, -5.6), (5.6, 51)]:
         strip(a, c, 42.16, 42.235, 0.017, EDGE)
     for x, z in [(-15.75, 45.85), (-20.62, 56.15)]:
         mat(x, 0.017, z, 0.176, 7.45, EDGE)
-    for i in range(28):
-        mat(-28.64, 0.017, -74 + i * 4, 0.073, 1.79, "#ead6a2")
+    for i in range(29):
+        mat(-28.64, 0.017, -78 + i * 4, 0.073, 1.79, "#ead6a2")
     for x in [-31.39, -25.78]:
-        for a, c in [(-75.85, -14.37), (-9.58, 36.65)]:
+        for a, c in [(-79.3, -55.61), (-48.39, -14.37), (-9.58, 36.65)]:
             strip(x - 0.031, x + 0.031, a, c, 0.017, EDGE)
     # Box junction in front of the gate. Diagonals are clipped to the box.
     for z in [42.31, 49.13]:
@@ -198,11 +205,11 @@ def sidewalks():
     m.group("Stone - Sidewalks")
     # Crossfall and dropped kerbs, on both sides of Tianshan North Road.
     for side in [1, -1]:
-        end = -22.36 if side == 1 else -33.8
+        end = -22.36 if side == 1 else -54
         xlist = [end, -20.15, -19.65, -16.75, -16.25]
         if side == 1:
             xlist += [-6.2, -5.4, 5.4, 6.2]
-        xlist += [28.8]
+        xlist += [51]
 
         def edge(x):
             return ROAD if (-19.65 <= x <= -16.75 or side == 1 and -5.4 <= x <= 5.4) else WALK
@@ -240,10 +247,10 @@ def sidewalks():
                     (x, -0.04, zb),
                     PAVER,
                 )
-        for x in [-19.44, -18.81, -18.2, -17.59, -16.96]:
+        for x in [-19.44, -18.81, -17.59, -16.96]:
             post(x, z - side * 0.11, 0.042, 0.481, I, 0.009, 7)
             post(x, z - side * 0.11, 0.046, 0.397, "#bb674a", 0.321, 7)
-    for a, c in [(-22.36, -5.4), (5.4, 27.84)]:
+    for a, c in [(-22.36, -5.4), (5.4, 50.9)]:
         mat((a + c) / 2, 0.101, 39.01, c - a, 0.275, "#e1b35c")
         for j in range(int((c - a) / 0.5)):
             mat(a + 0.25 + j * 0.5, 0.099, 38.13, 0.018, 4.22, "#b38778")
@@ -255,7 +262,7 @@ def sidewalks():
         mat(i * 1.15, 0.1, 38.17, 0.018, 4.21, "#b7ad9c")
     for j in range(4):
         mat(0, 0.1, 36.41 + 1.12 * j, 10.79, 0.018, "#b7ad9c")
-    for a, c in [(-75.98, 36.75), (38.8, 40.26)]:
+    for a, c in [(-80, -56.45), (-47.55, 36.75), (38.8, 40.26)]:
         b(-32.72, 0.026, (a + c) / 2, 2.24, 0.136, c - a, PAVER)
     with m.at(-31.6, 0, 37.775, pi / 2):
         apron(-1.025, 1.025, -2.24, 0, WALK, ROAD, PAVER)
@@ -277,7 +284,7 @@ def sidewalks():
 
 def median():
     m.group("Stone - Median")
-    for a, c in [(-33.8, -19.84), (-16.56, 28.8)]:
+    for a, c in [(-54, -19.84), (-16.56, 51)]:
         for side in (-1, 1):
             z = 51 + side * 1.31
             q(
@@ -315,7 +322,7 @@ def median():
                         0.141,
                         0.69,
                     )
-    for x in [-19.38, -18.8, -18.2, -17.6, -17.02]:
+    for x in [-19.38, -18.8, -17.6, -17.02]:
         for z in [49.9, 52.1]:
             post(x, z, 0.055, 0.494, "#5d665f", 0.006, 7)
             post(x, z, 0.058, 0.397, "#f2e6c4", 0.328, 7)
@@ -323,19 +330,21 @@ def median():
 
 def civil():
     m.group("Stone - Street island")
-    slab(-2.5, -8, 64, 141, 3.45, 0, 0.39, "#517a80")
-    slab(-2.5, -8, 65, 142, 3.86, 0.39, 1.365, "#b8c6b9", "#95adae")
-    slab(-2.5, -8, 65, 142, 3.86, 1.365, Y - 0.04, "#a0ba76", "#e9d9b7")
+    slab(-1.5, -12.5, 106, 164, 3.45, 0, 0.39, "#517a80")
+    slab(-1.5, -12.5, 107, 165, 3.86, 0.39, 1.365, "#b8c6b9", "#95adae")
+    slab(-1.5, -12.5, 107, 165, 3.86, 1.365, Y - 0.04, "#a0ba76", "#e9d9b7")
     with m.at(y=Y):
         m.group("Stone - Asphalt")
-        # One continuous T. Rectangular sections only meet along their edges.
-        strip(-31.6, -25.56, -75.98, 42, ROAD, LANE)
-        apron(-33.84, 28.8, 42, 60, ROAD, ROAD, LANE)
+        # Shared elevations at the T, west lane and cross street behind the school.
+        strip(-31.6, -25.56, -80, 42, ROAD, LANE)
+        apron(-54, 51, 42, 60, ROAD, ROAD, LANE)
+        strip(-54, -31.6, -55, -49, ROAD, LANE)
+        strip(-54, 51, -86, -80, ROAD, LANE)
         for z, a, c in [
-            (-75.98, -31.6, -25.56),
-            (42, -33.8, -31.6),
-            (42, -22.36, 28.8),
-            (60, -33.8, 28.8),
+            (-86, -54, 51),
+            (42, -54, -31.6),
+            (42, -22.36, 51),
+            (60, -54, 51),
         ]:
             wall((a + c) / 2, -0.017, z, c - a, 0.046, LANE)
         pavement()
@@ -367,7 +376,7 @@ def greenery(tree):
         tree(-21.72, z, R(6.55, 8.06), True)
     for i in range(17):
         z = -71.2 + i * 6.38
-        if abs(z + 12.05) > 3.4:
+        if abs(z + 12.05) > 3.4 and abs(z + 52) > 4.1:
             tree(-32.27, z, R(4.91, 6.5))
     for i in range(14):
         z = -73.2 + i * 7.76

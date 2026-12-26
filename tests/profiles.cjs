@@ -102,17 +102,17 @@ input{width:100%;margin:0;accent-color:var(--sun);height:26px;cursor:ew-resize}
 <main>
 <aside>
 <div class="row"><h2>校园总图</h2><small>正门朝下 · 示意</small><span class="mobile" style="display:none">左侧为春江路，下方为天山北路。<br>共 ${data.lines} 条检测剖面。</span></div>
-<svg id="plan" viewBox="-39 -80 72 147" role="img" aria-label="按模型平面坐标绘制的校园及当前剖面">
+<svg id="plan" viewBox="-57 -97 111 169" role="img" aria-label="按模型平面坐标绘制的校园及当前剖面">
 <defs><pattern id="bars" width="3" height=".55" patternUnits="userSpaceOnUse"><rect width="3" height=".55" fill="#be9c89"/><rect width="3" height=".22" fill="white"/></pattern></defs>
-<rect x="-34" y="-76" width="63" height="139" rx="2" fill="#e6dcca"/>
+<rect x="-55" y="-95" width="107" height="165" rx="2" fill="#e6dcca"/>
 <rect x="-23.55" y="-76" width="49.3" height="112" rx=".7" fill="#fbf9f1" stroke="#9bb5aa" stroke-width=".4"/>
-<path d="M-31.6 -76H-25.56V38.8Q-25.56 42 -22.36 42H28.8V60H-33.8V42H-31.6Z" fill="#b9c6c7"/>
-<path d="M-28.58 -75V36M-33 46H28M-33 56H28" fill="none" stroke="#fff" stroke-width=".24" stroke-dasharray="1.5 1.2"/>
-<path d="M-32.5 51H-21M-15.5 51H27" stroke="#91b69a" stroke-width="2.2"/>
+<path d="M-31.6 -80H-25.56V38.8Q-25.56 42 -22.36 42H51V60H-54V42H-31.6Z M-54 -86H51V-80H-54Z M-54 -55H-31.6V-49H-54Z M27.79 -80H29.92V36H27.79Z M-54 64H51V66H-54Z" fill="#b9c6c7"/>
+<path d="M-28.58 -79V36M-53 46H50M-53 56H50M-53 -83H50" fill="none" stroke="#fff" stroke-width=".24" stroke-dasharray="1.5 1.2"/>
+<path d="M-53 51H-21M-15.5 51H50" stroke="#91b69a" stroke-width="2.2"/>
 <rect x="-19.65" y="42" width="2.9" height="18" fill="url(#bars)"/>
 <rect x="36.86" y="25.56" width="1.8" height="6.04" transform="rotate(90)" fill="url(#bars)"/>
 <g fill="#b3cbc8" stroke="#6f9797" stroke-width=".32">
-<path d="M-18.85 -71.86H15.95V-65.5H-.65V-57.92H-18.85Z"/>
+<path d="M-16.32 -71.55H15.95V-65.5H-.65V-57.92H-18.85V-65.5H-16.32Z"/>
 <rect x="-21" y="8" width="7" height="23"/><rect x="14" y="8" width="7" height="23"/>
 <ellipse cy="9.65" rx="20.66" ry="11.28"/><ellipse cy="9.65" rx="13.5" ry="5.3" fill="#e7e6d2"/>
 <rect x="-7.6" y="35" width="15.2" height="1.8"/><rect x="-24.2" y="-14.35" width="1.5" height="4.6"/>
@@ -126,7 +126,10 @@ input{width:100%;margin:0;accent-color:var(--sun);height:26px;cursor:ew-resize}
 <path d="M-19.2 -41.07H-2.65M-10.9 -49.3V-32.83"/>
 <rect x="-18" y="-32" width="7.5" height="8.1" fill="#c1ccb8"/>
 </g>
-<path d="M0 -54V-17M-21 -54V-26" stroke="#91b398" stroke-width="1.6" stroke-dasharray="1.3 1.6"/>
+<path fill="none" d="M0 -54V-17M-21 -55V-8L-13.72 -4.88" stroke="#91b398" stroke-width="1.6" stroke-dasharray="1.3 1.6"/>
+<g fill="#d3baa0"><circle cx="-42.13" cy="28.31" r="5.35"/><path d="M-53 31V25H-45V15H-39V31Z"/>
+<path d="M-49 -67H-40M-49 -40H-40M-49 -27H-40M-49 -14H-40M-49 -1H-40M-49 -91H45" stroke="#d3baa0" stroke-linecap="square" stroke-width="7"/>
+<path d="M34 -68V36M46 -68V36" stroke="#d3baa0" stroke-width="8" stroke-dasharray="7 7" stroke-dashoffset="3"/></g>
 <circle cy="20.1" r="1.6" fill="#628d8a"/>
 <g><text x="-3" y="-67.4">后楼</text><text x="-11" y="-39.9">球场</text><text x="13" y="-37.65">跑道</text>
 <text x="-16.2" y="-10.65">侧门</text><text x="0" y="10.8">天井</text><text x="6" y="27">前坪</text>
@@ -181,7 +184,7 @@ function selectLine(){
  l.markings?'横道白纹共 '+l.markings.reduce((n,v)=>n+v.bars,0)+' 道，剖面显示标线下方的铺面。':
  s.gradeLimit>.2?'此段含跑道边缘倒角，最大坡度出现在局部过渡面。':
  '起点高度 '+fmt(l.start)+'，终点高度 '+fmt(l.end)+'。'
- txt('note',note+' 坡度按行进方向计算，接缝高差取相邻铺面边缘的高度差。')
+ txt('note',s.name+'　'+note+' 坡度按行进方向计算，接缝高差取相邻铺面边缘的高度差。')
  cursor.value=Math.round(10000*((l.maxGrade?l.slopeAt:l.maxJump?l.jumpAt:(s.from+s.to)/2)-s.from)/(s.to-s.from))
  draw()
 }

@@ -3,6 +3,7 @@
 from geometry import *
 import sports
 import sitework
+import district
 import geometry
 
 SOUTH = (-pi / 2, pi / 2)
@@ -962,6 +963,7 @@ def campus(z):
         field_facade()
         sculpture(z)
         outdoors()
+        district.build()
 
 
 def tree(x, z, h, palm=False):
@@ -1032,7 +1034,7 @@ def rear():
     # fifth floors have glazing above the west return. Storeys are estimates.
     x0, joint, x1 = -18.85, -0.65, 15.95
     for low, a, c, z0, z1, levels, n in [
-        (False, x0, x1, -71.86, -65.5, 5, 10),
+        (False, -16.32, x1, -71.55, -65.5, 5, 10),
         (True, x0, joint, -65.5, -57.92, 3, 5),
     ]:
         m.group("Rear - West return" if low else "Rear - Long block")
@@ -1060,6 +1062,12 @@ def rear():
                         b(0, H * j, w / 2 + 0.026, d, 0.104, 0.17, "#cfdadb")
             for hand in [-1, 1]:
                 if low and hand < 0:
+                    # The low leg extends past the back row at the NW corner.
+                    b(-w / 2 + 1.265, h + 0.214, -d / 2, 2.53, 0.38, 0.14, W)
+                    b(-w / 2 + 1.265, h + 0.422, -d / 2, 2.58, 0.063, 0.19, T)
+                    with m.at(-w / 2 + 1.265, 0, -d / 2, pi):
+                        for k in range(levels):
+                            pane(0, H * k + 1.13, 0.04, 1.64, 1.09, role="Rear ends")
                     continue
                 with m.at(0, 0, 0, 0 if hand > 0 else pi):
                     edge = d * 0.5
@@ -1088,7 +1096,7 @@ def rear():
                         )
                         b(start + length / 2, y + 1.81, edge + 0.131, length, 0.098, 0.384, W)
             # Roof service rooms follow the staggered outline, away from the joint.
-            for u in [-6.92, 6.77] if low else [-13.36, 1.67, 14.52]:
+            for u in [-6.92, 6.77] if low else [-13.36, 1.67, 13.87]:
                 b(u, h + 0.405, 0, 2.94, 0.672, 2.41, "#c5c7bd")
                 b(u, h + 0.768, 0, 3.033, 0.071, 2.5, "#e8e6da")
                 for i in [-1, 1]:
@@ -1137,6 +1145,34 @@ def rear():
         for dx in [-1, 1]:
             wall(start + 1.61 + dx * 0.539, 1.073, z1 + 0.32, 0.979, 1.376, "#364f59")
         b(start + 1.61, 1.75, z1 + 0.334, 2.29, 0.048, 0.046, V)
+        # Connect the two covered porches to the lower apron, with a
+        # coping and short guard along the outer side of the grade change.
+        for dx in [a + 0.152, c - 0.152]:
+            post(dx, z0 - 0.12, 0.058, h + 0.255, "#b1bfbe", 0.071, 7)
+        if low:
+            for dx in [c - 0.139, c - 2.211]:
+                ln((dx, 0.734, z1 + 1.444), (dx, 0.566, z1 + 3.471), 0.032, S, 6)
+                for j in range(3):
+                    post(
+                        dx,
+                        z1 + 1.444 + j * 1.0135,
+                        0.027,
+                        0.734 - j * 0.084,
+                        S,
+                        0.198 - j * 0.09,
+                        6,
+                    )
+            # West end service landing on the step between the two roofs.
+            b(-17.578, 0.141, -65.983, 2.527, 0.141, 0.973, "#bebbb2")
+            b(-17.578, 1.939, -66.115, 2.471, 0.155, 1.229, "#739eb0")
+            b(-17.578, 1.005, -65.56, 1.599, 1.64, 0.113, "#5a7379")
+            for dx in [-18.27, -16.89]:
+                post(dx, -66.532, 0.051, 1.88, I, 0.069, 6)
+        else:
+            for zz in [-65.081, -64.011]:
+                ln((c, 0.741, zz), (c + 3.24, 0.596, zz), 0.032, S, 6)
+                for j in range(4):
+                    post(c + j * 1.08, zz, 0.028, 0.74 - j * 0.048, S, 0.201 - j * 0.051, 6)
 
 
 def outdoors():
@@ -1177,13 +1213,89 @@ def outdoors():
             for j in range(20):
                 b(0, 0.74, j * 0.176 - 1.67, 0.013, 0.294, 0.015, N)
     m.group("Canopy - West touchline")
-    for j in range(12):
-        z = -54.18 + j * 2.514
-        b(-21.07, 2.371, z, 2.39, 0.127, 2.508, "#e3e5d9")
-        b(-21.86, 1.221, z, 0.13, 2.378, 0.129, W)
-        ln((-21.86, 1.704, z), (-20.264, 2.327, z), 0.063, S, 4)
-    for k in range(3):
-        b(-21.947 + k * 0.489, 0.332 - k * 0.091, -40.55, 0.488, 0.24, 29.211, "#c8c7bd")
+
+    # Survey plan shows a long court-side shelter, then an angled link to
+    # the outside of the teaching arc. The side-gate path crosses underneath.
+    def shelter(x, z, xx, zz, width, n, level, bench=False):
+        length = hypot(xx - x, zz - z)
+        with m.at(x, 0, z, atan2(xx - x, zz - z)):
+            half = width / 2
+            for side in [-1, 1]:
+                edge = side * half
+                q(
+                    (0, level + 0.23, 0),
+                    (0, level + 0.23, length),
+                    (edge, level + 0.08, length),
+                    (edge, level + 0.08, 0),
+                    "#e2e6df",
+                )
+                b(edge, level + 0.048, length / 2, 0.084, 0.129, length, "#c1d3d5")
+                for t in [0, length]:
+                    tri((0, level + 0.23, t), (edge, level + 0.08, t), (0, level + 0.08, t), I)
+                for j in range(n * 2):
+                    t = (j + 0.5) * length / (n * 2)
+                    ln((0, level + 0.23, t), (edge, level + 0.08, t), 0.021, "#acbdc2", 4)
+            b(0, level + 0.023, length / 2, width, 0.113, length, "#c5d9de")
+            b(0, level + 0.238, length / 2, 0.124, 0.043, length, W)
+            for j in range(n):
+                t = (j + 0.5) * length / n
+                pos = z + (zz - z) * t / length
+                if -14.12 < pos < -9.96:
+                    continue
+                floor = sitework.grade(pos)
+                u = -half + 0.23
+                b(u, (level + floor) / 2, t, 0.131, level - floor + 0.03, 0.138, W)
+                ln((u, level - 0.62, t), (half - 0.18, level - 0.032, t), 0.052, S, 5)
+                b(0, level - 0.042, t, width - 0.11, 0.098, 0.105, I)
+                if j % 3 == 0:
+                    post(u - 0.085, t + 0.114, 0.039, level - 0.04, S, floor, 6)
+                if bench and j not in [0, 5, 11]:
+                    for k in range(3):
+                        top = 0.42 - k * 0.118
+                        b(
+                            -0.75 + k * 0.472,
+                            (top + floor) / 2,
+                            t,
+                            0.473,
+                            top - floor + 0.008,
+                            length / n - 0.055,
+                            "#c4c4b9",
+                        )
+                        b(
+                            -0.75 + k * 0.472,
+                            top + 0.011,
+                            t,
+                            0.473,
+                            0.038,
+                            length / n - 0.055,
+                            "#dfdccb",
+                        )
+
+    shelter(-21.03, -55.42, -21.03, -24.79, 2.73, 12, 2.39, True)
+    shelter(-21.03, -24.79, -21.03, -8.12, 1.72, 7, 2.39)
+    shelter(-21.03, -8.12, -13.72, -4.88, 1.72, 3, 2.39)
+    # The outer point at the bend shares a corner cap with both eaves.
+    post(-21.03, -8.12, 0.887, 2.632, "#d0dcd9", 2.349, 14)
+    # Approach from the court has no high edge or steps across the gate.
+    m.group("Stone - West approach")
+    for z0, z1 in [(-55, -17), (-17, -14), (-14, -13.9), (-10.2, -10), (-10, -8.12)]:
+        sitework.panel(
+            -20.69,
+            -19.77,
+            z0,
+            z1,
+            sitework.grade(z0) + 0.006,
+            sitework.grade(z1) + 0.006,
+            "#d8cbb2",
+        )
+    for x, z, xx, zz in [(-21.03, -8.12, -16.247, -6), (-16.247, -6, -13.72, -4.88)]:
+        q(
+            (x, sitework.grade(z) + 0.005, z + 0.86),
+            (xx, sitework.grade(zz) + 0.005, zz + 0.86),
+            (xx, sitework.grade(zz) + 0.005, zz - 0.86),
+            (x, sitework.grade(z) + 0.005, z - 0.86),
+            "#d8cbb2",
+        )
     # Light perimeter mesh behind the goals.
     m.group("Railings - Perimeter and nets")
     for z in (-15.29, -62.28):
@@ -1236,7 +1348,11 @@ def outdoors():
         for i in range(3):
             tree(s * (5.68 + i * 1.65), -6.24, R(5.56, 7.289), True)
         for j in range(3):
-            tree(s * (12.36 + j * 3.467), -4.188, R(4.23, 5.1))
+            tree(
+                s * (12.36 + j * 3.467),
+                -4.188 if s > 0 else (-3.62 if j == 0 else -3.54),
+                R(4.23, 5.1),
+            )
         for j in range(3):
             if s > 0 or j == 0:
                 tree(s * 22.413, 5.138 + j * 10.027, R(4.41, 5.1), True)

@@ -6,6 +6,7 @@ let land=el('land'),ctx,g,gpu=null,ready=false,frames=0
 const limit=(v,l,h)=>Math.min(h,Math.max(l,v))
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
 let o={...scenes[0]},loc=0,mode=1,markers=true,overhead=false,compare=false
+let dragPan=true,locked=false,pulse=0
 let pending=0,settle=0,note=0,current=null,previous=null
 let tour=false,paused=false,elapsed=0,begin=0,raf=0,lastTick=0
 const stop=(id)=>clearTimeout(id)
@@ -42,9 +43,12 @@ function check(b,v){
 function sync(){
   times.forEach((b,i)=>check(b,i===mode))
   locs.forEach((b,i)=>check(b,i===loc&&!overhead))
+  dragMode(dragPan)
+  check(el('district'),g?.showDistrict!==false)
   document.body.classList.toggle('night',mode===3)
   document.body.classList.toggle('split',compare)
-  document.body.classList.toggle('detail',loc!==0||o.w<70)
+  document.body.classList.toggle('detail',loc!==0)
+  document.body.classList.toggle('close',!loc&&o.w<90)
   el('caption').hidden=!loc||overhead
   el('caption').innerHTML='<strong>'+scenes[loc].name+'</strong>'+scenes[loc].caption
   el('tourText').textContent=tour?'暂停导览':paused?'继续导览':'校园导览'
@@ -96,20 +100,20 @@ function draw(quick=false){
     ctx.putImageData(new ImageData(pixels,w,h),0,0)
     camera=camV
   }
-  current={camera,scale:camera.k*W/w}
+  current={bounds}
   frames++
   const show=!quick&&markers&&loc===0&&!compare
   for(const b of pins)b.hidden=!show
   if(!show)return
   // Read the actual button boxes together. Font metrics and the dot vary with the viewport.
   const sizes=pins.map(b=>[Math.ceil(b.offsetWidth/2)+2,b.offsetHeight+3])
-  const occupied=[]
+  const occupied=[],flankWidth=W-el('tools').getBoundingClientRect().left
   pins.forEach((b,i)=>{
     const [, ...p]=viewer.tags[i],xy=viewer.pt(camera,p)
     const x=xy[0]*W/w,base=xy[1]*H/h
     const [half,bh]=sizes[i]
     const stem=small?8:16
-    const fits=y=>x>=half&&x<=W-half&&y>=bounds[1]+bh&&y<=bounds[1]+bounds[3]&&
+    const fits=y=>x>=half&&x<=W-half-(small&&H>560?0:flankWidth)&&y>=bounds[1]+bh&&y<=bounds[1]+bounds[3]&&
       !occupied.some(([u,v,m,n])=>Math.abs(u-x)<m+half&&v-n<y&&v>y-bh)
     const shift=[0,Math.ceil(bh*.61),bh].find(d=>fits(base-stem-d))
     if(shift===undefined){b.hidden=true;return}
@@ -135,33 +139,106 @@ function cancel(){
 }
 function go(n){
   if(!scenes[n])return
-  cancel();overhead=compare=false;previous=null;loc=n;o={...scenes[n]}
+  cancel();overhead=compare=false;previous=null;loc=n;o={...scenes[n]};resetDrag()
   sync();draw()
 }
-function zoom(f){
-  const low=o.d?Math.max(2,o.d*.25):4
-  const high=o.d?o.d*2.6:300
-  const wide=limit(o.w*f,low,high)
-  o.h*=wide/o.w;o.w=wide;request()
+function dragMode(pan){
+  dragPan=pan
+  check(el('pan'),pan);check(el('rotate'),!pan)
+  document.body.classList.toggle('rotating',!pan)
+  el('hint').textContent=(pan?'拖动平移':'拖动旋转')+' · 双击聚焦 · 滚轮缩放 · '+(pan?'R 旋转':'P 平移')
 }
-function pan(dx,dy){
-  const s=current?.scale||1
-  const b=viewer.basis(o.a,o.e)
+function resetDrag(){
+  locked=false
+  dragMode(!o.d)
+}
+el('pan').onclick=()=>{cancel();dragMode(true);draw()}
+el('rotate').onclick=()=>{cancel();dragMode(false);draw()}
+function cameraCSS(){
+  return viewer.cam(o,innerWidth,innerHeight,innerWidth<901||innerHeight<=560,false,current?.bounds)
+}
+// Test a single pointer ray against the visible GLB triangles. In particular,
+// a roof and the road beneath it must not lead to the same orbit centre.
+function pick(c,x,y){
+  const [u,v,n]=c.b,dx=(x-c.cx)/c.k,dy=(y-c.cy)/c.k
+  const shift=u.map((q,i)=>q*dx+v[i]*dy)
+  const [ox,oy,oz]=c.d?c.eye:c.t.map((t,i)=>t+shift[i]+n[i]*g.diameter)
+  const [rx,ry,rz]=n.map((q,i)=>-q+(c.d?shift[i]/c.d:0))
+  let depth=Infinity
+  const p=g.p
+  const end=g.visibleSize*3
+  for(let i=0;i<end;i+=9){
+    const ax=p[i],ay=p[i+1],az=p[i+2]
+    const bx=p[i+3]-ax,by=p[i+4]-ay,bz=p[i+5]-az
+    const cx=p[i+6]-ax,cy=p[i+7]-ay,cz=p[i+8]-az
+    const hx=ry*cz-rz*cy,hy=rz*cx-rx*cz,hz=rx*cy-ry*cx
+    const det=bx*hx+by*hy+bz*hz
+    if(Math.abs(det)<1e-10)continue
+    const sx=ox-ax,sy=oy-ay,sz=oz-az
+    const a=(sx*hx+sy*hy+sz*hz)/det
+    if(a<0||a>1)continue
+    const qx=sy*bz-sz*by,qy=sz*bx-sx*bz,qz=sx*by-sy*bx
+    const b=(rx*qx+ry*qy+rz*qz)/det
+    if(b<0||a+b>1)continue
+    const d=(cx*qx+cy*qy+cz*qz)/det
+    if(d>.05&&d<depth)depth=d
+  }
+  return Number.isFinite(depth)?{x:ox+rx*depth,y:oy+ry*depth,z:oz+rz*depth,depth}:null
+}
+function focusAt(x,y){
+  const c=cameraCSS(),p=pick(c,x,y)
+  if(!p)return
+  if(c.d){
+    const dx=c.eye[0]-p.x,dy=c.eye[1]-p.y,dz=c.eye[2]-p.z
+    const d=Math.hypot(dx,dy,dz)
+    if(d<.25)return
+    o.a=Math.atan2(dx,dz);o.e=Math.asin(limit(dy/d,-1,1))
+    o.w*=d/c.d;o.h*=d/c.d;o.d=d;locked=true
+  }
+  o.x=p.x;o.y=p.y;o.z=p.z
+  scaleView(.63)
+  const pin=el('pivot')
+  pin.style.left=c.cx+'px';pin.style.top=c.cy+'px';pin.classList.add('active')
+  stop(pulse);pulse=setTimeout(()=>pin.classList.remove('active'),650)
+  request()
+}
+function scaleView(f){
+  const low=o.d?Math.max(1,o.d*.25):4
+  const high=o.d?Math.max(low,o.d*2.6):300
+  const wide=limit(o.w*f,low,high)
+  o.h*=wide/o.w;o.w=wide
+}
+function zoom(f){scaleView(f);request()}
+// Map the previous pointer (or pinch midpoint) to its new screen position.
+// For an aerial view this translates along the ground. Fade to screen-space
+// near the horizon where the ground-plane intersection would be unbounded.
+function slide(x,y,X,Y,f=1,depth=o.d){
+  const c=cameraCSS(),[u,v,n]=c.b,oldWidth=o.w
+  if(f!==1)scaleView(f)
+  const ratio=o.w/oldWidth,gain=(c.d?depth/c.d:1)/c.k
+  const dx=((x-c.cx)-(X-c.cx)*ratio)*gain,dy=((y-c.cy)-(Y-c.cy)*ratio)*gain
+  const along=c.d||n[1]<.15?0:-dy*v[1]/n[1]*limit((n[1]-.15)/.3,0,1)
+  const [mx,mz,rx,rz]=g.island
   for(let i=0;i<3;i++){
-    const key='xyz'[i]
-    let next=o[key]-(b[0][i]*dx+b[1][i]*dy)/s
-    const offset=(o.d||0)*b[2][i]
-    if(i===1)next=limit(next,o.d?1.92-offset:-8,o.d?28-offset:35)
-    else next=limit(next,-72-offset,72-offset)
-    o[key]=next
+    const key='xyz'[i],shift=u[i]*dx+v[i]*dy+n[i]*along
+    const offset=c.d*n[i]
+    const lo=i===1?(c.d?1.92:-8):i===0?mx-rx:mz-rz
+    const hi=i===1?(c.d?40:45):i===0?mx+rx:mz+rz
+    // An existing close-up may have its eye just outside the board.
+    const origin=o[key]+offset
+    o[key]=limit(origin+shift,Math.min(lo,origin),Math.max(hi,origin))-offset
   }
   request()
 }
+function pan(dx,dy){slide(0,0,dx,dy)}
 function orbit(dx,dy){
   const old=viewer.basis(o.a,o.e)[2],previousA=o.a
   if(overhead){overhead=compare=false;previous=null;sync()}
   o.a-=dx*.0075
-  if(o.d&&loc!==4){
+  if(o.d&&locked){
+    const min=Math.asin(limit((1.92-o.y)/o.d,-1,1))
+    o.e=limit(o.e+dy*.0054,Math.min(o.e,min),Math.PI/2)
+  }else if(o.d&&loc!==4){
     // Turn around the optical centre. A look up from the courtyard must not
     // arc through an upper gallery when the visitor drags down on screen.
     o.e=limit(o.e+dy*.0054,-1.53,.89)
@@ -193,33 +270,65 @@ function pair(){
   return [(a.x+b.x)*.5,(a.y+b.y)*.5,Math.max(1,Math.hypot(a.x-b.x,a.y-b.y))]
 }
 function bindCanvas(){
-  land.oncontextmenu=e=>e.preventDefault()
-  land.onpointerdown=e=>{
-    cancel();land.setPointerCapture(e.pointerId);fingers.set(e.pointerId,{x:e.clientX,y:e.clientY})
+  let tap=null,first=null,depth
+  fingers.clear()
+  const selectedDepth=(x,y)=>o.d?pick(cameraCSS(),x,y)?.depth||o.d:0
+  // A label is a shortcut on tap, but it must not swallow a drag, wheel
+  // or a finger needed for a pinch. Capture both surfaces on the canvas.
+  const labels=el('pins')
+  labels.oncontextmenu=land.oncontextmenu=e=>e.preventDefault()
+  labels.onpointerdown=land.onpointerdown=e=>{
+    cancel();land.setPointerCapture(e.pointerId)
+    const x=e.clientX,y=e.clientY
+    fingers.set(e.pointerId,{x,y})
+    if(fingers.size===1){
+      first=e.button===0?{x,y,time:e.timeStamp,label:e.target.closest('.pin')}:null
+      if(dragPan||e.shiftKey||e.button===2)depth=selectedDepth(x,y)
+      else depth=o.d
+    }else{
+      first=tap=null
+      if(fingers.size===2)depth=selectedDepth(...pair())
+    }
   }
   land.onpointermove=e=>{
     const last=fingers.get(e.pointerId)
     if(!last)return
+    const x=e.clientX,y=e.clientY
+    if(first){
+      const distance=Math.hypot(x-first.x,y-first.y)
+      if(distance>6)first=tap=null
+      else if(first.label||e.pointerType==='touch'&&distance<3)return
+    }
     const before=fingers.size===2?pair():null
-    fingers.set(e.pointerId,{x:e.clientX,y:e.clientY})
+    fingers.set(e.pointerId,{x,y})
     if(before){
       const after=pair()
-      pan(after[0]-before[0],after[1]-before[1])
-      zoom(before[2]/after[2])
+      slide(before[0],before[1],after[0],after[1],before[2]/after[2],depth)
     }else if(fingers.size===1){
-      if(e.shiftKey||e.buttons===2)pan(e.clientX-last.x,e.clientY-last.y)
-      else orbit(e.clientX-last.x,e.clientY-last.y)
+      if(dragPan||e.shiftKey||e.buttons===2)slide(last.x,last.y,x,y,1,depth)
+      else orbit(x-last.x,y-last.y)
     }
   }
   land.onpointerup=land.onpointercancel=land.onlostpointercapture=e=>{
-    fingers.delete(e.pointerId)
+    if(!fingers.delete(e.pointerId))return
+    if(first?.label&&e.type==='pointerup'){
+      const b=first.label
+      first=tap=null;b.click();return
+    }
+    if(first&&e.type==='pointerup'&&e.timeStamp-first.time<350){
+      if(tap&&e.timeStamp-tap.time<380&&Math.hypot(e.clientX-tap.x,e.clientY-tap.y)<20){
+        focusAt(e.clientX,e.clientY);tap=null
+      }else tap={x:e.clientX,y:e.clientY,time:e.timeStamp}
+    }else tap=null
+    first=null
     if(!fingers.size&&!pending){stop(settle);settle=setTimeout(()=>{sync();draw()},100)}
   }
-  land.addEventListener('wheel',e=>{
+  labels.onwheel=land.onwheel=e=>{
     e.preventDefault()
     if(tour||paused)cancel()
-    zoom(Math.exp(limit(e.deltaY,-170,170)*.00165))
-  },{passive:false})
+    const x=e.clientX,y=e.clientY,delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?innerHeight:1)
+    slide(x,y,x,y,Math.exp(limit(delta,-170,170)*.00165),selectedDepth(x,y))
+  }
 }
 el('plus').onclick=()=>{cancel();zoom(.79)}
 el('minus').onclick=()=>{cancel();zoom(1.2658)}
@@ -227,15 +336,21 @@ function bird(){
   cancel()
   if(overhead){
     overhead=compare=false
-    if(previous){loc=previous.loc;o=previous.o;previous=null}
-    else{loc=0;o={...scenes[0]}}
+    if(previous){({loc,o,locked,dragPan}=previous);previous=null}
+    else{loc=0;o={...scenes[0]};resetDrag()}
   }else{
-    previous={loc,o:{...o}}
-    overhead=true;loc=0;o={...scenes[0],x:0,z:-8,a:0,e:Math.PI/2,w:84,h:151}
+    previous={loc,o:{...o},locked,dragPan}
+    overhead=true;loc=0;o={...scenes[0],x:-1.5,z:-12.5,a:0,e:Math.PI/2,w:115,h:174};resetDrag()
   }
   sync();draw()
 }
 el('bird').onclick=bird
+el('district').onclick=()=>{
+  g.showDistrict=!g.showDistrict
+  check(el('district'),g.showDistrict)
+  draw()
+  msg(g.showDistrict?'已显示周边街区':'已隐藏周边街区',1000)
+}
 el('compare').onclick=()=>{compare=!compare;sync();draw()}
 el('home').onclick=()=>go(0)
 el('marks').onclick=()=>{
@@ -287,7 +402,7 @@ function frame(ms){
     case 0:o.a+=.18*(1-p);o.e-=.20*(1-p);scale=.72+.28*p;break
   }
   o.w*=scale;o.h*=scale
-  if(loc!==next){loc=next;sync()}
+  if(loc!==next){loc=next;resetDrag();sync()}
   el('progress').style.transform='scaleX('+(ms/60000)+')'
 }
 function tick(now){
@@ -307,7 +422,7 @@ function pause(){
 el('tour').onclick=()=>{
   if(tour){pause();return}
   clearMotion()
-  if(!paused){overhead=compare=false;previous=null;elapsed=0}
+  if(!paused){overhead=compare=false;previous=null;elapsed=0;locked=false;dragPan=!scenes[route[0]].d}
   tour=true;paused=false;lastTick=begin=performance.now()-elapsed
   frame(elapsed);sync();draw(!reduced);raf=requestAnimationFrame(tick)
 }
@@ -317,12 +432,16 @@ addEventListener('keydown',e=>{
   if(document.querySelector('dialog[open]')||e.metaKey||e.ctrlKey||e.altKey)return
   if(/^[0-9]$/.test(e.key))go(+e.key)
   else if(e.key.toLowerCase()==='m')bird()
+  else if(e.key.toLowerCase()==='p')el('pan').click()
+  else if(e.key.toLowerCase()==='r')el('rotate').click()
+  else if(e.key.toLowerCase()==='b')el('district').click()
   else if(e.key.toLowerCase()==='l')el('marks').click()
   else if(e.key==='Home'||e.key==='Escape')go(0)
   else if(e.code==='Space'&&(tour||paused||e.target===land||e.target===document.body)){e.preventDefault();el('tour').click()}
   else if(e.key.startsWith('Arrow')){
     e.preventDefault();cancel()
-    orbit(({ArrowLeft:13,ArrowRight:-13})[e.key]||0,({ArrowUp:15,ArrowDown:-15})[e.key]||0)
+    if(e.shiftKey)pan(({ArrowLeft:32,ArrowRight:-32})[e.key]||0,({ArrowUp:32,ArrowDown:-32})[e.key]||0)
+    else orbit(({ArrowLeft:13,ArrowRight:-13})[e.key]||0,({ArrowUp:15,ArrowDown:-15})[e.key]||0)
   }else if(e.key==='+'||e.key==='=')el('plus').click()
   else if(e.key==='-')el('minus').click()
 })
@@ -331,20 +450,25 @@ addEventListener('resize',()=>{stop(resize);resize=setTimeout(()=>draw(),90)})
 function shareCode(){
   const a=Math.atan2(Math.sin(o.a),Math.cos(o.a))
   const vals=[loc,mode,...[o.x,o.y,o.z,a,o.e,o.w,o.h,o.d||0].map(f=>+f.toFixed(5)),+overhead,+compare,+markers]
+  // Append interaction state only when it differs from the classic camera.
+  const flags=(dragPan===!!o.d?1:0)|(locked?2:0)
+  if(flags)vals.push(flags)
   return '#yh/'+vals.join(',')
 }
 function readView(){
   if(!location.hash.startsWith('#yh/'))return false
   const raw=location.hash.slice(4).split(',')
-  if(![9,13].includes(raw.length)||!raw.every(s=>s.trim()&&Number.isFinite(+s)))return false
-  const [i,t,x,y,z,a,e,w,h,d=0,top=0,m=0,marks=1]=raw.map(Number)
+  if(![9,13,14].includes(raw.length)||!raw.every(s=>s.trim()&&Number.isFinite(+s)))return false
+  const [i,t,x,y,z,a,e,w,h,d=0,top=0,m=0,marks=1,flags=0]=raw.map(Number)
   if(!Number.isInteger(i)||!Number.isInteger(t)||!scenes[i]||!themes[t]||
-    Math.abs(x)>124||Math.abs(z)>124||Math.abs(y)>85||Math.abs(a)>200||Math.abs(e)>1.571||
-    w<1||w>310||h<.5||h>500||d<0||d>70||(d>0&&d<1)||
+    Math.abs(x)>340||Math.abs(z)>340||Math.abs(y)>280||Math.abs(a)>200||Math.abs(e)>1.571||
+    w<.1||w>650||h<.01||h>1000||d<0||d>245||(d>0&&d<.25)||
+    ![0,1,2,3].includes(flags)||(flags>=2&&!d)||
     ![top,m,marks].every(v=>v===0||v===1)||m>top||(top&&(i||d||Math.abs(e-Math.PI/2)>.001||Math.abs(a)>.001)))return false
   o={x,y,z,a,e,w,h,projection:d?'perspective':'orthographic'}
   if(d)o.d=d
   loc=i;mode=t;markers=!!marks;overhead=!!top;compare=!!m
+  locked=!!(flags&2);dragPan=(flags&1)?!!d:!d
   return true
 }
 addEventListener('hashchange',()=>{
@@ -387,7 +511,7 @@ el('save').onclick=()=>{
   popup(true,c.toDataURL('image/png'))
 }
 window.yh={
-  state:()=>({loc,mode,markers,tour,paused,top:overhead,compare,o:{...o},ready,frames,renderer:gpu?'WebGL2':'CPU',elapsed}),
+  state:()=>({loc,mode,markers,dragPan,locked,district:g?.showDistrict!==false,tour,paused,top:overhead,compare,o:{...o},ready,frames,renderer:gpu?'WebGL2':'CPU',elapsed}),
   go,shareCode
 }
 function useCPU(){

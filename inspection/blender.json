@@ -1,9 +1,9 @@
 {
   "version": "4.3.2",
-  "glb": "8aa93b135636ebed118193cb0ae68059651aace095ac2a27fd8d60ef80167dd8",
-  "blend": "15b67584111fadc4e356408677313fa703d756aca58e22b480be9bdc7a9531c3",
-  "meshes": 58,
-  "triangles": 187986,
+  "glb": "1d0ac14e63990ec74dead18384f015d10d549b820a9e919465286ff664cc2514",
+  "blend": "e0c9f24a0134108d05b7649234bc95565a95b3abbaa3fd70e5c6cbd6f4acfdc4",
+  "meshes": 70,
+  "triangles": 257372,
   "materials": [
     "Bronze and silver",
     "Foliage",
@@ -12,27 +12,27 @@
     "Stone and paving",
     "Window satin blue"
   ],
-  "max_bounds_error": 7.62939453125e-06,
+  "max_bounds_error": 3.814697265625e-06,
   "cameras": [
     {
       "frame": 1,
       "name": "全景",
       "type": "ORTHO",
       "eye": [
-        -104.47298431396484,
-        -88.39046478271484,
-        124.80841827392578
+        -72.4312515258789,
+        -79.84347534179688,
+        148.75828552246094
       ],
-      "lens_mm_or_ortho_scale": 172.8000030517578
+      "lens_mm_or_ortho_scale": 262.8367004394531
     },
     {
       "frame": 25,
       "name": "正门",
       "type": "ORTHO",
       "eye": [
-        0.18496295809745789,
-        -220.8629150390625,
-        13.689752578735352
+        0.18493744730949402,
+        -220.83737182617188,
+        14.799457550048828
       ],
       "lens_mm_or_ortho_scale": 35.0
     },

@@ -1,61 +1,61 @@
 {
   "browser": "159.0.8154.113",
-  "meshSha256": "8aa93b135636ebed118193cb0ae68059651aace095ac2a27fd8d60ef80167dd8",
+  "meshSha256": "1d0ac14e63990ec74dead18384f015d10d549b820a9e919465286ff664cc2514",
   "shots": [
     {
       "i": 0,
       "mode": 1,
       "name": "全景",
-      "delta": 1.7,
-      "outlierPercent": 0.01
+      "delta": 2.03,
+      "outlierPercent": 0.03
     },
     {
       "i": 1,
       "mode": 1,
       "name": "正门",
-      "delta": 4.64,
-      "outlierPercent": 0.05
+      "delta": 4.71,
+      "outlierPercent": 0.06
     },
     {
       "i": 2,
       "mode": 1,
       "name": "玻璃双塔",
-      "delta": 4.06,
+      "delta": 4.35,
       "outlierPercent": 0.02
     },
     {
       "i": 3,
       "mode": 1,
       "name": "环形教学楼",
-      "delta": 2.88,
+      "delta": 3.02,
       "outlierPercent": 0.01
     },
     {
       "i": 4,
       "mode": 1,
       "name": "地球仪",
-      "delta": 3.4,
+      "delta": 3.38,
       "outlierPercent": 0.01
     },
     {
       "i": 5,
       "mode": 1,
       "name": "运动场",
-      "delta": 2.41,
+      "delta": 3.86,
       "outlierPercent": 0
     },
     {
       "i": 6,
       "mode": 1,
       "name": "食堂与综合楼",
-      "delta": 2.74,
+      "delta": 3.2,
       "outlierPercent": 0.01
     },
     {
       "i": 7,
       "mode": 1,
       "name": "校外平视",
-      "delta": 3.87,
+      "delta": 3.82,
       "outlierPercent": 0.01
     },
     {
@@ -69,35 +69,35 @@
       "i": 9,
       "mode": 1,
       "name": "场边回望",
-      "delta": 2.45,
+      "delta": 2.46,
       "outlierPercent": 0.01
     },
     {
       "i": 0,
       "mode": 0,
       "name": "全景",
-      "delta": 1.61,
-      "outlierPercent": 0.01
+      "delta": 1.9,
+      "outlierPercent": 0.03
     },
     {
       "i": 1,
       "mode": 2,
       "name": "正门",
-      "delta": 3.45,
+      "delta": 3.57,
       "outlierPercent": 0.01
     },
     {
       "i": 2,
       "mode": 3,
       "name": "玻璃双塔",
-      "delta": 2.26,
+      "delta": 2.55,
       "outlierPercent": 0.01
     },
     {
       "i": 7,
       "mode": 3,
       "name": "校外平视",
-      "delta": 2.19,
+      "delta": 2.15,
       "outlierPercent": 0.01
     }
   ],
