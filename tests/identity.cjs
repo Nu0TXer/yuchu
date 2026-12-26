@@ -80,7 +80,7 @@ check(['desktop','portrait'].every(id=>shots.some(p=>p.id===id)),'缺少桌面�
 for(const p of shots) check(/^聿初_[^/\\]+_[^/\\]+\.png$/.test(p.export.filename),p.id+' 截图下载名不符')
 
 const release=read('src/package_release.py'),guide=read('README.md')
-check(release.includes('RELEASE = ROOT.parent / "交付" / "街坊实景版"')&&guide.includes('交付/街坊实景版'),'打包目录不符')
+check(release.includes('RELEASE = ROOT.parent / "交付" / "自由步行版"')&&guide.includes('交付/自由步行版'),'打包目录不符')
 for(const file of [brand+'_2019校园_离线版.html',brand+'_完整工程.zip',brand+'_高清图集.zip','yuhuai-pages.zip']){
   check(release.includes('"'+file+'"')&&guide.includes(file),'脚本与交付说明未同时列出 '+file)
 }

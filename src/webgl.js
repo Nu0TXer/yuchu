@@ -12,7 +12,7 @@ function createCampusGL(canvas,viewer,g){
   uniform vec3 X,Y,Z,eye,target,skyTop,skyBottom,sun,shade,tint,L,lx,ly;
   uniform vec2 size,center;
   uniform vec4 island;
-  uniform float k,d,night,haze,shadowK,nearZ,ns;
+  uniform float k,d,night,haze,shadowK,nearZ,ns,onFoot;
   float project(float t){
     const float farZ=512.;
     return ((farZ+nearZ)*t-2.*farZ*nearZ)/(farZ-nearZ);
@@ -82,6 +82,11 @@ function createCampusGL(canvas,viewer,g){
     vec2 uv=(pixel-center)/(k*max(d,.01));
     float a=d>0.?clamp(.8*uv.y+.82+Z.y*.39,0.,1.):pixel.y/size.y;
     frag=vec4(mix(skyTop,skyBottom,a),1.);
+    if(onFoot>0.){
+      float down=max(0.,Z.y-uv.y*Y.y);
+      vec3 verge=vec3(162.,174.,158.)*sun*(.89/255.)+tint;
+      frag.rgb=mix(frag.rgb,verge,down/(.034+down));
+    }
     gl_FragDepth=1.;
     if(d==0.&&Z.y>.16){
       vec2 xy=(pixel-center)/k;
@@ -170,6 +175,7 @@ function createCampusGL(canvas,viewer,g){
     const axis=c.b[2],minDepth=c.d+axis[0]*c.t[0]+axis[1]*(c.t[1]-6)+axis[2]*c.t[2]-g.diameter*.5
     const nearZ=c.d>=100?Math.max(viewer.NEAR,Math.min(12,minDepth)):viewer.NEAR
     const values={island:g.island,size:[w,h],center:[c.cx,c.cy],k:c.k,d:c.d,nearZ,target:c.t,eye:c.eye,X:c.b[0],Y:c.b[1],Z:c.b[2],lx:light.b[0],ly:light.b[1],L:light.b[2],skyTop:rgb(c.d?t.sky:t.top),skyBottom:rgb(c.d?t.horizon:t.bot),shade:t.shade,sun:t.sun,tint:t.tint.map(x=>x/255),night:mode===3?1:0,haze:t.haze,shadowK:light.k,ns}
+    values.onFoot=c.foot?1:0
     function use({p,uniforms}){
       gl.useProgram(p)
       for(const [name,id] of Object.entries(uniforms)){

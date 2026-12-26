@@ -23,6 +23,13 @@ const ModelViewer=(()=>{
   function cam(o,w,h,small=false,clean=false,rect=null){
     const [l,u,W,H]=rect||[0,0,w,h]
     const d=o.projection==='perspective'?o.d:0,b=basis(o.a,o.e),t=[o.x,o.y,o.z]
+    if(o.foot&&d){
+      // The HUD is an overlay, never a shift in the direction of travel.
+      // Limit distortion on wide screens and retain a useful horizontal
+      // field of view (about 58 degrees) when holding a phone upright.
+      const k=Math.min(Math.sqrt(w*h),w*1.22)/o.w
+      return {foot:true,b,cx:w/2,cy:h/2,k,d,t,eye:t.map((v,i)=>v+d*b[2][i])}
+    }
     const k=Math.min(W/o.w,H/o.h)*(clean?1:small?.975:.968)
     return {b,cx:l+W/2,cy:u+H/2,k,d,t,eye:t.map((v,i)=>v+d*b[2][i])}
   }
@@ -105,12 +112,47 @@ const ModelViewer=(()=>{
     }
     for(let i=3;i+5<out.length;i+=3)scan(out[0],out[1],out[2],out[i],out[i+1],out[i+2],out[i+3],out[i+4],out[i+5],id)
   }
+  // Walking puts most geometry behind or beside the eye. Bounds of contiguous
+  // batches keep the original draw order, including coplanar street markings.
+  // An intersecting batch still goes through the exact near-plane clipper.
+  function walkRanges(g,c,w,h){
+    const stride=48*9,end=g.visibleSize*3
+    if(!g.walkBoxes){
+      const p=g.p,boxes=g.walkBoxes=new Float32Array(Math.ceil(p.length/stride)*6)
+      for(let i=0,b=0;i<p.length;i+=stride,b+=6){
+        const stop=Math.min(i+stride,p.length)
+        for(let axis=0;axis<3;axis++){
+          let lo=Infinity,hi=-Infinity
+          for(let j=i+axis;j<stop;j+=3){lo=Math.min(lo,p[j]);hi=Math.max(hi,p[j])}
+          boxes[b+axis]=(hi+lo)*.5
+          boxes[b+axis+3]=(hi-lo)*.5
+        }
+      }
+    }
+    const [X,Y,Z]=c.b,[ex,ey,ez]=c.eye,f=c.k*c.d
+    const side=(dir,r,sign)=>dir.map((q,k)=>sign*q-Z[k]*r)
+    const planes=[Z.map(x=>-x),side(X,c.cx/f,1),side(X,(w-c.cx)/f,-1),
+      side(Y,c.cy/f,1),side(Y,(h-c.cy)/f,-1)]
+    const ranges=[],a=g.walkBoxes
+    batch:for(let s=0,i=0;s<end;s+=stride,i+=6){
+      const x=a[i]-ex,y=a[i+1]-ey,z=a[i+2]-ez
+      for(let j=0;j<planes.length;j++){
+        const n=planes[j]
+        if(x*n[0]+y*n[1]+z*n[2]+a[i+3]*Math.abs(n[0])+a[i+4]*Math.abs(n[1])+a[i+5]*Math.abs(n[2])<-.001)continue batch
+      }
+      const e=Math.min(end,s+stride)
+      if(ranges[ranges.length-1]===s)ranges[ranges.length-1]=e
+      else ranges.push(s,e)
+    }
+    return ranges
+  }
   function depthPass(g,c,w,h,idxs,buf,fast=false){
     const v=g.bounds,X=c.b[0],Y=c.b[1],Z=c.b[2],k=c.d?1:c.k
     const xx=X[0]*k,zz=X[2]*k,yx=Y[0]*k,yy=Y[1]*k,yz=Y[2]*k,zx=Z[0],zy=Z[1],zZ=Z[2]
     const cx=(c.d?0:c.cx)-dot(c.t,X)*k,cy=(c.d?0:c.cy)-dot(c.t,Y)*k,cz=c.d?dot(c.eye,Z):0
     const p=g.p,f=c.k*c.d,end=3*g.visibleSize
-    for(let i=0;i<end;i+=3){
+    const ranges=c.foot?walkRanges(g,c,w,h):[0,end]
+    for(let s=0;s<ranges.length;s+=2)for(let i=ranges[s];i<ranges[s+1];i+=3){
       let x=p[i],y=p[i+1],z=p[i+2],depth=zx*x+zy*y+zZ*z
       v[i]=cx+x*xx+z*zz;v[i+1]=cy+x*yx+y*yy+z*yz;v[i+2]=c.d?cz-depth:depth
     }
@@ -133,7 +175,7 @@ const ModelViewer=(()=>{
         for(let i=left+w*y,end=right+w*y;i<end;i++,z+=step)if(z>zbuf[i]){zbuf[i]=z;if(idxs)idxs[i]=id}
       }
     }
-    for(let j=0;j<end;j+=9){
+    for(let s=0;s<ranges.length;s+=2)for(let j=ranges[s];j<ranges[s+1];j+=9){
       let x0=v[j],y0=v[j+1],z0=v[j+2],x1=v[j+3],y1=v[j+4],z1=v[j+5],x2=v[j+6],y2=v[j+7],z2=v[j+8]
       if(c.d){
         if(Math.min(z0,z1,z2)<NEAR){
@@ -165,8 +207,16 @@ const ModelViewer=(()=>{
     const bias=g.bias||(g.bias=new Float32Array(g.size/3)),pos=camV.eye
     const half=eye.map((n,i)=>n+sun[i]),l=Math.hypot(...half)||1
     const hx=half[0]/l,hy=half[1]/l,hz=half[2]/l
+    // Skip costly lamp, reflection and daylight evaluation for hidden faces.
+    let visible=null
+    if(camV.foot){
+      visible=g.walkVisible||(g.walkVisible=new Uint8Array(g.size/3))
+      visible.fill(0)
+      for(let i=0;i<z.length;i++)if(z[i]!==EMPTY)visible[ids[i]]=1
+    }
     {
       for(let i=0;i<co.length;i+=3){
+        if(visible&&!visible[i/3])continue
         let x=N[i],y=N[i+1],d=N[i+2]
         if((D?x*(pos[0]-g.p[i*3])+y*(pos[1]-g.p[i*3+1])+d*(pos[2]-g.p[i*3+2]):x*eye[0]+y*eye[1]+d*eye[2])<0){x=-x;y=-y;d=-d}
         const fill=.81+.166*y-.046*x+.022*d
@@ -197,6 +247,9 @@ const ModelViewer=(()=>{
     // Outside the diorama, a mathematical pavement continues up to the slab edge.
     // This is a background only, it never moves or removes a building.
     const limit=g.island[1]+g.island[3],forecourt=D&&pos[1]<8&&pos[2]>limit-.02,ground=[213,199,177].map((v,i)=>v*t.sun[i]*.92+t.tint[i])
+    // A muted ground fading to the horizon outside the walkable model.
+    // This paints empty pixels only, without covering curbs or steps.
+    const verge=camV.foot?[162,174,158].map((v,i)=>v*t.sun[i]*.89+t.tint[i]):null
     const [ix,iz,rx,rz]=g.island,showShadow=!D&&eye[1]>.16
     const near=radius*w,occlusion=fast?0:.04
     let seed=2027
@@ -206,6 +259,10 @@ const ModelViewer=(()=>{
       let a=D?clamp(.8*ik*(y-h0)/D+.82+eye[1]*.39,0,1):y/h
       let sky0=top[0]*(1-a)+bot[0]*a,sky1=top[1]*(1-a)+bot[1]*a,sky2=top[2]*(1-a)+bot[2]*a
       const sy=D?(y-h0)*ik/D:0,vy=sy*C[1][1]-eye[1]
+      if(verge&&vy<0){
+        const f=-vy/(.034-vy)
+        sky0+=(verge[0]-sky0)*f;sky1+=(verge[1]-sky1)*f;sky2+=(verge[2]-sky2)*f
+      }
       const groundZ=forecourt&&vy<0?(1.602-pos[1])/vy:0
       // Project a soft contact shadow from the actual rounded footprint.
       const dy=(y-h0)*ik,qy=showShadow?(-.45-T[1]-dy*C[1][1])/eye[1]:0

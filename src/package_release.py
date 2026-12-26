@@ -12,7 +12,7 @@ from zipfile import ZipFile, ZIP_STORED, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGE = ROOT / "dist/index.html"
-RELEASE = ROOT.parent / "交付" / "街坊实景版"
+RELEASE = ROOT.parent / "交付" / "自由步行版"
 
 
 def check(condition, message):
@@ -137,6 +137,24 @@ def check_artifacts(files):
         for shot in profile["stations"]:
             check(shot["sha256"] == digest(files["inspection/street/" + shot["file"]]), shot["file"])
     check(street["passed"] and not street["errors"] and street["htmlSha256"] == digest(PAGE), "Retest street")
+    terrain = record("inspection/foot/terrain.json")
+    source = files["src/footing.js"].read_text(encoding="utf8")
+    check(terrain["passed"] and terrain["glb"] == geometry["sha256"] and
+          terrain["solver"] == sha256(source.encode()).hexdigest(), "Retest terrain")
+    check(len(terrain["routes"]) >= 5 and len(terrain["stops"]) >= 11 and
+          terrain["clearance"]["min"] >= terrain["radius"], "Walking clearance")
+    walk = record("inspection/foot/report.json")
+    trail = record("inspection/foot/path.json")
+    for result in (walk, trail):
+        check(result["passed"] and not result["errors"] and result["htmlSha256"] == digest(PAGE),
+              "Retest first-person controls and the field route")
+    check({p["id"] for p in walk["profiles"]} == {"desktop", "portrait", "landscape", "software"},
+          "Missing walking profiles")
+    check(len(trail["waypoints"]) == len(terrain["routes"][0]["path"]), "Incomplete route")
+    for node, (x, z) in zip(trail["waypoints"], terrain["routes"][0]["path"]):
+        check(abs(node["x"] - x) < .065 and abs(node["z"] - z) < .065, "Incorrect field route")
+    for shot in trail["shots"] + [s for p in walk["profiles"] for s in p["images"]]:
+        check(shot["sha256"] == digest(files["inspection/foot/" + shot["file"]]), shot["file"])
     nav = record("inspection/navigation/report.json")
     check(nav["htmlSha256"] == digest(PAGE) and nav["passed"] and not nav["errors"], "Retest navigation")
     check(len(nav["profiles"]) >= 3, "Missing navigation profiles")

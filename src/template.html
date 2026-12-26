@@ -62,7 +62,7 @@ button.sel,.primary,#tour{background:var(--deep);color:#fffdf2}
 #caption strong{padding-right:12px;margin-right:12px;border-right:1px solid #829fa989}
 #compare{height:39px;border:1px solid var(--edge)}
 #compare.sel{color:#fff;background:#154e63}
-#foot{display:flex;justify-content:space-between;align-items:center;gap:20px;font-size:12px;color:var(--muted);letter-spacing:.055em;width:100%}
+#credits{display:flex;justify-content:space-between;align-items:center;gap:20px;font-size:12px;color:var(--muted);letter-spacing:.055em;width:100%}
 #hint{white-space:nowrap}
 #stamp{font-size:12px;gap:6px;padding:2px 5px;border-radius:8px}
 #stamp svg{width:15px;height:15px}
@@ -115,7 +115,7 @@ button.sel,.primary,#tour{background:var(--deep);color:#fffdf2}
  #caption,#compare{font-size:12px;max-width:95vw;line-height:1.5;padding:8px 12px;display:flex;align-items:center;margin-bottom:46px}
  #caption strong{flex:none;padding-right:8px;margin-right:8px}
  #bottom{gap:8px}
- #foot{justify-content:center}#hint{display:none}
+ #credits{justify-content:center}#hint{display:none}
  #stamp{font-size:11px}
  .pin{font-size:10px;padding:0 6px;height:21px;gap:3px}.pin:before{width:4px;height:4px}.pin:after{height:var(--pin-stem,8px)}
  #toast{top:23%}
@@ -132,7 +132,7 @@ button.sel,.primary,#tour{background:var(--deep);color:#fffdf2}
  #head .controls button,#time button{height:30px;font-size:12px;padding-inline:7px;gap:4px}#head .controls button{width:33px}#head svg{width:16px}
  #tools{gap:5px}#tools .bar{padding:1px;border-radius:13px}#tools button{width:31px;height:30px}
  #tools svg,#dock svg{width:16px}
- #bottom{gap:4px}#foot,#caption{display:none}
+ #bottom{gap:4px}#credits,#caption{display:none}
  #dock{padding:3px;border-radius:15px}
  #dock button,#dock #tour{font-size:clamp(10px,1.51vw,13px);height:30px;padding:0 min(.86vw,9px);min-width:0;gap:4px}
  #locs button:nth-child(8){margin-left:0}#locs button:nth-child(8):before{display:none}
@@ -262,17 +262,112 @@ button.sel,.primary,#tour{background:var(--deep);color:#fffdf2}
  #walkStops button{height:25px;font-size:11px}
  #walkRange{height:23px}
 }
+/* Walking uses the whole viewport. Keep both thumbs off the controls for looking. */
+#foot{padding:0 15px;height:49px;gap:7px}
+#foot svg{color:var(--hot);width:21px;height:21px}
+#foot span{display:inline}#foot b{font-weight:inherit}
+.walking :is(#foot,#motion,#tools,#bottom,#pivot,#pins,.mark p){display:none}
+.walking #land{cursor:grab}
+.walking #land:active{cursor:grabbing}
+#place{display:none}
+.walking #place{display:flex;align-items:center;gap:5px;font-weight:600;font-size:13px;letter-spacing:.04em;color:var(--ink);text-shadow:none}
+.walking #place:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--hot)}
+.walking .mark{display:flex;gap:12px;align-items:center;background:var(--card);padding:0 16px;height:49px;border-radius:17px;box-shadow:var(--shade)}
+.walking .mark h1{font-size:19px;letter-spacing:.08em;text-shadow:none;-webkit-text-stroke:0}
+.walking .mark h1:after{content:"";border-right:1px solid #829fa96b;margin-left:12px}
+#footHud{position:fixed;inset:0;pointer-events:none;--base:max(var(--safeB),3.8vh);--round:124px}
+#footBar,#locator,#stick{pointer-events:auto;position:absolute;bottom:var(--base)}
+#footBar{left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:5px}
+#footBar button{height:39px;padding:0 14px}
+#footBar button svg{width:17px}
+#footKeys{display:flex;align-items:center;white-space:nowrap;padding:1px 18px 1px 12px;margin-right:2px;border-right:1px solid #829fa96b;color:var(--muted);font-size:13px;gap:4px}
+#footKeys span{margin-inline:3px 12px}
+#footKeys kbd{font:600 12px/23px system-ui,sans-serif;background:var(--tint);color:var(--deep);text-align:center;min-width:24px;padding:0 5px;box-shadow:0 1px 0 #829fa986;border-radius:6px}
+#footKeys kbd.down{color:var(--card);background:var(--deep)}
+#stickHelp{display:none}
+#stick,#locator{width:var(--round);height:var(--round);border-radius:50%;border:3px solid #ffffffd9;box-shadow:0 3px 18px #16384c4d}
+#locator{right:var(--right);overflow:hidden;padding:0;background:#dae8e6}
+#locator canvas{width:100%;height:100%;display:block}
+#locator .arrow{position:absolute;top:50%;left:50%;margin:-12px;width:24px;height:24px;fill:#cc4d16;stroke:white;stroke-width:1.7;filter:drop-shadow(0 1px 2px #532408a6)}
+#locator[aria-expanded=true]{border-radius:15px;width:clamp(145px,25vh,230px);height:auto;aspect-ratio:3/4}
+#stick{display:none;left:var(--left);cursor:move;touch-action:none;background:radial-gradient(circle,#0e385655 32%,#1039528a 74%);border-width:2px;align-items:center;justify-content:center}
+#stick svg{position:absolute;width:90%;height:90%;color:white;stroke-width:1.6;opacity:.9}
+#thumb{width:36%;height:36%;border:2px solid white;border-radius:100%;background:#fffffaf0;box-shadow:0 3px 10px #092c4473;pointer-events:none}
+#stick.active #thumb{background:#f2874d}
+@media(max-width:1060px){#foot{font-size:13px;padding:0 11px}}
+@media(max-width:900px) and (min-height:561px){
+ #foot,.walking .mark{height:42px;border-radius:15px}
+ #foot{padding:0 11px;gap:4px}
+ #head .actions{gap:7px}
+ .walking .mark{padding:0 12px;gap:8px}
+ .walking .mark h1:after{margin-left:8px}
+ .walking #settings{top:53px}
+ .walking #settings #time button{font-size:0;gap:0;width:40px;padding:0}
+}
+@media(max-width:460px),(max-height:560px) and (max-width:735px){
+ #foot span{display:none}
+}
+@media(max-width:350px){
+ #foot{padding:0 8px}
+ #foot svg{width:17px}
+}
+@media(max-height:560px){
+ #foot,.walking .mark{padding:0 10px;height:36px;font-size:12px;gap:4px;border-radius:14px}
+ .walking .mark h1{display:none}
+ #footHud{--round:clamp(82px,26vh,116px)}
+ #footBar button{height:33px;font-size:12px;padding:0 10px}
+}
+@media(max-height:560px) and (max-width:556px){
+ #head .mark{display:none}
+ .walking #head{justify-content:flex-end}
+ #settings #time button{font-size:0;gap:0;width:28px;padding:0}
+}
+@media(max-height:560px) and (max-width:420px){
+ #head #foot{width:34px;padding:0;font-size:0;gap:0}
+ #head .actions{gap:3px}
+ #head .controls button{width:29px}
+}
+@media(any-pointer:coarse),(max-width:900px),(max-height:560px){
+ #stick{display:flex}
+ #footKeys{display:none}
+ #stickHelp{display:inline-block;font-size:12px;color:var(--muted);padding:0 12px;white-space:nowrap}
+}
+.walking #toast{top:24%;padding:9px 16px;font-size:13px}
+@media(max-height:560px){.walking #toast{top:21%}}
+@media(min-width:901px) and (min-height:561px) and (max-width:1100px){
+ #footBar{bottom:var(--safeB)}
+ #locator[aria-expanded=true]{bottom:calc(var(--safeB) + 64px)}
+}
+@media(max-width:850px){
+ #stickHelp{display:none}
+}
+@media(max-width:700px),(max-width:900px) and (min-height:561px){
+ #footBar{bottom:var(--safeB)}
+ #stick,#locator{bottom:calc(var(--safeB) + 66px)}
+ #stick{width:clamp(105px,31vw,136px);height:auto;aspect-ratio:1}
+ #locator{--round:clamp(84px,22vw,108px)}
+ #footBar button{font-size:13px;height:35px;padding:0 12px}
+ #footBar{padding:4px}
+}
+@media(max-width:700px) and (max-height:560px){
+ #stick,#locator{bottom:calc(var(--safeB) + 16px);width:clamp(78px,25vh,105px);height:auto;aspect-ratio:1}
+ #locator[aria-expanded=true]{width:116px;bottom:calc(var(--safeB) + 60px)}
+}
+@media(max-width:440px) and (max-height:560px){
+ #stick,#locator{bottom:calc(var(--safeB) + 52px)}
+}
 </style>
 </head>
 <body>
-<canvas id="land" tabindex="0" aria-label="聿怀初级中学三维校园。拖动平移或旋转，双击聚焦，双指或滚轮缩放。P 平移，R 旋转，数字键 0 到 9 选景，M 俯视，J 沿街看。"></canvas>
+<canvas id="land" tabindex="0" aria-label="聿怀初级中学三维校园。拖动平移或旋转，双击聚焦，双指或滚轮缩放。P 平移，R 旋转，数字键 0 到 9 选景，M 俯视，J 沿街看，F 自由步行。"></canvas>
 <div id="pivot" aria-hidden="true"></div>
 <div id="pins"></div>
 <header id="head">
   <div class="mark">
-    <h1>聿初</h1><p>汕头市聿怀初级中学</p>
+    <h1>聿初</h1><p>汕头市聿怀初级中学</p><span id="place"></span>
   </div>
   <div class="actions">
+    <button class="glass" id="foot" aria-label="第一人称自由步行" aria-keyshortcuts="F" aria-controls="footHud" aria-expanded="false" title="第一人称自由步行 (F)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.8" cy="3.6" r="1.9"/><path d="M5.3 12.1 7.6 8l4.2-1.2 3.6 4.6 3.9 1.3M12 7 10 14l4 2.8 1.3 5.3M10 14l-1.7 4.5-4 3"/></svg><b><span>自由</span>步行</b></button>
     <div id="settings">
       <div class="bar glass" id="motion" role="group" aria-label="拖动方式">
         <button id="pan" title="拖动平移 (P)" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M2 12h20M8 6l4-4 4 4M8 18l4 4 4-4M6 8l-4 4 4 4M18 8l4 4-4 4"/></svg>平移</button>
@@ -341,13 +436,30 @@ button.sel,.primary,#tour{background:var(--deep);color:#fffdf2}
     <nav id="locs" aria-label="选择机位"></nav>
     <button id="tour"><span id="tourText">校园导览</span><span id="progress"></span></button>
   </div>
-  <div id="foot"><span id="hint">拖动平移 · 双击聚焦 · 滚轮缩放 · R 旋转</span>
+  <div id="credits"><span id="hint">拖动平移 · 双击聚焦 · 滚轮缩放 · R 旋转</span>
     <button id="stamp" title="作品说明"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.4"/></svg>校园艺术示意 · 取景依据</button>
   </div>
 </div>
+<section id="footHud" hidden aria-label="第一人称步行">
+  <div id="stick" role="group" aria-label="移动摇杆，向外推加速">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><path d="m44 9 6-5 6 5M91 44l5 6-5 6M44 91l6 5 6-5M9 44l-5 6 5 6"/></svg>
+    <span id="thumb"></span>
+  </div>
+  <button id="locator" aria-label="展开位置图" aria-expanded="false" title="展开位置图">
+    <canvas id="localMap" aria-hidden="true"></canvas>
+    <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 21 21 12 17 3 21Z"/></svg>
+  </button>
+  <div id="footBar" class="glass">
+    <div id="footKeys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>移动</span><kbd>Shift</kbd><span>加速</span>拖动环视</div>
+    <span id="stickHelp">摇杆移动 · 拖动环视</span>
+    <button id="footReset" title="回到校门外 (Home)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v6h6M4 11a8.5 8.5 0 1 1 2 7"/></svg>回到起点</button>
+    <button id="footExit" class="primary" title="退出步行 (Esc)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>退出步行</button>
+  </div>
+</section>
 <div id="toast" hidden role="status"></div>
 <dialog id="info" class="dialogBox">
   <h2>聿初</h2><p>汕头市聿怀初级中学 · 天山北路 18 号</p>
+  <p>按 F 或点「步行」，从天山北路走进校园。电脑用 WASD 移动，按住 Shift 加速。手机左手推摇杆，右手拖动环视。点右下角小地图查看位置，蓝线从地球仪右侧通往操场。按 Esc 返回。步行范围限模型内的室外和开放通道。</p>
   <p>按 J 或点路线图标开启「沿街看」。拖动滑杆沿天山北路、春江路移到校后，点地名直达。拖动画面环看，滚轮或双指缩放。按 Esc 返回原视角。这是一条架空取景路线。</p>
   <p>以 2019 年前后为主。沿用旧照中的浅蓝门梁和白栅门，前廊采用 2018 年艺术节画面中的棕色格栅与高悬校训。两者是否同年共存仍待确认。用示意图、三期卫星影像和街景核对位置。楼高、高差、天井进深、书球离墙距离及后楼分界均为估算。周边只画相邻街坊，未加入后来建成的天桥。</p>
   <p>全景采用自然透视。拖动平移，双击或轻点两下选择旋转中心。校外平视等近景默认转头或环绕。滚轮或双指捏合缩放。双指、鼠标右键或 Shift 加拖动随时平移。P 平移，R 旋转。数字 0–9 选景，M 切换正交俯视与原视角，L 切换地标，B 显示或隐藏周边街区。导览中按空格暂停，拖动即可接管。</p>
@@ -364,7 +476,9 @@ button.sel,.primary,#tour{background:var(--deep);color:#fffdf2}
 <div id="start" role="status">正在展开三维校园…</div>
 <script>/*SCENES*/
 /*RENDERER*/
-/*WEBGL*/</script>
+/*WEBGL*/
+/*FOOTING*/
+/*FOOT*/</script>
 <script id="data" type="text/plain">/*PAYLOAD*/</script>
 <script>/*CONTROL*/</script>
 </body></html>

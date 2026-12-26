@@ -9,7 +9,7 @@ let o={...scenes[0]},loc=0,mode=1,markers=true,overhead=false,compare=false
 let dragPan=true,locked=!!o.d,pulse=0
 let pending=0,settle=0,note=0,current=null,previous=null
 let tour=false,paused=false,elapsed=0,begin=0,raf=0,lastTick=0
-let street=null
+let street=null,foot=null,walker=null
 const stop=(id)=>clearTimeout(id)
 const msg=(s,time=1900)=>{
   stop(note);el('toast').textContent=s;el('toast').hidden=false
@@ -42,12 +42,15 @@ function check(b,v){
   b.classList.toggle('sel',v);b.setAttribute('aria-pressed',String(v))
 }
 function sync(){
+  document.body.classList.toggle('walking',!!foot)
+  el('foot').setAttribute('aria-expanded',String(!!foot))
+  el('footHud').hidden=!foot
   document.body.classList.toggle('street',!!street)
   el('street').setAttribute('aria-expanded',String(!!street))
   el('walk').hidden=!street
   if(street)showWalkPosition()
   times.forEach((b,i)=>check(b,i===mode))
-  locs.forEach((b,i)=>check(b,i===loc&&!overhead&&!street))
+  locs.forEach((b,i)=>check(b,i===loc&&!overhead&&!street&&!foot))
   dragMode(dragPan)
   check(el('district'),g?.showDistrict!==false)
   document.body.classList.toggle('night',mode===3)
@@ -67,6 +70,7 @@ function sync(){
   el('diagram').hidden=!compare
 }
 function layout(W,H){
+  if(foot)return [0,0,W,H]
   const mobile=W<=900&&H>560,narrow=H<=560,pad=narrow?5:mobile?6:12
   const edge=Math.max(el('head').getBoundingClientRect().bottom,el('time').getBoundingClientRect().bottom)
   const top=edge+pad
@@ -92,7 +96,7 @@ function layout(W,H){
 function draw(quick=false){
   if(!g)return
   const W=innerWidth,H=innerHeight,small=W<901||H<=560
-  const ratio=quick?Math.min(gpu?1.35:1,Math.sqrt((gpu?1230000:235000)/(W*H))):
+  const ratio=quick?Math.min(gpu?1.35:1,Math.sqrt((gpu?1230000:foot?202000:235000)/(W*H))):
     Math.min(small?2.1:2.4,Math.max(1.65,devicePixelRatio),Math.sqrt((small?1680000:3900000)/(W*H)))
   const w=Math.max(1,Math.round(W*ratio)),h=Math.max(1,Math.round(H*ratio))
   const bounds=layout(W,H)
@@ -107,7 +111,7 @@ function draw(quick=false){
   }
   current={bounds}
   frames++
-  const show=!quick&&markers&&loc===0&&!compare&&!street
+  const show=!quick&&markers&&loc===0&&!compare&&!street&&!foot
   for(const b of pins)b.hidden=!show
   if(!show)return
   // Read the actual button boxes together. Font metrics and the dot vary with the viewport.
@@ -144,6 +148,7 @@ function cancel(){
 }
 function go(n){
   if(!scenes[n])return
+  if(foot)leaveFoot()
   if(street)leaveStreet()
   cancel();overhead=compare=false;previous=null;loc=n;o={...scenes[n]};resetDrag()
   sync();draw()
@@ -153,7 +158,7 @@ function dragMode(pan){
   check(el('pan'),pan);check(el('rotate'),!pan)
   document.body.classList.toggle('rotating',!pan)
   el('hint').textContent=street?'拖动滑杆沿街移动 · 拖动画面环看 · Esc 返回':
-    (pan?'拖动平移':'拖动旋转')+' · 双击聚焦 · 滚轮缩放 · '+(pan?'R 旋转':'P 平移')+' · J 沿街看'
+    (pan?'拖动平移':'拖动旋转')+' · 双击聚焦 · 滚轮缩放 · '+(pan?'R 旋转':'P 平移')+' · J 沿街看 · F 自由步行'
 }
 // An aerial camera orbits a point on the model. A ground-level
 // perspective preset still turns around the eye until a point is chosen.
@@ -297,6 +302,7 @@ function bindCanvas(){
   const labels=el('pins')
   labels.oncontextmenu=land.oncontextmenu=e=>e.preventDefault()
   labels.onpointerdown=land.onpointerdown=e=>{
+    if(foot){first=tap=null;walker.pointer(e);return}
     cancel();land.setPointerCapture(e.pointerId)
     const x=e.clientX,y=e.clientY
     fingers.set(e.pointerId,{x,y})
@@ -310,6 +316,7 @@ function bindCanvas(){
     }
   }
   land.onpointermove=e=>{
+    if(foot){walker.pointer(e);return}
     const last=fingers.get(e.pointerId)
     if(!last)return
     const x=e.clientX,y=e.clientY
@@ -330,6 +337,7 @@ function bindCanvas(){
     }
   }
   land.onpointerup=land.onpointercancel=land.onlostpointercapture=e=>{
+    if(foot){walker.pointer(e);return}
     if(!fingers.delete(e.pointerId))return
     if(first?.label&&e.type==='pointerup'){
       const b=first.label
@@ -345,6 +353,7 @@ function bindCanvas(){
   }
   labels.onwheel=land.onwheel=e=>{
     e.preventDefault()
+    if(foot)return
     if(tour||paused)cancel()
     const x=e.clientX,y=e.clientY,delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?innerHeight:1)
     const factor=Math.exp(limit(delta,-170,170)*.00165)
@@ -355,6 +364,7 @@ function bindCanvas(){
 el('plus').onclick=()=>{cancel();zoom(.79)}
 el('minus').onclick=()=>{cancel();zoom(1.2658)}
 function bird(){
+  if(foot)leaveFoot()
   if(street)leaveStreet()
   cancel()
   if(overhead){
@@ -384,6 +394,44 @@ el('marks').onclick=()=>{
   if(markers&&loc)go(0)
   else{sync();draw()}
 }
+// Preserve the exact pre-walk framing, including a comparison or a paused rail.
+function enterFoot(raw=null){
+  walker??=createWalker(g,viewer,draw)
+  const share=raw&&walker.restore(raw)
+  if(raw&&!share)return false
+  cancel();fingers.clear()
+  foot={back:raw?null:{o,loc,overhead,compare,previous,dragPan,locked,district:g.showDistrict,street}}
+  street=null;previous=null;loc=0
+  overhead=compare=dragPan=locked=false;g.showDistrict=true
+  if(share)mode=share.t
+  o=walker.start(share?.p,share?.a,share?.e)
+  return true
+}
+function leaveFoot(){
+  clearMotion();walker.stop();fingers.clear()
+  const back=foot.back
+  foot=null
+  stop(note);el('toast').hidden=true
+  if(back){
+    ;({o,loc,overhead,compare,previous,dragPan,locked,street}=back)
+    g.showDistrict=back.district
+  }else{loc=0;o={...scenes[0]};resetDrag()}
+}
+function toggleFoot(){
+  if(foot)leaveFoot()
+  else enterFoot()
+  sync();draw()
+  ;(foot?land:el('foot')).focus({preventScroll:true})
+  if(foot&&el('stick').offsetWidth)msg('左手推摇杆移动，右手拖动环视',2450)
+}
+el('foot').onclick=el('footExit').onclick=toggleFoot
+el('footReset').onclick=()=>{
+  if(!foot)return
+  o=walker.start();draw()
+  land.focus({preventScroll:true})
+}
+addEventListener('keyup',e=>{if(foot)walker.key(e,false)})
+addEventListener('blur',()=>{if(foot)pause()})
 // Elevated viewing rail, in model coordinates. Tick, eye XYZ, yaw, pitch,
 // vertical span. Intermediate knots ease around the two street corners.
 const streetRail=[
@@ -525,6 +573,7 @@ function tick(now){
   raf=requestAnimationFrame(tick)
 }
 function pause(){
+  if(foot){walker.halt();draw();return}
   if(street){clearMotion();draw();return}
   if(!tour)return
   clearMotion();tour=false;paused=true;sync();draw()
@@ -540,6 +589,16 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
 el('stamp').onclick=()=>{pause();el('info').showModal()}
 addEventListener('keydown',e=>{
   if(document.querySelector('dialog[open]')||e.metaKey||e.ctrlKey||e.altKey)return
+  if(e.key.toLowerCase()==='f'||foot&&e.key==='Escape'){
+    if(!e.repeat)toggleFoot()
+    return
+  }
+  if(foot){
+    if(e.key==='Home'){e.preventDefault();if(!e.repeat)el('footReset').click()}
+    else if(e.key==='0')go(0)
+    else walker.key(e,true)
+    return
+  }
   if(e.key.toLowerCase()==='j'||street&&e.key==='Escape'){
     if(!e.repeat)toggleStreet()
     return
@@ -574,6 +633,7 @@ addEventListener('keydown',e=>{
 let resize
 addEventListener('resize',()=>{stop(resize);resize=setTimeout(()=>draw(),90)})
 function shareCode(){
+  if(foot)return walker.code(mode)
   const a=Math.atan2(Math.sin(o.a),Math.cos(o.a))
   if(street)return '#yh/j,'+[street.pos,mode,a,o.e,o.w].map(f=>+f.toFixed(5)).join(',')
   const vals=[loc,mode,...[o.x,o.y,o.z,a,o.e,o.w,o.h,o.d||0].map(f=>+f.toFixed(5)),+overhead,+compare,+markers]
@@ -585,6 +645,7 @@ function shareCode(){
 function readView(){
   if(!location.hash.startsWith('#yh/'))return false
   const raw=location.hash.slice(4).split(',')
+  if(raw[0]==='f')return enterFoot(raw)
   if(raw[0]==='j'){
     if(raw.length!==6||!raw.slice(1).every(s=>s.trim()&&Number.isFinite(+s)))return false
     const [pos,t,a,e,w]=raw.slice(1).map(Number)
@@ -607,6 +668,7 @@ function readView(){
   return true
 }
 addEventListener('hashchange',()=>{
+  if(foot)leaveFoot()
   if(street)leaveStreet()
   cancel();previous=null
   if(!readView()){mode=1;markers=true;go(0)}
@@ -620,7 +682,7 @@ function popup(photo,v){
   el('download').hidden=!photo
   if(photo){
     el('photo').src=v;el('download').href=v
-    el('download').download='聿初_'+(street?'沿街看':overhead?'俯视':scenes[loc].name)+'_'+themes[mode].name+'.png'
+    el('download').download='聿初_'+(foot?'自由步行':street?'沿街看':overhead?'俯视':scenes[loc].name)+'_'+themes[mode].name+'.png'
   }else el('linkbox').value=v
   el('export').showModal()
   if(!photo)el('linkbox').select()
@@ -647,7 +709,7 @@ el('save').onclick=()=>{
   popup(true,c.toDataURL('image/png'))
 }
 window.yh={
-  state:()=>({loc,mode,markers,dragPan,locked,street:street?.pos??null,district:g?.showDistrict!==false,tour,paused,top:overhead,compare,o:{...o},ready,frames,renderer:gpu?'WebGL2':'CPU',elapsed}),
+  state:()=>({loc,mode,foot:foot?walker.position():null,markers,dragPan,locked,street:street?.pos??null,district:g?.showDistrict!==false,tour,paused,top:overhead,compare,o:{...o},ready,frames,renderer:gpu?'WebGL2':'CPU',elapsed}),
   go,shareCode
 }
 function useCPU(){
@@ -657,7 +719,6 @@ function useCPU(){
   bindCanvas()
 }
 function boot(){
-  readView();sync()
   let data=el('data').textContent.trim()
   let binary
   if(Uint8Array.fromBase64)binary=Uint8Array.fromBase64(data)
@@ -668,6 +729,7 @@ function boot(){
   }
   data=null;el('data').remove()
   g=viewer.model(binary.buffer)
+  readView();sync()
   binary=null
   if(!new URLSearchParams(location.search).has('cpu')){
     try{gpu=createCampusGL(land,viewer,g)}

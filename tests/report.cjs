@@ -7,6 +7,8 @@ const g=read('inspection/geometry.json'),b=read('inspection/browser/report.json'
 const three=read('inspection/three/report.json'),parity=read('inspection/parity/results.json')
 const layout=read('inspection/layout/results.json')
 const orbit=read('inspection/orbit/record.json')
+const walking=read('inspection/foot/report.json'),trail=read('inspection/foot/path.json')
+for(const run of [walking,trail])assert(run.passed&&!run.errors.length&&run.htmlSha256===hash('dist/index.html'))
 const gestures=read('inspection/navigation/report.json'),district=read('inspection/neighborhood/cameras.json')
 assert(gestures.passed&&!gestures.errors.length&&gestures.htmlSha256===hash('dist/index.html'))
 assert.equal(district.right.sha256,hash('yuhuai.glb'))
@@ -95,7 +97,8 @@ footer{border-top:1px solid #cbd8d5;padding:22px 0 50px;overflow-wrap:anywhere}
 <input id="slider" type="range" min="0" max="100" value="50" aria-label="拖动比较两个版本">
 </div></div>
 <figcaption><span id="camera"></span><a id="open" href="#">并排原图 ↗</a></figcaption></figure>
-<p><a href="neighborhood/index.html">本轮校园与街坊六景</a>　<a href="../街坊实景复核.md">2025、2026 年复核依据</a>　<a href="street/overview.jpg">沿街看六站</a>　<a href="navigation/overview.jpg">自由平移与聚焦</a>　<a href="navigation/report.json">手势实测</a></p>
+<p><a href="../dist/index.html${walking.profiles[0].spawnCode}">从校门外开始步行</a>　<a href="foot/trail.jpg">从正门到运动场</a>　<a href="foot/overview.jpg">键盘和摇杆实测</a>　<a href="foot/terrain.json">地形和碰撞检查</a></p>
+<p><a href="neighborhood/index.html">校园与街坊六景</a>　<a href="../街坊实景复核.md">2025、2026 年复核依据</a>　<a href="street/overview.jpg">沿街看六站</a>　<a href="navigation/overview.jpg">自由平移与聚焦</a>　<a href="navigation/report.json">手势实测</a></p>
 <p><a href="../comparisons/site/index.html#13">从较早版本查看 13 景与路口高位</a>　<a href="profiles.html">沿街与场地剖面</a>　<a href="../场地校核.md">校核依据</a></p>
 <p class="muted">另见 <a href="baseline/original-previews.jpg">初稿十景</a>、<a href="../comparisons/round1/cameras.json">第一轮机位</a>、<a href="../comparisons/round2/cameras.json">第二轮机位</a> 和 <a href="../取景依据.md">取景依据</a>。</p>
 </section>

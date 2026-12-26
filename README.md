@@ -1,13 +1,17 @@
 # 聿初 · 汕头市聿怀初级中学
 
-**[在线漫游](https://nu0txer.github.io/yuchu/)**　·　[沿街看](https://nu0txer.github.io/yuchu/#yh/j,0,1,0.43,-0.066,25)　·　[从校门口看双塔](https://nu0txer.github.io/yuchu/#yh/7,1,0,7.786,36,0,-0.14643,26.12,19.59,36.5,0,0,0)　·　[春江路口高位](https://nu0txer.github.io/yuchu/#yh/0,1,-4.24419,1.67,41.56214,-0.91856,0.38795,86.28025,48.57259,58.20232,0,0,0)　·　[私有工程](https://github.com/Nu0TXer/yuchu)
+**[在线漫游](https://nu0txer.github.io/yuchu/)**　·　[从街道步行入校](https://nu0txer.github.io/yuchu/#yh/f,0,45.5,1,0,-0.22)　·　[沿街看](https://nu0txer.github.io/yuchu/#yh/j,0,1,0.43,-0.066,25)　·　[从校门口看双塔](https://nu0txer.github.io/yuchu/#yh/7,1,0,7.786,36,0,-0.14643,26.12,19.59,36.5,0,0,0)　·　[春江路口高位](https://nu0txer.github.io/yuchu/#yh/0,1,-4.24419,1.67,41.56214,-0.91856,0.38795,86.28025,48.57259,58.20232,0,0,0)　·　[私有工程](https://github.com/Nu0TXer/yuchu)
 
 从 GitHub 的 **Code → Download ZIP** 下载并解压，双击 `dist/index.html`。也可单独下载 [index.html](dist/index.html) 原文件。GitHub 文件预览中无法直接操作三维场景。
 
 ![自然透视全景，前方是天山北路与正门，后方是运动场和综合楼](inspection/readme/overview.jpg)
 
 <details>
-<summary>展开查看沿街视角和正交俯视图</summary>
+<summary>展开查看第一人称步行、沿街视角和正交俯视图</summary>
+
+![校门前的第一人称视角，按 W 走向两扇栅门之间](inspection/foot/desktop-street.jpg)
+
+![用触屏摇杆从街道走到校内前坪](inspection/foot/landscape-campus.jpg)
 
 ![沿街看，在春江路口回望圆角楼和西侧街坊](inspection/street/desktop-2.jpg)
 
@@ -19,6 +23,7 @@
 
 | 想看什么 | 打开文件 |
 | --- | --- |
+| 从正门走进校园 | [步行到操场的六张截图](inspection/foot/trail.jpg) · [电脑和手机模拟](inspection/foot/overview.jpg) · [地形与碰撞](inspection/foot/terrain.json) |
 | 从天山北路看到后街 | [六站实测截图](inspection/street/overview.jpg) · [新街坊位置与楼高依据](街坊实景复核.md) |
 | 查看本轮校园与街坊 | [六组同机位对照](inspection/neighborhood/index.html) · [总览](inspection/neighborhood/overview.jpg) · [楼位及依据](街区与楼位复核.md) |
 | 核对近年影像 | [2025、2026 年实拍](校园实拍复核2025-2026.md) · [双向行车与高位镜头](街景与航拍复核2025-2026.md) |
@@ -31,7 +36,20 @@
 | 对照片、年份及推断提出核对 | [取景依据](取景依据.md) · [建筑照片索引](建筑照片索引.md) · [视频候选](航拍视频候选.md) |
 | 查实测数据、版本及限制 | [验收记录](验收记录.md) · [浏览器报告](inspection/browser/report.json) · [几何记录](inspection/geometry.json) |
 
-## 漫游
+## 第一人称自由步行
+
+点上方的行人图标或按 **F**，也可以直接[站到校门外](https://nu0txer.github.io/yuchu/#yh/f,0,45.5,1,0,-0.22)。朝前走，穿过正门，从地球仪右侧的门廊进入天井。点右下角小地图，可按蓝线找到运动场。途中可以随时偏离蓝线，自行探索。
+
+| 设备 | 移动 | 环视 |
+| --- | --- | --- |
+| 电脑 | **W / S** 前后走，**A / D** 左右移，按住 **Shift** 加速 | 拖动画面或按方向键 |
+| 手机、平板 | 左手推摇杆，向外推加速，松手停下 | 右手拖动画面，可边走边看 |
+
+**回到起点**或 **Home** 回到天山北路。**退出步行**、**Esc** 或 **F** 恢复进入前的取景。右上角仍可调整光线、保存无界面截图或分享站位与朝向。步行分享码为 `#yh/f,x,z,光照,水平角,俯仰角`，打开时重新检查该点的地面和净空。
+
+[步行控制](src/foot.js)按当前朝向移动。[碰撞检测](src/footing.js)读取网页中的 GLB 三角面，逐步检查脚下的道路、台阶与坡度。范围限模型内的街道、校园室外和开放通道，楼内房间和上楼路线没有开放。小地图以正门朝下，仅供模型内辨认方位。
+
+## 全景与沿街看
 
 点右侧路线图标或按 **J** 进入**沿街看**。拖动滑杆沿路移动，点站名跳到该处，拖动画面转头。可以把途中的视角直接分享给朋友。按 **Esc** 或点退出，回到进入前的取景。
 
@@ -106,6 +124,10 @@ node tests/orbit.cjs
 node tests/clearance.cjs
 node tests/navigation.cjs
 node tests/street.cjs
+node tests/footing.cjs
+node tests/footrender.cjs
+node tests/foot.cjs
+node tests/footpath.cjs
 node tests/report.cjs
 node tests/identity.cjs
 python src/package_release.py
@@ -134,7 +156,7 @@ $blender = (Get-Command blender.exe).Source
 
 ## 离线包与 GitHub Pages
 
-在根目录运行 `python src/package_release.py`，会核对来源摘要、成图、文档链接和压缩包回读结果，再把以下文件写入工程同级的 `交付/街坊实景版` 目录。同名输出会更新。
+在根目录运行 `python src/package_release.py`，会核对来源摘要、成图、文档链接和压缩包回读结果，再把以下文件写入工程同级的 `交付/自由步行版` 目录。同名输出会更新。
 
 | 文件 | 内容 |
 | --- | --- |

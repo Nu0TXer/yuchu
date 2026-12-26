@@ -1,0 +1,212 @@
+{
+  "htmlSha256": "9a3b8d9c3410442fb94f6291284ad78b943e39289e10850b564ccfc04f2f7c6c",
+  "profiles": [
+    {
+      "id": "desktop",
+      "width": 1440,
+      "height": 900,
+      "touch": false,
+      "renderer": "WebGL2",
+      "images": [
+        {
+          "file": "desktop-street.jpg",
+          "share": "#yh/f,0,45.5,1,0,-0.22",
+          "sha256": "68c77996522dab95a008e392b49cb679854193540cd3a8ff5ec950b0ff95d93b"
+        },
+        {
+          "file": "desktop-campus.jpg",
+          "share": "#yh/f,0,32.74582499999997,1,0,-0.22",
+          "sha256": "48e86261f96fa0ffab278051b16f7068e426bdf4783d45258bf05cd3989999b6"
+        },
+        {
+          "file": "desktop-map.jpg",
+          "share": "#yh/f,0,32.74582499999997,1,0,-0.22",
+          "sha256": "360ec0689cfa879df7b6f90326bd95c034a8fa5a9e09362c1a2312ea07dc2922"
+        }
+      ],
+      "eyeHeight": 0.9799999999999995,
+      "start": [
+        0,
+        1.6059999465942383,
+        45.5
+      ],
+      "spawnCode": "#yh/f,0,45.5,1,0,-0.22",
+      "mapBefore": "59aa049bdd9ff814259d62394b355a0ad8d353ef2a0055f718bfcafb1e1580e2",
+      "headingBefore": "matrix(1, 0, 0, 1, 0, 0)",
+      "campus": [
+        0,
+        1.7039999961853027,
+        32.74582499999997
+      ],
+      "mapAfter": "d8ee3d1273d3b5deb9d5359a134ba012f702dd540ea1d55742514e5845f4caf3",
+      "gateCollision": [
+        -3.2040000001192084,
+        1.6979999542236328,
+        35.10882500000002
+      ],
+      "blurStop": [
+        -0.12850000011921023,
+        1.6979999542236328,
+        30.97332499999994
+      ],
+      "headingAfter": "matrix(0.939767, 0.341814, -0.341814, 0.939767, 0, 0)",
+      "link": "#yh/f,-0.12850000011921023,30.97332499999994,1,-0.34884700000000074,-0.36699999999999994",
+      "invalidLinksRejected": 7,
+      "restoredCompare": true
+    },
+    {
+      "id": "portrait",
+      "width": 390,
+      "height": 844,
+      "touch": true,
+      "renderer": "WebGL2",
+      "images": [
+        {
+          "file": "portrait-street.jpg",
+          "share": "#yh/f,0,45.5,1,0,-0.22",
+          "sha256": "a35f58fb05923c47e9f3362603ecd0a2d44bb1c82bcbaaf196f0b722729c2e5b"
+        },
+        {
+          "file": "portrait-campus.jpg",
+          "share": "#yh/f,0,32.710549999999365,1,0,-0.22",
+          "sha256": "766b871c1793b536cde16bb014ead47683d4751754ecf144c823c0ddf036311f"
+        },
+        {
+          "file": "portrait-map.jpg",
+          "share": "#yh/f,0,32.710549999999365,1,0,-0.22",
+          "sha256": "0b1c93677e2366796035a17bf5e9e886335c4017e1bfe4237f9a792a2186ec3a"
+        }
+      ],
+      "eyeHeight": 0.9799999999999995,
+      "start": [
+        0,
+        1.6059999465942383,
+        45.5
+      ],
+      "spawnCode": "#yh/f,0,45.5,1,0,-0.22",
+      "mapBefore": "59aa049bdd9ff814259d62394b355a0ad8d353ef2a0055f718bfcafb1e1580e2",
+      "headingBefore": "matrix(1, 0, 0, 1, 0, 0)",
+      "campus": [
+        0,
+        1.7050000429153442,
+        32.710549999999365
+      ],
+      "mapAfter": "c1d6f8dfe75aef2e69e351fde83da701e5453a957996ac53bb848e64d3507e2e",
+      "simultaneous": {
+        "from": [
+          0,
+          1.7039999961853027,
+          32.32939999999934
+        ],
+        "to": [
+          -0.10122102531098609,
+          1.6979999542236328,
+          31.85196487342597
+        ],
+        "yaw": 0.2784000885009766,
+        "pitch": -0.10400000000000001
+      },
+      "cancelStop": [
+        0.4755325618486032,
+        1.6979999542236328,
+        31.687115480953487
+      ],
+      "headingAfter": "matrix(0.961496, -0.274818, 0.274818, 0.961496, 0, 0)",
+      "link": "#yh/f,0.4755325618486032,31.687115480953487,1,0.2784000885009766,-0.10400000000000001"
+    },
+    {
+      "id": "landscape",
+      "width": 844,
+      "height": 390,
+      "touch": true,
+      "renderer": "WebGL2",
+      "images": [
+        {
+          "file": "landscape-street.jpg",
+          "share": "#yh/f,0,45.5,1,0,-0.22",
+          "sha256": "cdd9956482c1098b1ec4e37caaabc64b2727efacb692c3b07871fa75520ca243"
+        },
+        {
+          "file": "landscape-campus.jpg",
+          "share": "#yh/f,0,32.71009999999938,1,0,-0.22",
+          "sha256": "5fef0931f261d36fed22329accbe3052e3bf2493661c78f35bb01fb0a49f4281"
+        }
+      ],
+      "eyeHeight": 0.9799999999999995,
+      "start": [
+        0,
+        1.6059999465942383,
+        45.5
+      ],
+      "spawnCode": "#yh/f,0,45.5,1,0,-0.22",
+      "mapBefore": "59aa049bdd9ff814259d62394b355a0ad8d353ef2a0055f718bfcafb1e1580e2",
+      "headingBefore": "matrix(1, 0, 0, 1, 0, 0)",
+      "campus": [
+        0,
+        1.7050000429153442,
+        32.71009999999938
+      ],
+      "mapAfter": "85e822c8353c7754af128722e7c311bdd8e715b6a9dc8bdb680a3219e48d8c65",
+      "simultaneous": {
+        "from": [
+          0,
+          1.7039999961853027,
+          32.38249999999937
+        ],
+        "to": [
+          -0.043403029683194705,
+          1.6979999542236328,
+          31.950413609639085
+        ],
+        "yaw": 0.2784,
+        "pitch": -0.10400000000000001
+      },
+      "cancelStop": [
+        0.6120971253427702,
+        1.6979999542236328,
+        31.763056706214265
+      ],
+      "headingAfter": "matrix(0.961496, -0.274818, 0.274818, 0.961496, 0, 0)",
+      "link": "#yh/f,0.6120971253427702,31.763056706214265,1,0.2784,-0.10400000000000001"
+    },
+    {
+      "id": "software",
+      "width": 960,
+      "height": 720,
+      "touch": false,
+      "renderer": "CPU",
+      "images": [
+        {
+          "file": "software-street.jpg",
+          "share": "#yh/f,0,45.5,1,0,-0.22",
+          "sha256": "055cbed451f08a3a4def07dfe4602bccd19762a6a96b94df46bdbb2661334122"
+        },
+        {
+          "file": "software-campus.jpg",
+          "share": "#yh/f,0,32.51974999999991,1,0,-0.22",
+          "sha256": "4d191bd1c54f8c82e957fa795d53cb81c07285b206b65a1b9a80db3f9915fd03"
+        }
+      ],
+      "eyeHeight": 0.9799999999999995,
+      "start": [
+        0,
+        1.6059999465942383,
+        45.5
+      ],
+      "spawnCode": "#yh/f,0,45.5,1,0,-0.22",
+      "mapBefore": "59aa049bdd9ff814259d62394b355a0ad8d353ef2a0055f718bfcafb1e1580e2",
+      "headingBefore": "matrix(1, 0, 0, 1, 0, 0)",
+      "campus": [
+        0,
+        1.7039999961853027,
+        32.51974999999991
+      ],
+      "mapAfter": "706e7e091a93d97b38986b66ae36ac6cad3edf6857eddd3925fa8f7b167c592c",
+      "headingAfter": "matrix(0.844679, 0.535274, -0.535274, 0.844679, 0, 0)",
+      "link": "#yh/f,0,32.51974999999991,1,-0.564832000089168,-0.36699999999999994"
+    }
+  ],
+  "errors": [],
+  "browser": "159.0.8154.113",
+  "passed": true
+}

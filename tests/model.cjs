@@ -68,7 +68,7 @@ function verifyMain() {
   for(const re of [/window/i,/lamp/i]) assert(info.groups.some(g=>re.test(g.name)),'缺少独立灯光组 '+re)
   const html=fs.readFileSync(path.join(root,'dist/index.html'),'utf8')
   assert(html.includes(b.toString('base64')),'请先运行 python src/build.py，将最终 GLB 写入离线网页')
-  for (const file of ['scenes.js','renderer.js','webgl.js','control.js']) {
+  for (const file of ['scenes.js','renderer.js','webgl.js','footing.js','foot.js','control.js']) {
     const source=fs.readFileSync(path.join(root,'src',file),'utf8').replaceAll('\r\n','\n')
     assert(html.includes(source.trim()),file+' 未同步至网页')
   }
