@@ -4,7 +4,14 @@
 
 从 GitHub 的 **Code → Download ZIP** 下载并解压，双击 `dist/index.html`。也可单独下载 [index.html](dist/index.html) 原文件。GitHub 文件预览中无法直接操作三维场景。
 
-![自然透视全景，可以平移到校园或街坊再选点旋转](inspection/browser/desktop-start.jpg)
+![自然透视全景，前方是天山北路与正门，后方是运动场和综合楼](inspection/readme/overview.jpg)
+
+<details>
+<summary>展开查看正交俯视图（在网页中按 M 切换）</summary>
+
+![正交俯视图，正门朝下，春江路在左，可对照教学楼、球场和周边街坊的位置](inspection/readme/plan.jpg)
+
+</details>
 
 作品取景于天山北路 18 号，以 2019 年前后为主，综合了不同日期的影像，采用相对尺寸。旧校名与校训沿用有出处的读法，门头和前廊能否对应同一拍摄日尚待确认。作品用于校园记忆和空间展示。
 
@@ -96,7 +103,7 @@ node tests/report.cjs
 python src/package_release.py
 ```
 
-- `--mass` 保留第一轮体块，`inspection/baseline/initial.glb` 是随包保存的未修改初稿，可独立重做早期对照。场地复核读取 `inspection/before-site/`，街区对照另从 `inspection/before-neighborhood/` 读取上一轮发布版。`tests/baseline.cjs` 只在需重新拍摄原版网页时使用，需另备原附件工程路径。
+- `--mass` 保留第一轮体块，`inspection/baseline/initial.glb` 是随包保存的未修改初稿，可独立重做早期对照。场地复核读取 `inspection/before-site/`，街区对照另从 `inspection/before-neighborhood/` 读取街区扩建前的基线版本（`2beb45f`）。`tests/baseline.cjs` 只在需重新拍摄原版网页时使用，需另备原附件工程路径。
 - 可省去字体参数自动搜寻。脚本逐个测试本地候选字体和 TTC 字库，检查校名、题字、校训等所需字符。本机选用 `simkai.ttf` 的索引 0。换字库会改变轮廓和三角面数。先用 `node tests/model.cjs yuhuai.glb` 检查，再核验“聿、怀、毅”等字形、缺面和字距。仅在确认改动符合预期后同步 [expected.json](tests/expected.json)，保留回归断言。
 - 书球默认 `--globe-z 20.1`，允许 19.45 至 21.25。可用 `python src/model.py --globe-z 19.8 -o ../试排书球.glb` 另存试排版本。若定稿位置改变，需一起核对地标、相机、导览和 [补充机位](tests/details.cjs)。
 - `tests/clearance.cjs` 读取实际导览轨迹，`tests/report.cjs` 核对网页、GLB 和预览摘要后生成图册。完整浏览器回归会实际播放约一分钟。若某条命令报错，应先查阅该次输出，避免把旧验证数据当作新结果。
@@ -145,4 +152,4 @@ python src/serve.py --port 8080
 - `gh-pages` 是独立发布分支，GitHub Pages 从根目录发布。只包含与 `dist/index.html` 字节一致的 `index.html` 和空标记 `.nojekyll`。网站启用了 HTTPS。
 - 更新网站时先从 `main` 构建并完成验证，再单独更新发布分支中的 `index.html`。请勿将整个主分支合入发布分支。[备用模板](deploy/pages.yml.example)没有启用。
 
-发布后可选运行 `node tests/online.cjs`。该步骤会匿名访问正式站点，要求站点与本地单文件相同。查看[这次上线实测](inspection/online/report.json)或直接[从操场开始拖动](https://nu0txer.github.io/yuchu/#yh/0,1,13.15001,1.721,-38.78,-0.69,1.3548,72.45,109.62,0,0,0,0)。
+发布后可选运行 `node tests/online.cjs`。该步骤会匿名访问正式站点，要求站点与本地单文件相同。查看[公网验收记录](inspection/online/report.json)或直接[从操场开始拖动](https://nu0txer.github.io/yuchu/#yh/0,1,13.15001,1.721,-38.78,-0.69,1.3548,72.45,109.62,0,0,0,0)。

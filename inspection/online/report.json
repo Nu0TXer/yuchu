@@ -1,27 +1,47 @@
 {
   "url": "https://nu0txer.github.io/yuchu/",
-  "htmlSha256": "f23a6dcb7c873d74a3db16be050a8df5147cbb6debcd1af5388290e89d8618de",
-  "bytes": 16597698,
+  "htmlSha256": "56e288c64f6dcfc812d460e6671ce2d1d0531f2b0eb5d2eef65b60d790351925",
+  "bytes": 16598967,
   "errors": [],
   "views": [
     {
       "file": "start.jpg",
       "o": {
         "name": "全景",
-        "x": -1.5,
+        "x": 3.28,
         "y": 5,
-        "z": -12.5,
-        "a": -0.655,
-        "e": 0.89,
-        "w": 199,
-        "h": 164,
+        "z": 15.0133,
+        "a": -0.305,
+        "e": 0.8,
+        "w": 148,
+        "h": 140,
         "caption": "沿着天山北路，望向两翼之间的蓝白双塔。",
         "tag": [
           0,
           0,
           0
         ],
-        "projection": "orthographic"
+        "projection": "perspective",
+        "d": 227.6
+      },
+      "mode": 1,
+      "renderer": "WebGL2",
+      "dragPan": true,
+      "locked": true,
+      "district": true
+    },
+    {
+      "file": "plan.jpg",
+      "o": {
+        "name": "俯视",
+        "projection": "orthographic",
+        "x": -1.5,
+        "y": 5,
+        "z": -12.5,
+        "a": 0,
+        "e": 1.5707963267948966,
+        "w": 115,
+        "h": 174
       },
       "mode": 1,
       "renderer": "WebGL2",
@@ -32,21 +52,15 @@
     {
       "file": "field.jpg",
       "o": {
-        "name": "全景",
+        "name": "俯视",
+        "projection": "orthographic",
         "x": 13.150006033706147,
         "y": 1.720999956130953,
         "z": -38.779999476325266,
         "a": -0.6899999999999998,
         "e": 1.354796326794896,
         "w": 72.45,
-        "h": 109.62,
-        "caption": "沿着天山北路，望向两翼之间的蓝白双塔。",
-        "tag": [
-          0,
-          0,
-          0
-        ],
-        "projection": "orthographic"
+        "h": 109.62
       },
       "mode": 1,
       "renderer": "WebGL2",
@@ -75,10 +89,11 @@
   ],
   "browser": "159.0.8154.113",
   "embeddedSha256": "1d0ac14e63990ec74dead18384f015d10d549b820a9e919465286ff664cc2514",
-  "received": 16597698,
-  "receivedSha256": "f23a6dcb7c873d74a3db16be050a8df5147cbb6debcd1af5388290e89d8618de",
+  "received": 16598967,
+  "receivedSha256": "56e288c64f6dcfc812d460e6671ce2d1d0531f2b0eb5d2eef65b60d790351925",
   "status": 200,
+  "restoredPerspective": true,
   "link": "https://nu0txer.github.io/yuchu/#yh/0,1,13.15001,1.721,-38.78,-0.69,1.3548,72.45,109.62,0,0,0,0",
-  "completed": "2026-12-26T12:56:41.910Z",
+  "completed": "2026-12-26T16:47:40.588Z",
   "passed": true
 }
