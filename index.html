@@ -253,7 +253,7 @@ button.sel,.primary,#tour{background:var(--deep);color:#fffdf2}
 </header>
 <aside id="tools" aria-label="相机工具">
   <div class="bar glass">
-    <button id="bird" aria-label="俯视校园" title="俯视与示意图 (M)"><svg viewBox="0 0 24 24"><path d="M2 6l7-3 6 3 7-3v15l-7 3-6-3-7 3zM9 3v15m6-12v15"/></svg></button>
+    <button id="bird" aria-label="俯视校园" title="正交俯视与示意图 (M)"><svg viewBox="0 0 24 24"><path d="M2 6l7-3 6 3 7-3v15l-7 3-6-3-7 3zM9 3v15m6-12v15"/></svg></button>
     <button id="marks" aria-label="地标标签" aria-pressed="true" title="地标标签 (L)"><svg viewBox="0 0 24 24"><path d="M19 10q0 5-7 12-7-7-7-12a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.6"/></svg></button>
     <button id="district" aria-label="显示周边街区" aria-pressed="true" title="周边街区 (B)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21h20M4 21V8h7v13m0-10h5v10m0-16h4v16M9 8V3h7v8M7.5 12v1m0 3v1M13 6v1m.5 7v1"/></svg></button>
     <button id="home" aria-label="回到全景" title="回到全景 (0)"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/><circle cx="12" cy="12" r="3"/></svg></button>
@@ -304,7 +304,7 @@ button.sel,.primary,#tour{background:var(--deep);color:#fffdf2}
 <dialog id="info" class="dialogBox">
   <h2>聿见</h2><p>汕头市聿怀初级中学 · 天山北路 18 号</p>
   <p>以 2019 年前后为主。沿用旧照中的浅蓝门梁和白栅门，前廊采用 2018 年艺术节画面中的棕色格栅与高悬校训。两者是否同年共存仍待确认。用示意图、三期卫星影像和街景核对位置。楼高、高差、天井进深、书球离墙距离及后楼分界均为估算。周边只画相邻街坊，未加入后来建成的天桥。</p>
-  <p>拖动画面平移，双击或轻点两下可聚焦模型上的位置，再切换到旋转查看周围。校外平视等透视镜头默认转头或环绕。滚轮或双指捏合缩放。双指、鼠标右键或 Shift 加拖动随时平移。P 平移，R 旋转。数字 0–9 选景，M 俯视，L 切换地标，B 显示或隐藏周边街区。导览中按空格暂停，拖动即可接管。</p>
+  <p>全景采用自然透视。拖动平移，双击或轻点两下选择旋转中心。校外平视等近景默认转头或环绕。滚轮或双指捏合缩放。双指、鼠标右键或 Shift 加拖动随时平移。P 平移，R 旋转。数字 0–9 选景，M 切换正交俯视与原视角，L 切换地标，B 显示或隐藏周边街区。导览中按空格暂停，拖动即可接管。</p>
   <p class="sources"><a href="https://www.sohu.com/a/334062226_120053440" target="_blank" rel="noreferrer">2019 年示意图 ↗</a><a href="https://so1.360tres.com/t01df129602cebb900a.jpg" target="_blank" rel="noreferrer">旧校门照片 ↗</a><a href="https://so1.360tres.com/t01eac58d3aff3b7e95.jpg" target="_blank" rel="noreferrer">早期雕塑近照 ↗</a><a href="https://so1.360tres.com/t013ac4ba90053db589.jpg" target="_blank" rel="noreferrer">运动场早期照片 ↗</a><a href="https://www.bilibili.com/video/BV1Ap411f7se/" target="_blank" rel="noreferrer">2018 艺术节 ↗</a><a href="https://www.sohu.com/a/302984379_120053440" target="_blank" rel="noreferrer">场边回望 ↗</a><a href="https://livingatlas.arcgis.com/wayback/#active=4756&amp;mapCenter=116.7153%2C23.3933%2C19" target="_blank" rel="noreferrer">历史卫星影像 ↗</a><a href="https://static.nfnews.com/content/202004/28/c3466897.html" target="_blank" rel="noreferrer">前廊侧视 ↗</a><a href="https://livingatlas.arcgis.com/wayback/#active=12718&amp;mapCenter=116.7153%2C23.3933%2C19" target="_blank" rel="noreferrer">2025 卫星影像 ↗</a><a href="https://www.bilibili.com/video/BV1FiZVBJEJi/?t=900" target="_blank" rel="noreferrer">2026 天山北路 ↗</a></p>
   <button class="primary" onclick="this.parentNode.close()">继续漫游</button>
 </dialog>
@@ -319,20 +319,21 @@ button.sel,.primary,#tour{background:var(--deep);color:#fffdf2}
 <script>const CampusViews=[
   {
     "name": "全景",
-    "x": -1.5,
+    "x": 3.28,
     "y": 5,
-    "z": -12.5,
-    "a": -0.655,
-    "e": 0.89,
-    "w": 199,
-    "h": 164,
+    "z": 15.0133,
+    "a": -0.305,
+    "e": 0.8,
+    "w": 148,
+    "h": 140,
     "caption": "沿着天山北路，望向两翼之间的蓝白双塔。",
     "tag": [
       0,
       0,
       0
     ],
-    "projection": "orthographic"
+    "projection": "perspective",
+    "d": 227.6
   },
   {
     "name": "正门",
@@ -753,7 +754,7 @@ const ModelViewer=(()=>{
           ao-=occlusion*((z[index+radius]>cutoff?1:0)+(z[index-radius]>cutoff?1:0)+(z[index+near]>cutoff?1:0)+(z[index-near]>cutoff?1:0))
         }
         const f=ids[index]*6
-        const fog=clamp((D?ds-6:6-depth)*.00175*t.haze,0,.14)
+        const fog=clamp((D?ds-Math.max(6,D-54):6-depth)*.00175*t.haze,0,.14)
         let gain=ao*(1-fog)
         pixels[d]=(lut[f]+sh*lut[f+3])*gain+fog*top[0]
         pixels[d+1]=(lut[f+1]+sh*lut[f+4])*gain+fog*top[1]
@@ -782,7 +783,7 @@ function createCampusGL(canvas,viewer,g){
   uniform vec4 island;
   uniform float k,d,night,haze,shadowK,nearZ,ns;
   float project(float t){
-    const float farZ=400.;
+    const float farZ=512.;
     return ((farZ+nearZ)*t-2.*farZ*nearZ)/(farZ-nearZ);
   }
   `
@@ -822,7 +823,7 @@ function createCampusGL(canvas,viewer,g){
       ambient=color.a>.99?vec3(1.,.882,.58):vec3(1.,.812,.537)*(.32+color.a*.654);
       direct=vec3(0.);
     }
-    depth=d>0.?t-6.:6.-viewZ;
+    depth=d>0.?t-max(6.,d-54.):6.-viewZ;
   }`
   const fragment=shared+`
   in vec3 shadowPos;
@@ -933,7 +934,11 @@ function createCampusGL(canvas,viewer,g){
     gl.viewport(0,0,w,h)
     gl.clear(gl.DEPTH_BUFFER_BIT)
     const rgb=v=>viewer.rgb(v).map(x=>x/255)
-    const values={island:g.island,size:[w,h],center:[c.cx,c.cy],k:c.k,d:c.d,nearZ:viewer.NEAR,target:c.t,eye:c.eye,X:c.b[0],Y:c.b[1],Z:c.b[2],lx:light.b[0],ly:light.b[1],L:light.b[2],skyTop:rgb(c.d?t.sky:t.top),skyBottom:rgb(c.d?t.horizon:t.bot),shade:t.shade,sun:t.sun,tint:t.tint.map(x=>x/255),night:mode===3?1:0,haze:t.haze,shadowK:light.k,ns}
+    // Keep the full model in front of the near plane. At aerial distances
+    // a street-level near plane would round thin road markings into the asphalt.
+    const axis=c.b[2],minDepth=c.d+axis[0]*c.t[0]+axis[1]*(c.t[1]-6)+axis[2]*c.t[2]-g.diameter*.5
+    const nearZ=c.d>=100?Math.max(viewer.NEAR,Math.min(12,minDepth)):viewer.NEAR
+    const values={island:g.island,size:[w,h],center:[c.cx,c.cy],k:c.k,d:c.d,nearZ,target:c.t,eye:c.eye,X:c.b[0],Y:c.b[1],Z:c.b[2],lx:light.b[0],ly:light.b[1],L:light.b[2],skyTop:rgb(c.d?t.sky:t.top),skyBottom:rgb(c.d?t.horizon:t.bot),shade:t.shade,sun:t.sun,tint:t.tint.map(x=>x/255),night:mode===3?1:0,haze:t.haze,shadowK:light.k,ns}
     function use({p,uniforms}){
       gl.useProgram(p)
       for(const [name,id] of Object.entries(uniforms)){
@@ -948,7 +953,7 @@ function createCampusGL(canvas,viewer,g){
     use(background)
     gl.drawArrays(gl.TRIANGLES,0,3)
     use(building)
-    if(quick&&!c.d&&c.k<8)gl.drawElements(gl.TRIANGLES,g.showDistrict?sparseCount:sparseCampus,gl.UNSIGNED_INT,0)
+    if(quick&&(!c.d||c.d>=100)&&c.k<8)gl.drawElements(gl.TRIANGLES,g.showDistrict?sparseCount:sparseCampus,gl.UNSIGNED_INT,0)
     else gl.drawArrays(gl.TRIANGLES,0,g.visibleSize)
     return c
   }
@@ -963,7 +968,7 @@ let land=el('land'),ctx,g,gpu=null,ready=false,frames=0
 const limit=(v,l,h)=>Math.min(h,Math.max(l,v))
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
 let o={...scenes[0]},loc=0,mode=1,markers=true,overhead=false,compare=false
-let dragPan=true,locked=false,pulse=0
+let dragPan=true,locked=!!o.d,pulse=0
 let pending=0,settle=0,note=0,current=null,previous=null
 let tour=false,paused=false,elapsed=0,begin=0,raf=0,lastTick=0
 const stop=(id)=>clearTimeout(id)
@@ -1105,9 +1110,12 @@ function dragMode(pan){
   document.body.classList.toggle('rotating',!pan)
   el('hint').textContent=(pan?'拖动平移':'拖动旋转')+' · 双击聚焦 · 滚轮缩放 · '+(pan?'R 旋转':'P 平移')
 }
+// An aerial camera orbits a point on the model. A ground-level
+// perspective preset still turns around the eye until a point is chosen.
+function aerial(){return loc===0&&locked&&o.d>=100}
 function resetDrag(){
-  locked=false
-  dragMode(!o.d)
+  locked=loc===0&&!!o.d
+  dragMode(loc===0||!o.d)
 }
 el('pan').onclick=()=>{cancel();dragMode(true);draw()}
 el('rotate').onclick=()=>{cancel();dragMode(false);draw()}
@@ -1145,7 +1153,7 @@ function pick(c,x,y){
 function focusAt(x,y){
   const c=cameraCSS(),p=pick(c,x,y)
   if(!p)return
-  if(c.d){
+  if(c.d&&!aerial()){
     const dx=c.eye[0]-p.x,dy=c.eye[1]-p.y,dz=c.eye[2]-p.z
     const d=Math.hypot(dx,dy,dz)
     if(d<.25)return
@@ -1160,8 +1168,8 @@ function focusAt(x,y){
   request()
 }
 function scaleView(f){
-  const low=o.d?Math.max(1,o.d*.25):4
-  const high=o.d?Math.max(low,o.d*2.6):300
+  const low=o.d&&!aerial()?Math.max(1,o.d*.25):4
+  const high=o.d&&!aerial()?Math.max(low,o.d*2.6):300
   const wide=limit(o.w*f,low,high)
   o.h*=wide/o.w;o.w=wide
 }
@@ -1174,18 +1182,27 @@ function slide(x,y,X,Y,f=1,depth=o.d){
   if(f!==1)scaleView(f)
   const ratio=o.w/oldWidth,gain=(c.d?depth/c.d:1)/c.k
   const dx=((x-c.cx)-(X-c.cx)*ratio)*gain,dy=((y-c.cy)-(Y-c.cy)*ratio)*gain
-  const along=c.d||n[1]<.15?0:-dy*v[1]/n[1]*limit((n[1]-.15)/.3,0,1)
+  const high=aerial(),eyePan=c.d&&!high
+  // Shift parallel to the NEW pixel ray as well as in screen space.
+  // This keeps the grabbed point under a moving pointer at fixed altitude.
+  // A ray near the horizon falls back to screen space, without division by zero.
+  const sx=high?(X-c.cx)*ratio/(c.k*c.d):0,sy=high?(Y-c.cy)*ratio/(c.k*c.d):0
+  const down=n[1]-sy*v[1]
+  const along=eyePan||down<=.15?0:-dy*v[1]/down*limit((down-.15)/.3,0,1)
   const [mx,mz,rx,rz]=g.island
+  let depthChange=0
   for(let i=0;i<3;i++){
-    const key='xyz'[i],shift=u[i]*dx+v[i]*dy+n[i]*along
-    const offset=c.d*n[i]
-    const lo=i===1?(c.d?1.92:-8):i===0?mx-rx:mz-rz
-    const hi=i===1?(c.d?40:45):i===0?mx+rx:mz+rz
+    const key='xyz'[i],shift=u[i]*dx+v[i]*dy+(n[i]-u[i]*sx-v[i]*sy)*along
+    const offset=eyePan?c.d*n[i]:0
+    const lo=i===1?(eyePan?1.92:high?1.6:-8):i===0?mx-rx:mz-rz
+    const hi=i===1?(eyePan?40:45):i===0?mx+rx:mz+rz
     // An existing close-up may have its eye just outside the board.
     const origin=o[key]+offset
     o[key]=limit(origin+shift,Math.min(lo,origin),Math.max(hi,origin))-offset
+    depthChange+=(o[key]+offset-origin)*n[i]
   }
   request()
+  return high?depth+depthChange:depth
 }
 function pan(dx,dy){slide(0,0,dx,dy)}
 function orbit(dx,dy){
@@ -1260,9 +1277,9 @@ function bindCanvas(){
     fingers.set(e.pointerId,{x,y})
     if(before){
       const after=pair()
-      slide(before[0],before[1],after[0],after[1],before[2]/after[2],depth)
+      depth=slide(before[0],before[1],after[0],after[1],before[2]/after[2],depth)
     }else if(fingers.size===1){
-      if(dragPan||e.shiftKey||e.buttons===2)slide(last.x,last.y,x,y,1,depth)
+      if(dragPan||e.shiftKey||e.buttons===2)depth=slide(last.x,last.y,x,y,1,depth)
       else orbit(x-last.x,y-last.y)
     }
   }
@@ -1297,7 +1314,10 @@ function bird(){
     else{loc=0;o={...scenes[0]};resetDrag()}
   }else{
     previous={loc,o:{...o},locked,dragPan}
-    overhead=true;loc=0;o={...scenes[0],x:-1.5,z:-12.5,a:0,e:Math.PI/2,w:115,h:174};resetDrag()
+    overhead=true;loc=0
+    // Independent camera: no perspective distance may leak into the plan.
+    o={name:'俯视',projection:'orthographic',x:-1.5,y:5,z:-12.5,a:0,e:Math.PI/2,w:115,h:174}
+    resetDrag()
   }
   sync();draw()
 }
@@ -1356,7 +1376,7 @@ function frame(ms){
     case 9:scale=1.09-.13*p;break
     case 5:o.a-=.15*s;o.e-=.1*s;scale=1.04-.07*s;break
     case 6:o.a+=.18*s;o.e+=.13*s;scale=1+.06*s;break
-    case 0:o.a+=.18*(1-p);o.e-=.20*(1-p);scale=.72+.28*p;break
+    case 0:o.a+=.14*(1-p);o.e-=.135*(1-p);scale=.82+.18*p;break
   }
   o.w*=scale;o.h*=scale
   if(loc!==next){loc=next;resetDrag();sync()}
