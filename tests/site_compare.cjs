@@ -158,7 +158,7 @@ function page(record,previews){
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f7f8f4">
 <link rel="icon" href="data:,">
-<title>聿见 · 校园空间对照</title>
+<title>聿初 · 校园空间对照</title>
 <style>
 *{box-sizing:border-box}
 :root{--ink:#113e54;--muted:#4c676c;--edge:#ccdad7;--sea:#144f60;--amber:#ad4b23;--paper:#f7f8f4;--height:clamp(385px,calc(100svh - 254px),810px);--serif:'Songti SC',STSong,SimSun,serif}
@@ -168,7 +168,6 @@ header,footer,.line,.brand,.tools,.side,.controls,nav button,header div{display:
 header,footer,.line,.tools,.controls{justify-content:space-between}
 header{height:74px;border-bottom:1px solid var(--edge)}
 .brand{gap:8px;font:bold 27px var(--serif);letter-spacing:.13em}
-.brand svg{width:39px;height:39px;fill:none;stroke:var(--sea);stroke-width:2.8}
 h1{font-weight:500;font-size:16px;letter-spacing:.06em;border-left:1px solid #acc2bf;padding-left:15px}
 a{color:var(--sea);text-decoration-thickness:1px;text-underline-offset:4px}
 a,footer,.meta,.side{font-size:13px}
@@ -218,7 +217,7 @@ footer{border-top:1px solid var(--edge);padding:14px 0 20px;color:var(--muted);f
  :root{--height:min(57svh,116vw)}
  body{padding:0 13px}header{height:58px}header div{gap:8px}
  h1{font-size:13px;padding-left:8px;letter-spacing:0}.brand{font-size:21px;gap:4px}
- .brand svg{width:29px;height:29px}.resources a:first-child{display:none}
+ .resources a:first-child{display:none}
  main{margin-top:7px}.line{align-items:start;flex-direction:column;gap:3px}
  h2{font-size:25px}.meta{font-size:11px}
  nav button{font-size:13px}nav small{display:none}
@@ -243,7 +242,7 @@ footer{border-top:1px solid var(--edge);padding:14px 0 20px;color:var(--muted);f
 </head>
 <body>
 <header>
-<div><span class="brand"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="23" r="17"/><ellipse cx="32" cy="23" rx="8" ry="17"/><path d="M16 17q16 4 32 0M16 29q16-4 32 0M32 6v34M6 39q13-2 26 9 13-11 26-9v13Q45 50 32 59 19 50 6 52zM32 48v10M3 56q12-2 22 3m14 0q10-5 22-3"/><circle cx="48" cy="14" r="4" fill="#d58147" stroke="none"/></svg>聿见</span><h1>校园空间对照</h1></div>
+<div><span class="brand">聿初</span><h1>校园空间对照</h1></div>
 <div class="resources"><a href="overview.jpg" target="_blank" rel="noopener">总览图 ↗</a><a href="cameras.json" target="_blank" rel="noopener">机位记录 ↗</a></div>
 </header>
 <main>

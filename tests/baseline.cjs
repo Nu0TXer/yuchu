@@ -1,7 +1,8 @@
-// 用法 node tests/baseline.cjs "../聿见_聿怀初级中学建模工程/Yuhuai"
+// 用法 node tests/baseline.cjs <原附件中包含 dist 和 previews 的工程目录>
 const {fs,path,assert,root,dir,save,launch,thumbnailSheet}=require('./util.cjs')
 const {pathToFileURL}=require('node:url')
-const orig=path.resolve(process.argv[2]||path.join(root,'../聿见_聿怀初级中学建模工程/Yuhuai'))
+assert.ok(process.argv[2],'请提供原附件工程目录')
+const orig=path.resolve(process.argv[2])
 const out=dir('inspection/baseline')
 const base=path.join(orig,'dist/index.html')
 async function run() {
@@ -16,13 +17,14 @@ async function run() {
     page.on('pageerror',e=>errors.push(String(e)))
     await page.goto(pathToFileURL(base).href)
     await page.locator('#start').waitFor({state:'hidden'})
-    const report=await page.evaluate(()=>({title:document.title,views:ModelViewer.scenes.length,triangles:g.size/3,mode}))
+    const report=await page.evaluate(()=>({school:document.title.split('·').at(-1).trim(),views:ModelViewer.scenes.length,triangles:g.size/3,mode}))
     assert.equal(report.views,7)
     assert.equal(report.triangles,91720)
     report.browser=browser.version()
     report.htmlBytes=fs.statSync(base).size
     report.shots=[]
-    await page.screenshot({path:path.join(out,'desktop.png')})
+    // 只隐藏旧版页眉，保留原始相机、场景及工具栏。原附件文件不变。
+    await page.screenshot({path:path.join(out,'desktop.png'),style:'.mark{visibility:hidden!important}'})
     await page.click('#marks')
     for (const [key,id] of [['m','map'],['1','gate'],['0','campus']]){
       await page.keyboard.press(key)

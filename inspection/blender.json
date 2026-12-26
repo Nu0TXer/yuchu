@@ -1,9 +1,9 @@
 {
   "version": "4.3.2",
-  "glb": "1d0ac14e63990ec74dead18384f015d10d549b820a9e919465286ff664cc2514",
-  "blend": "794d654903d654047b87483b0fea83462717a66383a3ba97c9a35aa74205fb31",
-  "meshes": 70,
-  "triangles": 257372,
+  "glb": "2330cd128add282c726218b16340e20df05b81b09cc1c62f04d5ce970b0b70d9",
+  "blend": "0f121aa92d528052e634078e533fb104de723ab7b771afd32cdb8cd68c3b1c8f",
+  "meshes": 74,
+  "triangles": 276742,
   "materials": [
     "Bronze and silver",
     "Foliage",
@@ -12,18 +12,18 @@
     "Stone and paving",
     "Window satin blue"
   ],
-  "max_bounds_error": 3.814697265625e-06,
+  "max_bounds_error": 7.62939453125e-06,
   "cameras": [
     {
       "frame": 1,
       "name": "全景",
       "type": "PERSP",
       "eye": [
-        -44.337623596191406,
-        -166.26524353027344,
+        -40.713623046875,
+        -164.96493530273438,
         168.27024841308594
       ],
-      "lens_mm_or_ortho_scale": 36.57857131958008
+      "lens_mm_or_ortho_scale": 35.07534408569336
     },
     {
       "frame": 25,

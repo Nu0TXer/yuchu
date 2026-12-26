@@ -12,7 +12,7 @@ from zipfile import ZipFile, ZIP_STORED, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGE = ROOT / "dist/index.html"
-RELEASE = ROOT.parent / "交付" / "自然透视版"
+RELEASE = ROOT.parent / "交付" / "街坊实景版"
 
 
 def check(condition, message):
@@ -33,6 +33,9 @@ class SiteParser(HTMLParser):
         for key, value in attrs:
             if key == "href" and tag == "a":
                 check(value.startswith("https://"), value)
+            elif tag == "use" and key == "href":
+                # SVG fragment references stay inside the offline document.
+                check(value == "#routeGlyph", value)
             elif key in {"src", "href", "srcset", "poster", "data-src"}:
                 check(not value or value.startswith("data:"), value)
 
@@ -44,6 +47,7 @@ def check_site():
     parser = SiteParser()
     parser.feed(text)
     parser.close()
+    check(text.count('id="routeGlyph"') == 1, "Missing or duplicate route icon")
     payload = re.findall(r'<script id="data" type="text/plain">([A-Za-z0-9+/=]+)</script>', text)
     check(len(payload) == 1, "Missing or duplicated model")
     page_code = text.replace(payload[0], "", 1).lower()
@@ -58,14 +62,14 @@ def check_site():
     check(not meta.get("images") and all("uri" not in item for item in meta["buffers"]),
           "External model data")
     check(model == (ROOT / "yuhuai.glb").read_bytes(), "The site embeds a different model")
-    check("聿见" in text and "汕头市聿怀初级中学" in text, "Wrong title")
+    check("<title>聿初 · 汕头市聿怀初级中学</title>" in text, "Wrong title")
     check(digest(PAGE) == record("inspection/browser/report.json")["htmlSha256"], "Retest the site")
     print("Verified dist/index.html", PAGE.stat().st_size, digest(PAGE))
 
 
 def project_files():
     top = (".gitignore .gitattributes deploy/pages.yml.example README.md 取景依据.md "
-           "街区与楼位复核.md 校园实拍复核2025-2026.md 街景与航拍复核2025-2026.md "
+           "街坊实景复核.md 街区与楼位复核.md 校园实拍复核2025-2026.md 街景与航拍复核2025-2026.md "
            "建筑照片索引.md 航拍复查2023-2024.md 道路与地面复核.md 场地校核.md 航拍视频候选.md 验收记录.md requirements.txt package.json "
            "pnpm-lock.yaml views.json yuhuai.glb yuhuai.blend dist/index.html")
     files = {name: ROOT / name for name in top.split()}
@@ -118,11 +122,21 @@ def check_artifacts(files):
     check(traces["htmlSha256"] == digest(files["inspection/profiles.html"]), "Stale profiles page")
     check(all(c["lines"] == grade["lines"] and not c["errors"] for c in traces["checks"]), "Profile coverage")
     district = record("inspection/neighborhood/cameras.json")
-    check(district["left"]["sha256"] == digest(files["inspection/before-neighborhood/yuhuai.glb"]), "Street baseline")
+    check(district["left"]["sha256"] == digest(files["inspection/before-streets/yuhuai.glb"]), "Street baseline")
     check(district["right"]["sha256"] == geometry["sha256"] and len(district["shots"]) == 6, "Stale comparison")
     check(district["overviewSha256"] == digest(files["inspection/neighborhood/overview.jpg"]), "Wrong preview")
     for frame in district["shots"]:
         check(digest(files["inspection/neighborhood/" + frame["filename"]]) == frame["sha256"], frame["filename"])
+    boundaries = record("inspection/district-geometry.json")
+    check(boundaries["passed"] and boundaries["glb"] == geometry["sha256"]
+          and boundaries["baseline"] == district["left"]["sha256"], "Retest district geometry")
+    street = record("inspection/street/report.json")
+    check(len(street["profiles"]) == 4 and street["clearance"]["ticks"] == 1001, "Street coverage")
+    for profile in street["profiles"]:
+        check(len(profile["stations"]) == 6, "Street stops")
+        for shot in profile["stations"]:
+            check(shot["sha256"] == digest(files["inspection/street/" + shot["file"]]), shot["file"])
+    check(street["passed"] and not street["errors"] and street["htmlSha256"] == digest(PAGE), "Retest street")
     nav = record("inspection/navigation/report.json")
     check(nav["htmlSha256"] == digest(PAGE) and nav["passed"] and not nav["errors"], "Retest navigation")
     check(len(nav["profiles"]) >= 3, "Missing navigation profiles")
@@ -166,14 +180,14 @@ def main():
     files = project_files()
     check_artifacts(files)
     RELEASE.mkdir(exist_ok=True, parents=True)
-    stand = RELEASE / "聿见_2019校园_离线版.html"
+    stand = RELEASE / "聿初_2019校园_离线版.html"
     stand.write_bytes(PAGE.read_bytes())
     check(digest(stand) == digest(PAGE), "Offline file mismatch")
     outputs = [
         stand,
         archive("yuhuai-pages.zip", {"index.html": PAGE}),
-        archive("聿见_高清图集.zip", {k: f for k, f in files.items() if k.startswith(("previews/", "renders/"))}),
-        archive("聿见_完整工程.zip", {"Yuhuai/" + k: f for k, f in files.items()}),
+        archive("聿初_高清图集.zip", {k: f for k, f in files.items() if k.startswith(("previews/", "renders/"))}),
+        archive("聿初_完整工程.zip", {"Yuhuai/" + k: f for k, f in files.items()}),
     ]
     (RELEASE / "SHA256SUMS.txt").write_text(
         "".join(digest(f) + "  " + f.name + "\n" for f in outputs), encoding="utf8"

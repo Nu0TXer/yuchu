@@ -1,0 +1,123 @@
+{
+  "baseline": "1d0ac14e63990ec74dead18384f015d10d549b820a9e919465286ff664cc2514",
+  "glb": "2330cd128add282c726218b16340e20df05b81b09cc1c62f04d5ce970b0b70d9",
+  "retained": [
+    "Stone - Drainage",
+    "Gate - Six piers and outer returns",
+    "Gate - Yuhuai lettering and seal",
+    "West - Teaching wing",
+    "Window - Wing gallery",
+    "Window - Wing exterior",
+    "Window - Wing ends",
+    "Stair - D",
+    "Window - Tower D",
+    "Stair - B",
+    "Window - Stair B",
+    "East - Teaching wing",
+    "Stair - C",
+    "Window - Tower C",
+    "Stair - A",
+    "Window - Stair A",
+    "Atrium - Back galleries",
+    "Window - Inner gallery",
+    "Crown - Blue pergola",
+    "Atrium - Front galleries",
+    "Front arc - Tiled piers and parapet",
+    "Crown - Verified roof inscription",
+    "Field side - Stepped bays",
+    "Window - Field side",
+    "Window - Field returns",
+    "Field side - Crest wall",
+    "Field side - Colonnade and platform",
+    "Window - Podium",
+    "Hall - Bronze fins 2018",
+    "Hall - Duan Yi Cheng Ai",
+    "Hall - Vertical stone panels",
+    "Book - Plinth and leaves",
+    "Metal - Globe and relief",
+    "Metal - Graticule and orbits",
+    "Foliage - Flower bowls",
+    "Rear - Long block",
+    "Window - Rear ends",
+    "Window - Rear",
+    "Window - Rear stairs",
+    "Rear - West return",
+    "Stone - Athletics",
+    "Stone - Basketball and badminton",
+    "Canopy - West touchline",
+    "Stone - West approach",
+    "Railings - Perimeter and nets",
+    "Foliage - Banyan avenue",
+    "Stone - Tree pits",
+    "Foliage - Roadside",
+    "Foliage - Palms",
+    "Furniture - Street lighting",
+    "Lamp - Opal",
+    "Lamp - Sports"
+  ],
+  "streetMeshes": [
+    "Stone - Street island",
+    "Stone - Asphalt",
+    "Stone - Streets and courts",
+    "Stone - Sidewalks",
+    "Stone - Street markings",
+    "Stone - Median",
+    "Foliage - Median hedges"
+  ],
+  "districtTriangles": 83036,
+  "towers": [
+    {
+      "name": "District - East highrise 01",
+      "min": [
+        37.959999084472656,
+        4.001500129699707,
+        27.174999237060547
+      ],
+      "max": [
+        47.939998626708984,
+        24.7814998626709,
+        33.79800033569336
+      ]
+    },
+    {
+      "name": "District - East highrise 03",
+      "min": [
+        37.459999084472656,
+        1.694000005722046,
+        0.47200000286102295
+      ],
+      "max": [
+        47.939998626708984,
+        23.964000701904297,
+        9.637999534606934
+      ]
+    },
+    {
+      "name": "District - East highrise 06",
+      "min": [
+        36.880001068115234,
+        1.694000005722046,
+        -43.45800018310547
+      ],
+      "max": [
+        47.36000061035156,
+        29.923999786376953,
+        -34.29199981689453
+      ]
+    },
+    {
+      "name": "District - East highrise 08",
+      "min": [
+        37.189998626708984,
+        1.694000005722046,
+        -70.65799713134766
+      ],
+      "max": [
+        47.66999816894531,
+        29.923999786376953,
+        -61.492000579833984
+      ]
+    }
+  ],
+  "passed": true
+}

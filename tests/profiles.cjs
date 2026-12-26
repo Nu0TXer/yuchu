@@ -14,7 +14,7 @@ for(const s of data.sections)for(const l of s.lines){
 }
 const html=String.raw`<!doctype html>
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>聿见 · 校园地面剖面</title>
+<title>聿初 · 校园地面剖面</title>
 <style>
 *{box-sizing:border-box}
 :root{--ink:#173c3b;--muted:#56716e;--paper:#f6f6f0;--line:#dbe3da;--green:#007565;--sun:#d75c28}
@@ -98,7 +98,7 @@ input{width:100%;margin:0;accent-color:var(--sun);height:26px;cursor:ew-resize}
  article{padding:13px}
 }
 </style>
-<header><div><span class="logo">聿见</span><h1>校园地面剖面</h1><small id="sum"></small></div></header>
+<header><div><span class="logo">聿初</span><h1>校园地面剖面</h1><small id="sum"></small></div></header>
 <main>
 <aside>
 <div class="row"><h2>校园总图</h2><small>正门朝下 · 示意</small><span class="mobile" style="display:none">左侧为春江路，下方为天山北路。<br>共 ${data.lines} 条检测剖面。</span></div>

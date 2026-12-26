@@ -18,10 +18,14 @@ const error=(a,b)=>Math.hypot(...a.map((x,i)=>x-b[i]))
 // A perspective drag follows the surface actually under the pointer. A
 // target behind a parapet or tree need not be at the visible surface depth.
 async function anchor(p,x,y){
-  const hit=await p.evaluate(([x,y])=>pick(cameraCSS(),x,y),[x,y])
+  const {hit,screen}=await p.evaluate(([x,y])=>{
+    // Use one camera snapshot for both operations, even on slow CPU frames.
+    const c=cameraCSS(),hit=pick(c,x,y)
+    return {hit,screen:hit&&ModelViewer.pt(c,[hit.x,hit.y,hit.z]).slice(0,2)}
+  },[x,y])
   assert(hit&&hit.depth>0,'手势起点未落在模型上')
   const world=point(hit)
-  assert(error(await project(p,world),[x,y])<.01,'拾取点和投影不一致')
+  assert(error(screen,[x,y])<.01,'拾取点和投影不一致')
   return world
 }
 async function overview(p){
@@ -137,7 +141,9 @@ async function desktop(browser,cpu){
   const track=await anchor(p,x,y)
   await p.mouse.move(x,y)
   for(let i=0;i<4;i++)await p.mouse.wheel(0,-138)
-  await p.waitForTimeout(260)
+  await p.waitForFunction(()=>!pending)
+  await p.waitForTimeout(cpu?850:260)
+  await p.waitForFunction(()=>!pending)
   const zoomed=await pose(p)
   assert(zoomed.w<start.w/2)
   log.zoomDriftPx=error(await project(p,track),[x,y])

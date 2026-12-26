@@ -9,6 +9,7 @@ let o={...scenes[0]},loc=0,mode=1,markers=true,overhead=false,compare=false
 let dragPan=true,locked=!!o.d,pulse=0
 let pending=0,settle=0,note=0,current=null,previous=null
 let tour=false,paused=false,elapsed=0,begin=0,raf=0,lastTick=0
+let street=null
 const stop=(id)=>clearTimeout(id)
 const msg=(s,time=1900)=>{
   stop(note);el('toast').textContent=s;el('toast').hidden=false
@@ -41,8 +42,12 @@ function check(b,v){
   b.classList.toggle('sel',v);b.setAttribute('aria-pressed',String(v))
 }
 function sync(){
+  document.body.classList.toggle('street',!!street)
+  el('street').setAttribute('aria-expanded',String(!!street))
+  el('walk').hidden=!street
+  if(street)showWalkPosition()
   times.forEach((b,i)=>check(b,i===mode))
-  locs.forEach((b,i)=>check(b,i===loc&&!overhead))
+  locs.forEach((b,i)=>check(b,i===loc&&!overhead&&!street))
   dragMode(dragPan)
   check(el('district'),g?.showDistrict!==false)
   document.body.classList.toggle('night',mode===3)
@@ -66,8 +71,8 @@ function layout(W,H){
   const edge=Math.max(el('head').getBoundingClientRect().bottom,el('time').getBoundingClientRect().bottom)
   const top=edge+pad
   const bar=el('bottom').getBoundingClientRect()
-  const floor=Math.min(bar.top,mobile?el('tools').getBoundingClientRect().top:H)-pad
-  const flank=mobile?5:Math.min(80,W-el('tools').getBoundingClientRect().left+pad)
+  const floor=Math.min(bar.top,mobile&&!street?el('tools').getBoundingClientRect().top:H)-pad
+  const flank=mobile||street?5:Math.min(80,W-el('tools').getBoundingClientRect().left+pad)
   let x=flank,y=top,w=Math.max(1,W-2*flank),h=Math.max(1,floor-top)
   if(compare){
     let box
@@ -102,7 +107,7 @@ function draw(quick=false){
   }
   current={bounds}
   frames++
-  const show=!quick&&markers&&loc===0&&!compare
+  const show=!quick&&markers&&loc===0&&!compare&&!street
   for(const b of pins)b.hidden=!show
   if(!show)return
   // Read the actual button boxes together. Font metrics and the dot vary with the viewport.
@@ -139,6 +144,7 @@ function cancel(){
 }
 function go(n){
   if(!scenes[n])return
+  if(street)leaveStreet()
   cancel();overhead=compare=false;previous=null;loc=n;o={...scenes[n]};resetDrag()
   sync();draw()
 }
@@ -146,7 +152,8 @@ function dragMode(pan){
   dragPan=pan
   check(el('pan'),pan);check(el('rotate'),!pan)
   document.body.classList.toggle('rotating',!pan)
-  el('hint').textContent=(pan?'拖动平移':'拖动旋转')+' · 双击聚焦 · 滚轮缩放 · '+(pan?'R 旋转':'P 平移')
+  el('hint').textContent=street?'拖动滑杆沿街移动 · 拖动画面环看 · Esc 返回':
+    (pan?'拖动平移':'拖动旋转')+' · 双击聚焦 · 滚轮缩放 · '+(pan?'R 旋转':'P 平移')+' · J 沿街看'
 }
 // An aerial camera orbits a point on the model. A ground-level
 // perspective preset still turns around the eye until a point is chosen.
@@ -284,7 +291,7 @@ function pair(){
 function bindCanvas(){
   let tap=null,first=null,depth
   fingers.clear()
-  const selectedDepth=(x,y)=>o.d?pick(cameraCSS(),x,y)?.depth||o.d:0
+  const selectedDepth=(x,y)=>o.d&&!street?pick(cameraCSS(),x,y)?.depth||o.d:0
   // A label is a shortcut on tap, but it must not swallow a drag, wheel
   // or a finger needed for a pinch. Capture both surfaces on the canvas.
   const labels=el('pins')
@@ -315,9 +322,10 @@ function bindCanvas(){
     fingers.set(e.pointerId,{x,y})
     if(before){
       const after=pair()
-      depth=slide(before[0],before[1],after[0],after[1],before[2]/after[2],depth)
+      if(street)zoom(before[2]/after[2])
+      else depth=slide(before[0],before[1],after[0],after[1],before[2]/after[2],depth)
     }else if(fingers.size===1){
-      if(dragPan||e.shiftKey||e.buttons===2)depth=slide(last.x,last.y,x,y,1,depth)
+      if(!street&&(dragPan||e.shiftKey||e.buttons===2))depth=slide(last.x,last.y,x,y,1,depth)
       else orbit(x-last.x,y-last.y)
     }
   }
@@ -327,7 +335,7 @@ function bindCanvas(){
       const b=first.label
       first=tap=null;b.click();return
     }
-    if(first&&e.type==='pointerup'&&e.timeStamp-first.time<350){
+    if(!street&&first&&e.type==='pointerup'&&e.timeStamp-first.time<350){
       if(tap&&e.timeStamp-tap.time<380&&Math.hypot(e.clientX-tap.x,e.clientY-tap.y)<20){
         focusAt(e.clientX,e.clientY);tap=null
       }else tap={x:e.clientX,y:e.clientY,time:e.timeStamp}
@@ -339,12 +347,15 @@ function bindCanvas(){
     e.preventDefault()
     if(tour||paused)cancel()
     const x=e.clientX,y=e.clientY,delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?innerHeight:1)
-    slide(x,y,x,y,Math.exp(limit(delta,-170,170)*.00165),selectedDepth(x,y))
+    const factor=Math.exp(limit(delta,-170,170)*.00165)
+    if(street){cancel();zoom(factor)}
+    else slide(x,y,x,y,factor,selectedDepth(x,y))
   }
 }
 el('plus').onclick=()=>{cancel();zoom(.79)}
 el('minus').onclick=()=>{cancel();zoom(1.2658)}
 function bird(){
+  if(street)leaveStreet()
   cancel()
   if(overhead){
     overhead=compare=false
@@ -354,7 +365,7 @@ function bird(){
     previous={loc,o:{...o},locked,dragPan}
     overhead=true;loc=0
     // Independent camera: no perspective distance may leak into the plan.
-    o={name:'俯视',projection:'orthographic',x:-1.5,y:5,z:-12.5,a:0,e:Math.PI/2,w:115,h:174}
+    o={name:'俯视',projection:'orthographic',x:2,y:5,z:-12.5,a:0,e:Math.PI/2,w:122,h:174}
     resetDrag()
   }
   sync();draw()
@@ -373,6 +384,89 @@ el('marks').onclick=()=>{
   if(markers&&loc)go(0)
   else{sync();draw()}
 }
+// Elevated viewing rail, in model coordinates. Tick, eye XYZ, yaw, pitch,
+// vertical span. Intermediate knots ease around the two street corners.
+const streetRail=[
+  [0,  50,13.9,63,  .43,-.066,31.5],
+  [200, 0, 7.5,59,    0, .01,23],
+  [325,-17,10.5,56,  .52, .02,24],
+  [400,-21,11.5,51,  .70, .012,28],
+  [490,-28.6,11.8,25,.51, .22,25],
+  [600,-28.6,11,3,  -.43, .36,26],
+  [700,-28.6,10,-24,-.14, .14,24],
+  [800,-28.6,11.7,-49,.55,.25,25],
+  [915,-28.6,12,-68,-.22, .22,25],
+  [970,-28,12.5,-81,-1.3, .19,25],
+  [1000,-25.4,13,-83,-1.98,.20,25]
+]
+const walkStops=['东街坊','正门','春江大厦','侧门','西街坊','后街'].map((name,i)=>
+  button('walkStops',name,()=>seekStreet(200*i)))
+const walkRange=el('walkRange')
+function streetView(tick,look){
+  const j=streetRail.findIndex((p,i)=>i>0&&tick<=p[0])
+  const l=streetRail[j-1],r=streetRail[j],span=r[0]-l[0],u=(tick-l[0])/span
+  // Monotone Hermite tangents keep the eye over the roads, even at a
+  // right-angle turn. Never interpolate a free chord between two named stops.
+  function tangent(i,k){
+    const p=streetRail[i],left=streetRail[i-1],right=streetRail[i+1]
+    if(!left||!right)return (r[k]-l[k])/span
+    const a=(p[k]-left[k])/(p[0]-left[0]),b=(right[k]-p[k])/(right[0]-p[0])
+    return a*b<=0?0:2*a*b/(a+b)
+  }
+  const sample=k=>l[k]+(r[k]-l[k])*u*u*(3-2*u)+
+    span*u*(1-u)*((1-u)*tangent(j-1,k)-u*tangent(j,k))
+  const [a,e,w]=look||[sample(4),sample(5),25]
+  const n=viewer.basis(a,e)[2],d=30
+  return {name:'沿街看',projection:'perspective',a,e,d,w,h:sample(6)*w/25,
+    x:sample(1)-d*n[0],y:sample(2)-d*n[1],z:sample(3)-d*n[2]}
+}
+function showWalkPosition(){
+  const t=street.pos,nearest=Math.round(t/200)
+  walkRange.value=t
+  walkRange.style.setProperty('--way',t/10+'%')
+  walkRange.setAttribute('aria-valuetext',walkStops[nearest].textContent+'附近，'+Math.round(t/10)+'%')
+  walkStops.forEach((b,i)=>b.setAttribute('aria-current',String(i===nearest)))
+}
+function seekStreet(to,animate=true){
+  if(animate)clearMotion()
+  else cancelAnimationFrame(raf)
+  const from=street.pos,start=performance.now()
+  const ms=animate&&!reduced&&gpu?Math.min(1550,Math.abs(to-from)*2.5):0
+  function step(now){
+    const u=ms?limit((now-start)/ms,0,1):1
+    street.pos=Math.round(from+(to-from)*u*u*(3-2*u))
+    o=streetView(street.pos)
+    showWalkPosition()
+    if(!animate){request();return}
+    draw(u<1)
+    if(u<1)raf=requestAnimationFrame(step)
+  }
+  step(start)
+}
+function enterStreet(pos=0,look=null,shared=false){
+  cancel()
+  street={pos,back:shared?null:{o,loc,overhead,compare,previous,dragPan,locked,district:g.showDistrict}}
+  if(g)g.showDistrict=true
+  loc=0;overhead=compare=dragPan=locked=false;previous=null
+  o=streetView(pos,look)
+}
+function leaveStreet(){
+  clearMotion()
+  const back=street.back
+  street=null
+  if(back){
+    ;({o,loc,overhead,compare,previous,dragPan,locked}=back)
+    g.showDistrict=back.district
+  }else{loc=0;o={...scenes[0]};resetDrag()}
+}
+function toggleStreet(){
+  if(street)leaveStreet()
+  else enterStreet()
+  sync();draw()
+  ;(street?walkRange:el('street')).focus({preventScroll:true})
+}
+el('street').onclick=el('walkExit').onclick=toggleStreet
+walkRange.oninput=()=>seekStreet(+walkRange.value,false)
 // The bounded shots use independent short tracks. No diagonal flight through
 // buildings is inferred between photographs with unknown connecting positions.
 const route=scenes[9]?[7,2,4,8,3,9,5,6,0]:[7,2,4,8,3,5,6,0]
@@ -431,6 +525,7 @@ function tick(now){
   raf=requestAnimationFrame(tick)
 }
 function pause(){
+  if(street){clearMotion();draw();return}
   if(!tour)return
   clearMotion();tour=false;paused=true;sync();draw()
 }
@@ -445,6 +540,22 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
 el('stamp').onclick=()=>{pause();el('info').showModal()}
 addEventListener('keydown',e=>{
   if(document.querySelector('dialog[open]')||e.metaKey||e.ctrlKey||e.altKey)return
+  if(e.key.toLowerCase()==='j'||street&&e.key==='Escape'){
+    if(!e.repeat)toggleStreet()
+    return
+  }
+  if(street){
+    if(e.key.startsWith('Arrow')){
+      e.preventDefault()
+      const dir=e.key==='ArrowLeft'||e.key==='ArrowDown'?-1:1
+      seekStreet(limit(street.pos+dir*(e.shiftKey?50:5),0,1000),false)
+      return
+    }
+    if(e.key==='Home'||e.key==='End'){
+      e.preventDefault();seekStreet(e.key==='Home'?0:1000);return
+    }
+    if(e.code==='Space'||/^[prbl]$/i.test(e.key))return
+  }
   if(/^[0-9]$/.test(e.key))go(+e.key)
   else if(e.key.toLowerCase()==='m')bird()
   else if(e.key.toLowerCase()==='p')el('pan').click()
@@ -464,6 +575,7 @@ let resize
 addEventListener('resize',()=>{stop(resize);resize=setTimeout(()=>draw(),90)})
 function shareCode(){
   const a=Math.atan2(Math.sin(o.a),Math.cos(o.a))
+  if(street)return '#yh/j,'+[street.pos,mode,a,o.e,o.w].map(f=>+f.toFixed(5)).join(',')
   const vals=[loc,mode,...[o.x,o.y,o.z,a,o.e,o.w,o.h,o.d||0].map(f=>+f.toFixed(5)),+overhead,+compare,+markers]
   // Append interaction state only when it differs from the classic camera.
   const flags=(dragPan===!!o.d?1:0)|(locked?2:0)
@@ -473,6 +585,14 @@ function shareCode(){
 function readView(){
   if(!location.hash.startsWith('#yh/'))return false
   const raw=location.hash.slice(4).split(',')
+  if(raw[0]==='j'){
+    if(raw.length!==6||!raw.slice(1).every(s=>s.trim()&&Number.isFinite(+s)))return false
+    const [pos,t,a,e,w]=raw.slice(1).map(Number)
+    if(!Number.isInteger(pos)||pos<0||pos>1000||!Number.isInteger(t)||!themes[t]||
+      Math.abs(a)>3.142||e< -1.53||e>.89||w<7.5||w>78)return false
+    mode=t;enterStreet(pos,[a,e,w],true)
+    return true
+  }
   if(![9,13,14].includes(raw.length)||!raw.every(s=>s.trim()&&Number.isFinite(+s)))return false
   const [i,t,x,y,z,a,e,w,h,d=0,top=0,m=0,marks=1,flags=0]=raw.map(Number)
   if(!Number.isInteger(i)||!Number.isInteger(t)||!scenes[i]||!themes[t]||
@@ -487,6 +607,7 @@ function readView(){
   return true
 }
 addEventListener('hashchange',()=>{
+  if(street)leaveStreet()
   cancel();previous=null
   if(!readView()){mode=1;markers=true;go(0)}
   else{sync();draw()}
@@ -499,7 +620,7 @@ function popup(photo,v){
   el('download').hidden=!photo
   if(photo){
     el('photo').src=v;el('download').href=v
-    el('download').download='聿见_'+(overhead?'俯视':scenes[loc].name)+'_'+themes[mode].name+'.png'
+    el('download').download='聿初_'+(street?'沿街看':overhead?'俯视':scenes[loc].name)+'_'+themes[mode].name+'.png'
   }else el('linkbox').value=v
   el('export').showModal()
   if(!photo)el('linkbox').select()
@@ -526,7 +647,7 @@ el('save').onclick=()=>{
   popup(true,c.toDataURL('image/png'))
 }
 window.yh={
-  state:()=>({loc,mode,markers,dragPan,locked,district:g?.showDistrict!==false,tour,paused,top:overhead,compare,o:{...o},ready,frames,renderer:gpu?'WebGL2':'CPU',elapsed}),
+  state:()=>({loc,mode,markers,dragPan,locked,street:street?.pos??null,district:g?.showDistrict!==false,tour,paused,top:overhead,compare,o:{...o},ready,frames,renderer:gpu?'WebGL2':'CPU',elapsed}),
   go,shareCode
 }
 function useCPU(){

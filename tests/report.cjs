@@ -37,7 +37,7 @@ function renderReport(g,b,three,parity,layout,pairs) {
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>聿见 · 本地验收图册</title>
+<title>聿初 · 本地验收图册</title>
 <style>
 *{box-sizing:border-box}html{background:#f7f7f1;color:#1a3e48;font:15px/1.72 'Microsoft YaHei','PingFang SC',sans-serif;scroll-behavior:smooth}
 body{margin:0}a{color:#11677a;text-underline-offset:4px}header,main,footer{width:min(1170px,92vw);margin:auto}
@@ -83,7 +83,7 @@ footer{border-top:1px solid #cbd8d5;padding:22px 0 50px;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
-<header><strong>聿见</strong><nav><a href="#pairs">版本对照</a><a href="#gallery">渲染图</a><a href="#browser">浏览器</a><a href="#mesh">模型核对</a></nav></header>
+<header><strong>聿初</strong><nav><a href="#pairs">版本对照</a><a href="#gallery">渲染图</a><a href="#browser">浏览器</a><a href="#mesh">模型核对</a></nav></header>
 <main>
 <section id="pairs">
 <div class="title"><div><span class="kicker">本地验收图册　/　校园艺术示意</span><h1>汕头市聿怀初级中学</h1></div><a class="mainlink" href="../dist/index.html">打开三维校园 ↗</a></div>
@@ -95,7 +95,7 @@ footer{border-top:1px solid #cbd8d5;padding:22px 0 50px;overflow-wrap:anywhere}
 <input id="slider" type="range" min="0" max="100" value="50" aria-label="拖动比较两个版本">
 </div></div>
 <figcaption><span id="camera"></span><a id="open" href="#">并排原图 ↗</a></figcaption></figure>
-<p><a href="neighborhood/index.html">本轮校园与街坊六景</a>　<a href="../街区与楼位复核.md">2025、2026 年复核依据</a>　<a href="navigation/overview.jpg">自由平移与聚焦</a>　<a href="navigation/report.json">手势实测</a></p>
+<p><a href="neighborhood/index.html">本轮校园与街坊六景</a>　<a href="../街坊实景复核.md">2025、2026 年复核依据</a>　<a href="street/overview.jpg">沿街看六站</a>　<a href="navigation/overview.jpg">自由平移与聚焦</a>　<a href="navigation/report.json">手势实测</a></p>
 <p><a href="../comparisons/site/index.html#13">从较早版本查看 13 景与路口高位</a>　<a href="profiles.html">沿街与场地剖面</a>　<a href="../场地校核.md">校核依据</a></p>
 <p class="muted">另见 <a href="baseline/original-previews.jpg">初稿十景</a>、<a href="../comparisons/round1/cameras.json">第一轮机位</a>、<a href="../comparisons/round2/cameras.json">第二轮机位</a> 和 <a href="../取景依据.md">取景依据</a>。</p>
 </section>

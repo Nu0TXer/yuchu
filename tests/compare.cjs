@@ -33,7 +33,7 @@ async function compare(round,initial,revised) {
   save(path.join(out,'cameras.json'),details)
 }
 async function run(){
-  const base=process.argv[3]||path.join(root,'../聿见_聿怀初级中学建模工程/Yuhuai/yuhuai.glb')
+  const base=process.argv[3]||path.join(root,'inspection/baseline/initial.glb')
   const target=process.argv[4]
   const selection=process.argv[2]||'both'
   assert(['1','2','both'].includes(selection),'使用 node tests/compare.cjs [1|2|both] [原版GLB] [本轮GLB]')

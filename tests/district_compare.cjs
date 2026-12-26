@@ -5,12 +5,12 @@ const {inspect,digest}=require('./model.cjs')
 const {geometry,render,camera,views,map,r}=require('./frames.cjs')
 const {pathToFileURL}=require('node:url')
 
-const before='inspection/before-neighborhood/', out=path.join(root,'inspection/neighborhood')
+const before='inspection/before-streets/', out=path.join(root,'inspection/neighborhood')
 const read=file=>fs.readFileSync(path.join(root,file))
 const data=file=>fs.readFileSync(path.join(out,file))
 const textHash=name=>digest(read(name).toString('utf8').replace(/\r\n?/g,'\n'))
 const index=i=>String(i+1).padStart(2,'0')
-const baseline='2beb45f089d27bdb5fd135a527ae5ac727c6085b'
+const baseline='411396727ce6c3ac161023d083e746f71b5402d3'
 const gap=12, scale=1.5, mode=1
 const atlas=(id,year)=>[year+' 卫星影像','https://livingatlas.arcgis.com/wayback/#active='+id+'&mapCenter=116.7153%2C23.3933%2C19']
 const old=atlas(4756,2018), recent=atlas(12718,2025)
@@ -27,33 +27,33 @@ function perspective(eye,aim,w){
 // 两版都用当前全景相机。其他相机固定在同一坐标系，禁止按包围盒分别缩放。
 const shots=[
   ['全景',views[0],1600,1200,
-   '沿天山北路看向校门。春江路从左侧街角伸向后楼，街对面补入树带和辅路。',
-   '按两期卫星影像取街廓。树高、车辆与街坊立面为估算。',[old,recent]],
+   '校东由两列相似住宅改为高楼、低翼和庭院交错。沿春江路可见圆角楼、连排住宅与转角楼。',
+   '对读三期卫星影像和街面视角。各栋楼高为估算。',[old,recent]],
   ['全校俯视',map,1140,1740,
-   '正门朝下。沿中轴从前坪向上，可依次辨认环形教学楼、运动区和后排折角。',
+   '正门朝下。校东留出四组庭院，校后街墙在春江路对面断开，春江路西侧分户成排。',
    '旧示意图确定方位，卫星片核对外轮廓。屋顶投影与墙脚有偏移。',[plan,recent]],
-  ['正门街角',perspective([-39,31,70],[-6,5,33],82),1600,1000,
-   '从路口上方斜看门柱、双塔与街角。两处横道分跨天山北路与春江路。',
+  ['正门街角',perspective([-11,25,64],[-31,9,29],52),1600,1000,
+   '看路口圆角办公楼的蓝色竖向玻璃、浅色线脚、转角屋顶及前坪。',
    '参考高位画面重选机位。门前坡度按照片估算，沿用更名前门面。',[
      ['2024 路口高位照','https://media.nfnews.com/media-nfh/image/202407/10/ee3c8b7f3175433ba8445eff4e895696.jpeg'],
      ['2026 招生页配图，拍摄日未明','https://www.jjnz.com/zj/202607/12298.html']]],
-  ['后楼折角',ortho(-2,4,-69,.42,.73,67,40),1600,1000,
-   '食堂与综合楼靠篮球场的一段向前伸出。屋后隔着树带和横街，才是另一排楼。',
+  ['后楼折角',ortho(-13,5,-75,.29,.75,100,55),1600,1000,
+   '校后楼的折角和食堂保持原位。对街连续楼列拆成数段，春江路对面留出入口。',
    '两期卫星片核对折角。屋面沿用早期灰色，楼层和内部用途分界未核实。',[
      tile('2023 后排屋面',16453,227085,432123),tile('2025 同一位置',12718,227085,432123)]],
-  ['侧门廊棚',perspective([-34,20,-5],[-22,1.7,-16],39),1600,1000,
-   '春江路沿场地西侧通过。从街边穿过侧门和廊棚，便到教学楼与运动区之间的硬地。',
-   '侧门方位见新生图。树冠下的门扇、棚下净高和路缘坡度按通行空间估算。',[
+  ['侧门廊棚',perspective([10,35,8],[-36,6,-17],78),1600,1000,
+   '从侧门廊棚上方向西看，住宅分成四排，分户屋顶有灰蓝遮棚与红瓦色块。',
+   '侧门方位按新生图。老楼层数、分户界线、晾台及遮棚为推断。',[
      plan,tile('2018 沿街棚顶',4756,227086,432122),tile('2025 沿街棚顶',12718,227086,432122)]],
-  ['东侧街坊',perspective([-18,42,11],[22,8,-25],86),1600,1000,
-   '沿跑道东缘看向相邻住宅，比较校界、窄路和楼间树带的位置。',
-   '按屋顶分布概括临校建筑。窗格、层高与楼间小路均为示意。',[old,recent]]
+  ['东侧街坊',perspective([-8,51,42],[40,12,-20],109),1600,1000,
+   '住宅前两座高楼按约 14 层、后两座约 18 层建模。低翼之间留出成片树冠与内院。',
+   '影像支持高低次序，不能逐栋确认层数或户型。',[old,recent]]
 ].map(([name,view,width,height,note,limits,sources])=>({view:{...view,name},width,height,note,limits,sources}))
 
 const viewsSha256=textHash('views.json'), rendererSha256=textHash('src/renderer.js')
 function shared(){
   const archive=textHash(before+'views.json')
-  assert.equal(archive,'d45c67803d7f9b46da47fcefec385c37f738d9b2d7169a08b5ba254bedad8416')
+  assert.equal(archive,'f9c8b4001711b20b3247a2a2088f2f72a87e100781e740985c23a35a58ac1486')
   return {baseline,order:['上一版','本轮精修'],archivedViewsSha256:archive,viewsSha256,rendererSha256,textLineEndings:'LF',supersampling:scale,gapPx:gap}
 }
 function describe(i){
@@ -63,7 +63,7 @@ function describe(i){
 }
 function models(current){
   const left=read(before+'yuhuai.glb'),right=current||read('yuhuai.glb')
-  assert.equal(digest(left),'8aa93b135636ebed118193cb0ae68059651aace095ac2a27fd8d60ef80167dd8')
+  assert.equal(digest(left),'1d0ac14e63990ec74dead18384f015d10d549b820a9e919465286ff664cc2514')
   assert.notEqual(digest(left),digest(right),'请先生成含街坊的新版 GLB。')
   return {left,right}
 }
@@ -115,7 +115,7 @@ async function overview(record){
     tiles.push({input,left,top})
   }
   caption(pad,pad,lead,[
-    [4,57,48,'聿见   /   校园与街坊',ink,700],
+    [4,57,48,'聿初   /   校园与街坊',ink,700],
     [5,111,28,'汕头市聿怀初级中学     ·     天山北路 18 号',muted],
     [5,166,23,'同一机位、光照与采样。两幅均为模型渲染，楼高与地面起伏为估算。',muted]])
   let top=pad+lead
@@ -147,7 +147,7 @@ function page(record,previews){
 <meta name="theme-color" content="#f6f8f4">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="data:,">
-<title>聿见 · 校园与街坊对照</title>
+<title>聿初 · 校园与街坊对照</title>
 <style>
 *{box-sizing:border-box}
 :root{--ink:#123d48;--sea:#135764;--sub:#48656a;--rule:#cfdeda;--rust:#a24825;--mist:#e6eeeb;--serif:'Songti SC',STSong,SimSun,serif;--height:clamp(368px,calc(100svh - 306px),932px)}
@@ -232,7 +232,7 @@ footer{color:var(--sub);font-size:13px;padding:13px 0 19px;border-top:1px solid 
 </head>
 <body>
 <header>
- <div><strong>聿见</strong><h1>校园与街坊对照</h1></div>
+ <div><strong>聿初</strong><h1>校园与街坊对照</h1></div>
  <div class="resource"><a href="overview.jpg" target="_blank" rel="noopener">总览图 ↗</a><a href="cameras.json" target="_blank" rel="noopener">机位<span>记录</span> ↗</a></div>
 </header>
 <main>

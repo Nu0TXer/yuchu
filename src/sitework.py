@@ -141,7 +141,7 @@ def crossing():
     # Break the lane lines at the crossings and through the mouth of the T.
     for z in [43.925, 45.85, 47.775, 54.225, 56.15, 58.075]:
         x0 = -15.76
-        for j in range(17):
+        for j in range(19):
             if z < 50 and -7.2 < x0 + 4 * j < 5.4:
                 continue
             strip(x0 + j * 4, x0 + 1.82 + j * 4, z - 0.04, z + 0.04, 0.018, EDGE)
@@ -149,10 +149,10 @@ def crossing():
             x = -51.88 + j * 4
             if x < -33.8 or z > 47:
                 mat(x, 0.018, z, 1.86, 0.078, EDGE)
-    for a, c in [(-54, -20.39), (-15.94, 51)]:
+    for a, c in [(-54, -20.39), (-15.94, 58)]:
         for z in [49.5, 52.5, 59.81]:
             mat((a + c) / 2, 0.017, z, c - a, 0.075, EDGE)
-    for a, c in [(-54, -33.8), (-21.98, -20.3), (-15.9, -5.6), (5.6, 51)]:
+    for a, c in [(-54, -33.8), (-21.98, -20.3), (-15.9, -5.6), (5.6, 58)]:
         strip(a, c, 42.16, 42.235, 0.017, EDGE)
     for x, z in [(-15.75, 45.85), (-20.62, 56.15)]:
         mat(x, 0.017, z, 0.176, 7.45, EDGE)
@@ -209,7 +209,7 @@ def sidewalks():
         xlist = [end, -20.15, -19.65, -16.75, -16.25]
         if side == 1:
             xlist += [-6.2, -5.4, 5.4, 6.2]
-        xlist += [51]
+        xlist += [58]
 
         def edge(x):
             return ROAD if (-19.65 <= x <= -16.75 or side == 1 and -5.4 <= x <= 5.4) else WALK
@@ -250,7 +250,7 @@ def sidewalks():
         for x in [-19.44, -18.81, -17.59, -16.96]:
             post(x, z - side * 0.11, 0.042, 0.481, I, 0.009, 7)
             post(x, z - side * 0.11, 0.046, 0.397, "#bb674a", 0.321, 7)
-    for a, c in [(-22.36, -5.4), (5.4, 50.9)]:
+    for a, c in [(-22.36, -5.4), (5.4, 57.9)]:
         mat((a + c) / 2, 0.101, 39.01, c - a, 0.275, "#e1b35c")
         for j in range(int((c - a) / 0.5)):
             mat(a + 0.25 + j * 0.5, 0.099, 38.13, 0.018, 4.22, "#b38778")
@@ -284,7 +284,7 @@ def sidewalks():
 
 def median():
     m.group("Stone - Median")
-    for a, c in [(-54, -19.84), (-16.56, 51)]:
+    for a, c in [(-54, -19.84), (-16.56, 58)]:
         for side in (-1, 1):
             z = 51 + side * 1.31
             q(
@@ -306,8 +306,11 @@ def median():
             q((x, ROAD, 49.69), (x, ROAD, 52.31), (x, 0.212, 52.12), (x, 0.212, 49.88), CURB)
         strip(a, c, 50, 52, 0.212, "#77985b")
         with part("Foliage - Median hedges"):
+            original = None
             for j in range(int((c - a) / 0.83)):
                 x = a + 0.43 + j * 0.83
+                if x > 51 and original is None:
+                    original = random.getstate()
                 h = R(0.15, 0.24) if abs(x) < 6 else R(0.27, 0.4)
                 for s in [-1, 1]:
                     blob(
@@ -322,6 +325,9 @@ def median():
                         0.141,
                         0.69,
                     )
+            if original is not None:
+                # Keep the campus planting seed independent of the extra eastern median.
+                random.setstate(original)
     for x in [-19.38, -18.8, -17.6, -17.02]:
         for z in [49.9, 52.1]:
             post(x, z, 0.055, 0.494, "#5d665f", 0.006, 7)
@@ -330,21 +336,21 @@ def median():
 
 def civil():
     m.group("Stone - Street island")
-    slab(-1.5, -12.5, 106, 164, 3.45, 0, 0.39, "#517a80")
-    slab(-1.5, -12.5, 107, 165, 3.86, 0.39, 1.365, "#b8c6b9", "#95adae")
-    slab(-1.5, -12.5, 107, 165, 3.86, 1.365, Y - 0.04, "#a0ba76", "#e9d9b7")
+    slab(2, -12.5, 113, 164, 3.45, 0, 0.39, "#517a80")
+    slab(2, -12.5, 114, 165, 3.86, 0.39, 1.365, "#b8c6b9", "#95adae")
+    slab(2, -12.5, 114, 165, 3.86, 1.365, Y - 0.04, "#a0ba76", "#e9d9b7")
     with m.at(y=Y):
         m.group("Stone - Asphalt")
         # Shared elevations at the T, west lane and cross street behind the school.
         strip(-31.6, -25.56, -80, 42, ROAD, LANE)
-        apron(-54, 51, 42, 60, ROAD, ROAD, LANE)
+        apron(-54, 58, 42, 60, ROAD, ROAD, LANE)
         strip(-54, -31.6, -55, -49, ROAD, LANE)
-        strip(-54, 51, -86, -80, ROAD, LANE)
+        strip(-54, 58, -86, -80, ROAD, LANE)
         for z, a, c in [
-            (-86, -54, 51),
+            (-86, -54, 58),
             (42, -54, -31.6),
-            (42, -22.36, 51),
-            (60, -54, 51),
+            (42, -22.36, 58),
+            (60, -54, 58),
         ]:
             wall((a + c) / 2, -0.017, z, c - a, 0.046, LANE)
         pavement()

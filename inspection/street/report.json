@@ -1,0 +1,300 @@
+{
+  "htmlSha256": "6f20593a74b273811f26225249eaa9e4c3013a00659ebec90062a04dcc62c59b",
+  "profiles": [
+    {
+      "id": "desktop",
+      "width": 1366,
+      "height": 768,
+      "touch": false,
+      "renderer": "WebGL2",
+      "stations": [
+        {
+          "title": "东街坊",
+          "file": "desktop-0.jpg",
+          "eye": [
+            50,
+            13.900000000000002,
+            63
+          ],
+          "sha256": "84ea97869f6f0f1359e6d34eb1a443793aecebc5c37a9b4fa82f4cc950b8acbd"
+        },
+        {
+          "title": "正门",
+          "file": "desktop-1.jpg",
+          "eye": [
+            0,
+            7.5,
+            59
+          ],
+          "sha256": "4b3657d98deedc7d3c65599b5238f21649d781f796175b88a5a0c72f6b7e809c"
+        },
+        {
+          "title": "春江大厦",
+          "file": "desktop-2.jpg",
+          "eye": [
+            -21,
+            11.5,
+            51
+          ],
+          "sha256": "ca5f9859b4e376232fcb2deec62ded24d43829705a942b22cbc22f250ae3a4ff"
+        },
+        {
+          "title": "侧门",
+          "file": "desktop-3.jpg",
+          "eye": [
+            -28.6,
+            11,
+            3
+          ],
+          "sha256": "b334849e6282299024208fe2323cff4b18cc2a519b711f669ab19a828c3db4ec"
+        },
+        {
+          "title": "西街坊",
+          "file": "desktop-4.jpg",
+          "eye": [
+            -28.6,
+            11.7,
+            -49.00000000000001
+          ],
+          "sha256": "96b1b9adb56845715b6748d52d66bcce91bc0dd7ea9428ae94089e26f262d5c2"
+        },
+        {
+          "title": "后街",
+          "file": "desktop-5.jpg",
+          "eye": [
+            -25.4,
+            13,
+            -83
+          ],
+          "sha256": "0bf683d0b38d468aee96d215e7104316bd1cc2a6db4503f8e98f5c29171a473a"
+        }
+      ],
+      "dragTick": 427,
+      "share": "#yh/j,427,1,-0.96104,0.21351,25"
+    },
+    {
+      "id": "portrait",
+      "width": 390,
+      "height": 844,
+      "touch": true,
+      "renderer": "WebGL2",
+      "stations": [
+        {
+          "title": "东街坊",
+          "file": "portrait-0.jpg",
+          "eye": [
+            50,
+            13.900000000000002,
+            63
+          ],
+          "sha256": "ecaa4fea1c257f4bc64dae170d22f899e74dd36e075ad5788a4df38e49c5946a"
+        },
+        {
+          "title": "正门",
+          "file": "portrait-1.jpg",
+          "eye": [
+            0,
+            7.5,
+            59
+          ],
+          "sha256": "5ee5f12cfd6388b3b02121303d7249a21cec17c7cb074d65a37ce0a66c0fc942"
+        },
+        {
+          "title": "春江大厦",
+          "file": "portrait-2.jpg",
+          "eye": [
+            -21,
+            11.5,
+            51
+          ],
+          "sha256": "00c1df80b7fd590eabc6ba20ebb9148cc80b85c01b4a18b81aef156818428fb5"
+        },
+        {
+          "title": "侧门",
+          "file": "portrait-3.jpg",
+          "eye": [
+            -28.6,
+            11,
+            3
+          ],
+          "sha256": "97b64ab90ccb01d2f4cf61ed071eb35636cdd5cbd4591e19bb592940d4e4eddc"
+        },
+        {
+          "title": "西街坊",
+          "file": "portrait-4.jpg",
+          "eye": [
+            -28.6,
+            11.7,
+            -49.00000000000001
+          ],
+          "sha256": "b5cd1f1a5c1846595595e4b3bc082d30a75348266591a89f76cab47b1e9507ae"
+        },
+        {
+          "title": "后街",
+          "file": "portrait-5.jpg",
+          "eye": [
+            -25.4,
+            13,
+            -83
+          ],
+          "sha256": "cf689db7c1b83c8f63ecb13d0f8ae39290fadaecf805d45ae62532a1223b5090"
+        }
+      ],
+      "dragTick": 426,
+      "share": "#yh/j,426,1,0.21168,0.22758,25"
+    },
+    {
+      "id": "landscape",
+      "width": 844,
+      "height": 390,
+      "touch": true,
+      "renderer": "WebGL2",
+      "stations": [
+        {
+          "title": "东街坊",
+          "file": "landscape-0.jpg",
+          "eye": [
+            50,
+            13.900000000000002,
+            63
+          ],
+          "sha256": "a51e4d30acbc5345c3654e1c178f10055076435390d052b4a5be41781bb63323"
+        },
+        {
+          "title": "正门",
+          "file": "landscape-1.jpg",
+          "eye": [
+            0,
+            7.5,
+            59
+          ],
+          "sha256": "3abeb7cc435a8e0b8f762133826fd72615078a71b674af556d38149be42a790d"
+        },
+        {
+          "title": "春江大厦",
+          "file": "landscape-2.jpg",
+          "eye": [
+            -21,
+            11.5,
+            51
+          ],
+          "sha256": "36d748b5caa3a8bc18e4a720ca7272458080dc396916b29209845ccac6ddfe13"
+        },
+        {
+          "title": "侧门",
+          "file": "landscape-3.jpg",
+          "eye": [
+            -28.6,
+            11,
+            3
+          ],
+          "sha256": "bdf77d680eed30740a7f1f9ace8f2ca489b3acd3cfa833d65d881926699a58d7"
+        },
+        {
+          "title": "西街坊",
+          "file": "landscape-4.jpg",
+          "eye": [
+            -28.6,
+            11.7,
+            -49.00000000000001
+          ],
+          "sha256": "a288878c9e476993b54d6e279e008d3621ca808cc7a545e724ab1cfdbaf03bd1"
+        },
+        {
+          "title": "后街",
+          "file": "landscape-5.jpg",
+          "eye": [
+            -25.4,
+            13,
+            -83
+          ],
+          "sha256": "ecd49b56bd4bad2c59433d8a0c2b43c6fbd974f83b2168ac29943d2187b2e631"
+        }
+      ],
+      "dragTick": 427,
+      "share": "#yh/j,427,1,-0.33464,0.13186,25"
+    },
+    {
+      "id": "software",
+      "width": 960,
+      "height": 720,
+      "touch": false,
+      "renderer": "CPU",
+      "stations": [
+        {
+          "title": "东街坊",
+          "file": "software-0.jpg",
+          "eye": [
+            50,
+            13.900000000000002,
+            63
+          ],
+          "sha256": "ceb79102b5243cc6bf0c2a2fac589336ba2232a65617674d8fbbbe0b7157f1be"
+        },
+        {
+          "title": "正门",
+          "file": "software-1.jpg",
+          "eye": [
+            0,
+            7.5,
+            59
+          ],
+          "sha256": "eed2a1ac4e80764276a6576266cd86dd3d39ea01ae3f7c6100398f3f9dc98f84"
+        },
+        {
+          "title": "春江大厦",
+          "file": "software-2.jpg",
+          "eye": [
+            -21,
+            11.5,
+            51
+          ],
+          "sha256": "6dc3c4a1a682dd099cbdee4c29a0acc798f690b6651292dfc1e78b2896a18346"
+        },
+        {
+          "title": "侧门",
+          "file": "software-3.jpg",
+          "eye": [
+            -28.6,
+            11,
+            3
+          ],
+          "sha256": "9f4f12ea8099679a8a8b30262e58f59cdd2a02d5ebbe7f8c29cf2e07bcc69aa0"
+        },
+        {
+          "title": "西街坊",
+          "file": "software-4.jpg",
+          "eye": [
+            -28.6,
+            11.7,
+            -49.00000000000001
+          ],
+          "sha256": "aea6f7b6ccecb3fc768b6e81a6b4d35888a5c79352d6bfcf77847c1d8d2df4f9"
+        },
+        {
+          "title": "后街",
+          "file": "software-5.jpg",
+          "eye": [
+            -25.4,
+            13,
+            -83
+          ],
+          "sha256": "3abc3175148239fe1ceab3dc1bd1c60e27e7a6ee49109135fedffc2013638e26"
+        }
+      ],
+      "dragTick": 427,
+      "share": "#yh/j,427,1,-0.47384,0.20314,25"
+    }
+  ],
+  "errors": [],
+  "browser": "159.0.8154.113",
+  "clearance": {
+    "ticks": 1001,
+    "maxStep": 0.3677709806993016,
+    "near": 0.05,
+    "minBoxDistance": 1.0471925309330385,
+    "index": 136,
+    "group": "District - Stone borders"
+  },
+  "passed": true
+}

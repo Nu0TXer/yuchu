@@ -1,13 +1,15 @@
-# 聿见 · 汕头市聿怀初级中学
+# 聿初 · 汕头市聿怀初级中学
 
-**[在线漫游](https://nu0txer.github.io/yuchu/)**　·　[从校门口看双塔](https://nu0txer.github.io/yuchu/#yh/7,1,0,7.786,36,0,-0.14643,26.12,19.59,36.5,0,0,0)　·　[春江路口高位](https://nu0txer.github.io/yuchu/#yh/0,1,-4.24419,1.67,41.56214,-0.91856,0.38795,86.28025,48.57259,58.20232,0,0,0)　·　[私有工程](https://github.com/Nu0TXer/yuchu)
+**[在线漫游](https://nu0txer.github.io/yuchu/)**　·　[沿街看](https://nu0txer.github.io/yuchu/#yh/j,0,1,0.43,-0.066,25)　·　[从校门口看双塔](https://nu0txer.github.io/yuchu/#yh/7,1,0,7.786,36,0,-0.14643,26.12,19.59,36.5,0,0,0)　·　[春江路口高位](https://nu0txer.github.io/yuchu/#yh/0,1,-4.24419,1.67,41.56214,-0.91856,0.38795,86.28025,48.57259,58.20232,0,0,0)　·　[私有工程](https://github.com/Nu0TXer/yuchu)
 
 从 GitHub 的 **Code → Download ZIP** 下载并解压，双击 `dist/index.html`。也可单独下载 [index.html](dist/index.html) 原文件。GitHub 文件预览中无法直接操作三维场景。
 
 ![自然透视全景，前方是天山北路与正门，后方是运动场和综合楼](inspection/readme/overview.jpg)
 
 <details>
-<summary>展开查看正交俯视图（在网页中按 M 切换）</summary>
+<summary>展开查看沿街视角和正交俯视图</summary>
+
+![沿街看，在春江路口回望圆角楼和西侧街坊](inspection/street/desktop-2.jpg)
 
 ![正交俯视图，正门朝下，春江路在左，可对照教学楼、球场和周边街坊的位置](inspection/readme/plan.jpg)
 
@@ -17,6 +19,7 @@
 
 | 想看什么 | 打开文件 |
 | --- | --- |
+| 从天山北路看到后街 | [六站实测截图](inspection/street/overview.jpg) · [新街坊位置与楼高依据](街坊实景复核.md) |
 | 查看本轮校园与街坊 | [六组同机位对照](inspection/neighborhood/index.html) · [总览](inspection/neighborhood/overview.jpg) · [楼位及依据](街区与楼位复核.md) |
 | 核对近年影像 | [2025、2026 年实拍](校园实拍复核2025-2026.md) · [双向行车与高位镜头](街景与航拍复核2025-2026.md) |
 | 对照更早的场地版本 | [13 个同机位滑动对比](comparisons/site/index.html) · [路口高位](comparisons/site/index.html#13) · [路线剖面](inspection/profiles.html) |
@@ -29,6 +32,8 @@
 | 查实测数据、版本及限制 | [验收记录](验收记录.md) · [浏览器报告](inspection/browser/report.json) · [几何记录](inspection/geometry.json) |
 
 ## 漫游
+
+点右侧路线图标或按 **J** 进入**沿街看**。拖动滑杆沿路移动，点站名跳到该处，拖动画面转头。可以把途中的视角直接分享给朋友。按 **Esc** 或点退出，回到进入前的取景。
 
 默认打开**自然透视全景**。按 **M** 切换到**正交俯视**，便于核对楼位与街道。再按 **M** 返回刚刚的视角，按 **0** 恢复初始全景。旧分享码仍按当时保存的投影和机位打开。
 
@@ -46,7 +51,7 @@
 
 - [Blender 文件](yuhuai.blend)可直接编辑。时间轴第 1、25、49、73、97、121、145、169、193、217 帧分别对应 0 至 9。使用小键盘 0 看相机，F12 渲染当前景。默认 1600 × 1000、48 采样。交付图另以 2048 像素宽、32 采样与降噪输出，机位 7 使用 4 比 3。街景仅对相机隐藏人工底座切边，并由世界材质补地平线以下的铺地。街道和建筑保留。网页坐标转至 Blender 为 `(x, -z, y)`。
 - 工程按校门与楼梯、窗面、雕塑与前廊、环楼、场地与后楼、环境及周边街区分组，可在大纲中单独选择。`Window` 和 `Lamp` 名称标识区分窗灯和灯具。**如需手工修改，请另存副本**。重跑 [blender_scene.py](src/blender_scene.py)会从 GLB 重新生成同名工程，手工修改不会自动反写网页。
-- GLB 有 70 组具名网格、6 种材质、257,372 个三角面。每组为独立三角形列表、无索引、无外部贴图或节点变换，位置 Float32，颜色为线性归一化 RGBA8 `COLOR_0`。实体字由简体字形轮廓三角化，交付不含字体文件。任意 Blender 默认导出可能带索引、变换或纹理，替换前须通过模型检查。
+- GLB 有 74 组具名网格、6 种材质、276,742 个三角面。每组为独立三角形列表、无索引、无外部贴图或节点变换，位置 Float32，颜色为线性归一化 RGBA8 `COLOR_0`。实体字由简体字形轮廓三角化，交付不含字体文件。任意 Blender 默认导出可能带索引、变换或纹理，替换前须通过模型检查。
 - [WebGL2](src/webgl.js)合批绘制，在低倍率的全景或正交视图中拖动时略去小于像素的末端细节。小屏的静止像素比上限为 2.1，阴影图 1280，拖动降低分辨率。无 WebGL2 时回退[软件光栅器](src/renderer.js)，可在网址末尾加 `?cpu` 检查。离线成图由软件光栅器输出，和 Cycles 的光照、反射不同。
 
 ## 在当前电脑复现
@@ -87,6 +92,7 @@ node tests/render.cjs
 node tests/compare.cjs both inspection/baseline/initial.glb
 node tests/site_compare.cjs
 node tests/site_compare.cjs --check
+node tests/district_geometry.cjs
 node tests/district_compare.cjs
 node tests/district_compare.cjs --check
 node tests/site_grade.cjs
@@ -99,18 +105,20 @@ node tests/browser.cjs
 node tests/orbit.cjs
 node tests/clearance.cjs
 node tests/navigation.cjs
+node tests/street.cjs
 node tests/report.cjs
+node tests/identity.cjs
 python src/package_release.py
 ```
 
-- `--mass` 保留第一轮体块，`inspection/baseline/initial.glb` 是随包保存的未修改初稿，可独立重做早期对照。场地复核读取 `inspection/before-site/`，街区对照另从 `inspection/before-neighborhood/` 读取街区扩建前的基线版本（`2beb45f`）。`tests/baseline.cjs` 只在需重新拍摄原版网页时使用，需另备原附件工程路径。
+- `--mass` 保留第一轮体块，`inspection/baseline/initial.glb` 是随包保存的未修改初稿，可独立重做早期对照。场地复核读取 `inspection/before-site/`，街区对照从 `inspection/before-streets/` 读取上版（`4113967`）。`inspection/before-neighborhood/` 留存街区扩建前的版本（`2beb45f`）。`tests/baseline.cjs` 只在需重新拍摄原版网页时使用，需另备原附件工程路径。
 - 可省去字体参数自动搜寻。脚本逐个测试本地候选字体和 TTC 字库，检查校名、题字、校训等所需字符。本机选用 `simkai.ttf` 的索引 0。换字库会改变轮廓和三角面数。先用 `node tests/model.cjs yuhuai.glb` 检查，再核验“聿、怀、毅”等字形、缺面和字距。仅在确认改动符合预期后同步 [expected.json](tests/expected.json)，保留回归断言。
 - 书球默认 `--globe-z 20.1`，允许 19.45 至 21.25。可用 `python src/model.py --globe-z 19.8 -o ../试排书球.glb` 另存试排版本。若定稿位置改变，需一起核对地标、相机、导览和 [补充机位](tests/details.cjs)。
 - `tests/clearance.cjs` 读取实际导览轨迹，`tests/report.cjs` 核对网页、GLB 和预览摘要后生成图册。完整浏览器回归会实际播放约一分钟。若某条命令报错，应先查阅该次输出，避免把旧验证数据当作新结果。
 
 ### 在另一台电脑
 
-先解压 `聿见_完整工程.zip`，进入含本文件的 `Yuhuai` 目录。使用 Python 3.12、Node.js 22.12 以上、pnpm 与 Blender 4.3.2。下面是替代当前机器初始化步骤的安装命令，首次下载依赖需要网络。安装好 Blender 并将其加入当前终端的 PATH 后执行。
+先解压 `聿初_完整工程.zip`，进入含本文件的 `Yuhuai` 目录。使用 Python 3.12、Node.js 22.12 以上、pnpm 与 Blender 4.3.2。下面是替代当前机器初始化步骤的安装命令，首次下载依赖需要网络。安装好 Blender 并将其加入当前终端的 PATH 后执行。
 
 ```powershell
 python -m venv .venv
@@ -126,14 +134,14 @@ $blender = (Get-Command blender.exe).Source
 
 ## 离线包与 GitHub Pages
 
-在根目录运行 `python src/package_release.py`，会核对来源摘要、成图、文档链接和压缩包回读结果，再把以下文件写入工程同级的 `交付/自然透视版` 目录。同名输出会更新。
+在根目录运行 `python src/package_release.py`，会核对来源摘要、成图、文档链接和压缩包回读结果，再把以下文件写入工程同级的 `交付/街坊实景版` 目录。同名输出会更新。
 
 | 文件 | 内容 |
 | --- | --- |
-| `聿见_2019校园_离线版.html` | 与 `dist/index.html` 逐字节一致 |
+| `聿初_2019校园_离线版.html` | 与 `dist/index.html` 逐字节一致 |
 | `yuhuai-pages.zip` | 根目录只有 `index.html` |
-| `聿见_高清图集.zip` | `renders` 与 `previews` 两目录，解压后开 `renders/index.html` |
-| `聿见_完整工程.zip` | 一层 `Yuhuai`，含源代码、模型、图集、四轮对照、剖面、来源笔记、检查记录、工作流与发布目录 |
+| `聿初_高清图集.zip` | `renders` 与 `previews` 两目录，解压后开 `renders/index.html` |
+| `聿初_完整工程.zip` | 一层 `Yuhuai`，含源代码、模型、图集、历次对照、剖面、来源笔记、检查记录、工作流与发布目录 |
 | `SHA256SUMS.txt` | 上述四个文件的 SHA-256 |
 
 用以下命令预览发布子路径。服务仅监听本机，按 Ctrl+C 停止。

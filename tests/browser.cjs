@@ -75,8 +75,9 @@ async function open(p,url) {
   await p.goto(url)
   const s=await ready(p)
   const ms=Date.now()-start
-  assert.equal(await p.locator('h1').first().textContent(),'聿见')
-  assert((await p.title()).includes('汕头市聿怀初级中学'))
+  assert.equal(await p.locator('.mark h1').textContent(),'聿初')
+  assert.equal(await p.locator('.mark svg').count(),0)
+  assert.equal(await p.title(),'聿初 · 汕头市聿怀初级中学')
   assert.equal(await p.locator('#locs button').count(),views.length)
   assert.equal(await p.locator('dialog[open]').count(),0)
   return {ms,s}
@@ -232,6 +233,7 @@ async function downloadTest(p,log){
   const download=p.waitForEvent('download')
   await p.click('#download')
   const d=await download
+  assert(d.suggestedFilename().startsWith('聿初_'))
   assert(d.suggestedFilename().endsWith('.png'))
   assert.equal(digest(fs.readFileSync(await d.path())),digest(png))
   const s=await state(p)

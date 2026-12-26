@@ -59,7 +59,22 @@ async function test(){
     assert(initial.dragPan&&initial.district&&initial.loc===0)
     assert(initial.locked&&initial.o.projection==='perspective'&&initial.o.d>0)
     for(const k of ['x','y','z','w','h','d','a','e'])assert.equal(initial.o[k],overview[k])
+    assert.equal(await tab.title(),'聿初 · 汕头市聿怀初级中学')
     await shot('start.jpg')
+    await tab.click('#street')
+    await tab.waitForFunction(()=>yh.state().street===0)
+    report.streetStops=[]
+    for(let i=0;i<6;i++){
+      const stop=tab.locator('#walkStops button').nth(i)
+      await stop.click()
+      await tab.waitForFunction(n=>yh.state().street===n,200*i)
+      const code=await tab.evaluate(()=>yh.shareCode())
+      assert(code.startsWith('#yh/j,'+200*i+','))
+      report.streetStops.push({name:await stop.innerText(),code})
+      if(i===2)await shot('chunjiang.jpg')
+    }
+    await tab.keyboard.press('Escape')
+    assert.deepEqual((await state()).o,initial.o)
     await tab.click('#marks')
     await shake()
     const moved=await state()
@@ -104,6 +119,11 @@ async function test(){
     assert.equal(await tab.evaluate(()=>yh.shareCode()),hash)
     report.link=address+hash
     await shot('restored.jpg')
+    const streetCode=report.streetStops[2].code
+    await tab.goto(address+streetCode)
+    await tab.waitForFunction(()=>yh.state().street===400)
+    assert.equal(await tab.evaluate(()=>yh.shareCode()),streetCode)
+    report.streetLink=address+streetCode
     assert.deepEqual(report.errors,[])
     report.completed=new Date().toISOString()
     report.passed=true

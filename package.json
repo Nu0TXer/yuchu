@@ -5,7 +5,7 @@
   "engines": {
     "node": ">=22.12"
   },
-  "description": "Local regression tests for 聿见",
+  "description": "Local regression tests for 聿初",
   "scripts": {
     "render": "node tests/render.cjs",
     "parity": "node tests/parity.cjs",

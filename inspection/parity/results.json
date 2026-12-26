@@ -1,19 +1,19 @@
 {
   "browser": "159.0.8154.113",
-  "meshSha256": "1d0ac14e63990ec74dead18384f015d10d549b820a9e919465286ff664cc2514",
+  "meshSha256": "2330cd128add282c726218b16340e20df05b81b09cc1c62f04d5ce970b0b70d9",
   "shots": [
     {
       "i": 0,
       "mode": 1,
       "name": "全景",
-      "delta": 1.91,
+      "delta": 1.96,
       "outlierPercent": 0
     },
     {
       "i": 1,
       "mode": 1,
       "name": "正门",
-      "delta": 4.71,
+      "delta": 4.73,
       "outlierPercent": 0.06
     },
     {
@@ -27,7 +27,7 @@
       "i": 3,
       "mode": 1,
       "name": "环形教学楼",
-      "delta": 3.02,
+      "delta": 2.99,
       "outlierPercent": 0.01
     },
     {
@@ -35,20 +35,20 @@
       "mode": 1,
       "name": "地球仪",
       "delta": 3.38,
-      "outlierPercent": 0.01
+      "outlierPercent": 0.02
     },
     {
       "i": 5,
       "mode": 1,
       "name": "运动场",
-      "delta": 3.86,
+      "delta": 3.83,
       "outlierPercent": 0
     },
     {
       "i": 6,
       "mode": 1,
       "name": "食堂与综合楼",
-      "delta": 3.2,
+      "delta": 3.24,
       "outlierPercent": 0.01
     },
     {
@@ -76,7 +76,7 @@
       "i": 0,
       "mode": 0,
       "name": "全景",
-      "delta": 1.71,
+      "delta": 1.76,
       "outlierPercent": 0
     },
     {
@@ -90,7 +90,7 @@
       "i": 2,
       "mode": 3,
       "name": "玻璃双塔",
-      "delta": 2.55,
+      "delta": 2.6,
       "outlierPercent": 0.01
     },
     {

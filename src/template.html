@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#e6eff1">
 <meta name="description" content="从天山北路的旧校门，一路望向蓝白双塔和椭圆天井。聿怀初级中学三维校园艺术示意。">
 <link rel="icon" href="data:,">
-<title>聿见 · 汕头市聿怀初级中学</title>
+<title>聿初 · 汕头市聿怀初级中学</title>
 <style>
 :root{--ink:#113e54;--muted:#3a5c68;--deep:#124d63;--hot:#be5929;--card:rgba(255,255,250,.94);--tint:#e2eff1;--edge:#ffffffbf;--shade:0 5px 20px #103c5514,0 1px 3px #103c5518;--serif:STSong,'Songti SC','Noto Serif CJK SC',SimSun,serif;--safeB:max(12px,env(safe-area-inset-bottom));--safeT:max(15px,env(safe-area-inset-top));--left:max(3vw,env(safe-area-inset-left));--right:max(3vw,env(safe-area-inset-right))}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -19,17 +19,17 @@ svg{display:block;flex:none;fill:none;stroke:currentColor;width:19px;height:19px
 canvas#land{position:fixed;inset:0;width:100%;height:100%;cursor:grab;touch-action:none;outline:none}
 canvas#land:active{cursor:grabbing}
 body.rotating canvas#land{cursor:ew-resize}
-.close .mark,.close #hint,.close #stamp{background:var(--card);border-radius:10px;box-shadow:0 0 0 5px var(--card)}
+.close #hint,.close #stamp{background:var(--card);border-radius:10px;box-shadow:0 0 0 5px var(--card)}
 #pivot{position:fixed;pointer-events:none;transform:translate(-50%,-50%);width:18px;height:18px;box-shadow:0 0 0 1px #2057706b,0 1px 6px #082e5559,inset 0 0 0 1px #2057706b;border:2px solid #fff;border-radius:50%;opacity:0;transition:opacity .15s}
 #pivot:before{content:'';position:absolute;inset:4px;background:var(--hot);border:1px solid white;border-radius:100%}
 #pivot.active{opacity:1}
 .glass{background:var(--card);border:1px solid var(--edge);box-shadow:var(--shade);border-radius:18px}
 .night{--ink:#ebf5f5;--deep:#8edbdf;--muted:#c9dfe1;--card:rgba(18,46,68,.95);--edge:#a6c5d530;--tint:#2e516c;--hot:#ffa471;--shade:0 4px 20px #05101d40}
 #head{position:fixed;left:var(--left);right:var(--right);top:max(3.6vh,var(--safeT));display:flex;align-items:center;justify-content:space-between;pointer-events:none}
-.mark{display:flex;align-items:center;gap:13px;white-space:nowrap}
-.mark svg{width:55px;height:58px;stroke-width:2.2}
-.mark h1{font:900 37px/1.1 var(--serif);letter-spacing:.15em;margin:0}
-.mark p{font-size:12px;letter-spacing:.14em;font-weight:500;margin:6px 0 0}
+.mark{white-space:nowrap;--halo:#f7fcfa;text-shadow:0 0 2px var(--halo),0 1px 5px var(--halo)}
+.night .mark{--halo:#071e2d}
+.mark h1{font:700 27px/1.1 var(--serif);letter-spacing:.13em;margin:0}
+.mark p{font-size:11px;letter-spacing:.1em;font-weight:500;margin:3px 0 0}
 .actions,.controls,.bar{display:flex;align-items:center;gap:12px}
 .actions,.controls{pointer-events:auto}
 .bar{padding:4px;gap:1px}
@@ -37,10 +37,8 @@ body.rotating canvas#land{cursor:ew-resize}
 .controls button{width:40px;height:39px;padding:0}
 button.sel,.primary,#tour{background:var(--deep);color:#fffdf2}
 .night button.sel,.night .primary,.night #tour{color:#092d44}
-.detail .mark{padding:8px 14px;background:var(--card);border-radius:17px;box-shadow:var(--shade);gap:8px}
-.detail .mark svg{width:34px;height:34px}
-.detail .mark h1{font-size:25px}
-.detail .mark p{display:none}
+:is(.detail,.close) .mark h1{font-size:20px;-webkit-text-stroke:2px var(--halo);paint-order:stroke fill}
+:is(.detail,.close) .mark p{display:none}
 #tools{position:fixed;top:50%;right:var(--right);display:flex;flex-direction:column;gap:10px;transform:translateY(-50%)}
 #tools .bar{flex-direction:column}
 #tools button{width:39px;height:41px;padding:0}
@@ -95,12 +93,12 @@ button.sel,.primary,#tour{background:var(--deep);color:#fffdf2}
 }
 @media(max-width:1060px){
  #dock button{padding-inline:7px;font-size:13px}#dock #tour{margin-left:4px;min-width:97px;padding-inline:10px}
- #time button{padding:0 12px}.mark svg{width:49px;height:51px}.mark h1{font-size:34px}
+ #time button{padding:0 12px}
 }
 @media(max-width:900px) and (min-height:561px){
  :root{--left:max(15px,env(safe-area-inset-left));--right:max(15px,env(safe-area-inset-right))}
  #head{top:var(--safeT);align-items:flex-start;flex-wrap:wrap}
- .mark{gap:8px}.mark h1{font-size:29px}.mark svg{width:43px;height:46px}.mark p{font-size:10px;letter-spacing:.1em;margin-top:4px}
+ .mark h1{font-size:23px}.mark p{font-size:10px;letter-spacing:.07em}
  #head .controls button{width:37px;height:34px}
  #time{padding:3px}
  #time button{font-size:13px;height:34px;padding-inline:min(3vw,13px);gap:5px}
@@ -129,10 +127,9 @@ button.sel,.primary,#tour{background:var(--deep);color:#fffdf2}
 @media(max-height:560px){
  :root{--safeB:max(6px,env(safe-area-inset-bottom));--left:max(11px,env(safe-area-inset-left));--right:max(11px,env(safe-area-inset-right))}
  #head{top:max(7px,env(safe-area-inset-top))}
- .mark,.detail .mark{gap:5px}.mark h1,.detail .mark h1{font-size:21px}.mark p{display:none}.mark svg,.detail .mark svg{width:30px;height:32px}
- .detail .mark{padding:3px 9px}
+ .mark h1,:is(.detail,.close) .mark h1{font-size:18px}.mark p{display:none}
  #head .bar{padding:2px}.actions{gap:6px}
- #head .controls button,#time button{height:30px;font-size:12px;padding-inline:7px;gap:4px}#head .controls button{width:33px}#head svg:not(.mark svg){width:16px}
+ #head .controls button,#time button{height:30px;font-size:12px;padding-inline:7px;gap:4px}#head .controls button{width:33px}#head svg{width:16px}
  #tools{gap:5px}#tools .bar{padding:1px;border-radius:13px}#tools button{width:31px;height:30px}
  #tools svg,#dock svg{width:16px}
  #bottom{gap:4px}#foot,#caption{display:none}
@@ -161,16 +158,11 @@ button.sel,.primary,#tour{background:var(--deep);color:#fffdf2}
 }
 @media(max-width:900px) and (min-height:561px){
  #dock:has(#locs button:nth-child(10)){grid-template-columns:.76fr .84fr 1.34fr 1.07fr 1.05fr}
- #dock:has(#locs button:nth-child(10)) #tour{position:fixed;bottom:calc(var(--safeB) + 125px);left:calc(50% + 79px);min-width:92px;height:40px}
- #tools:has(~ #bottom #locs button:nth-child(10)){transform:translateX(calc(50% - 50px))}
+ #dock:has(#locs button:nth-child(10)) #tour{position:fixed;bottom:calc(var(--safeB) + 125px);height:40px}
  #dock #locs button{min-width:0}
 }
 @media(max-height:560px) and (min-width:561px){
  #dock button,#dock #tour{font-size:clamp(10px,1.41vw,12px);padding:0 min(.61vw,7px)}
-}
-@media(max-width:359px) and (min-height:561px){
- #tools button{width:32px}#tools:has(~ #bottom #locs button:nth-child(10)){transform:translateX(calc(50% - 44px))}
- #dock:has(#locs button:nth-child(10)) #tour{left:calc(50% + 68px);min-width:82px}
 }
 @media(max-width:900px) and (min-height:561px) and (orientation:portrait){
  .split #dock,.split #settings{display:none}
@@ -206,9 +198,6 @@ button.sel,.primary,#tour{background:var(--deep);color:#fffdf2}
  #motion button{font-size:12px;gap:4px;padding-inline:7px}
 }
 @media(max-width:319px) and (min-height:561px){
- #tools button{width:29px}
- #tools:has(~ #bottom #locs button:nth-child(10)){transform:translateX(calc(50% - 35px))}
- #dock:has(#locs button:nth-child(10)) #tour{min-width:66px}
  #dock button{font-size:10px}
 }
 @media(max-height:560px){
@@ -226,16 +215,62 @@ button.sel,.primary,#tour{background:var(--deep);color:#fffdf2}
  #head .mark{display:none}
  #head{justify-content:center}
 }
+/* The seven tools and the tour shortcut share one row on a phone. */
+@media(max-width:900px) and (min-height:561px){
+ :root{--toolW:clamp(25px,(100vw - 141px)/7,37px);--tourW:92px}
+ #tools button{width:var(--toolW)}
+ #tools:has(~ #bottom #locs button:nth-child(10)){transform:translateX(calc(50% - var(--tourW)/2 - 4px))}
+ #dock:has(#locs button:nth-child(10)) #tour{left:calc(50% + (7*var(--toolW) + 33px - var(--tourW))/2);min-width:var(--tourW)}
+}
+@media(max-width:359px) and (min-height:561px){
+ :root{--toolW:clamp(23px,(100vw - 123px)/7,33px);--tourW:78px}
+ #tools svg{width:16px}
+}
+@media(max-height:340px){
+ #tools button{height:26px}
+}
+.street #tools,.street #motion,.street #dock{display:none}
+#walk{pointer-events:auto;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:18px;width:min(730px,100%);padding:9px 12px 7px 20px}
+#walk h2{display:flex;align-items:center;gap:8px;margin:0;font-size:15px;font-weight:600}
+#walk h2 svg{color:var(--hot)}
+#walkExit{height:38px;padding:0 12px;background:var(--tint)}
+#walkExit svg{width:15px}
+#walkHelp{display:none;font-size:11px;color:var(--muted);text-align:center}
+#walkTrack{text-align:center;line-height:1}
+#walkStops{display:grid;grid-template-columns:repeat(6,1fr)}
+#walkStops button{height:30px;font-size:13px;border-radius:10px}
+#walkStops button[aria-current=true]{background:var(--tint);color:var(--deep);font-weight:bold}
+#walkRange{display:block;appearance:none;-webkit-appearance:none;width:calc(83.3333% + 18px);height:28px;margin:0 auto;cursor:ew-resize;touch-action:none;background:none}
+#walkRange:focus-visible{outline:2px solid var(--hot);outline-offset:1px;border-radius:9px}
+#walkRange::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(to right,var(--deep) var(--way),#7295a35c var(--way))}
+#walkRange::-moz-range-track{height:4px;border-radius:4px;background:linear-gradient(to right,var(--deep) var(--way),#7295a35c var(--way))}
+#walkRange::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:18px;height:18px;margin-top:-7px;border-radius:50%;border:3px solid var(--card);background:var(--hot);box-shadow:0 1px 5px #143a5470}
+#walkRange::-moz-range-thumb{width:12px;height:12px;border-radius:50%;border:3px solid var(--card);background:var(--hot);box-shadow:0 1px 5px #143a5470}
+@media(max-width:900px) and (min-height:561px),(max-width:555px){
+ #walk{width:min(535px,100%);padding:5px 6px 2px;gap:3px}
+ #walk h2{font-size:13px;gap:5px;padding-left:5px}
+ #walkHelp{display:block}
+ #walkExit{font-size:12px;padding:0 8px;height:32px;gap:4px}
+ #walkTrack{grid-area:2/1/3/4}
+ #walkStops button{font-size:clamp(11px,3vw,13px)}
+ #walkRange{height:32px}
+}
+@media(max-height:560px){
+ #walk{gap:6px;width:min(620px,100%);padding:5px 8px 1px}
+ #walk h2{font-size:12px;gap:5px}
+ #walkExit{font-size:12px;height:30px;gap:3px;padding:0 8px}
+ #walkStops button{height:25px;font-size:11px}
+ #walkRange{height:23px}
+}
 </style>
 </head>
 <body>
-<canvas id="land" tabindex="0" aria-label="聿怀初级中学三维校园。拖动平移或旋转，双击聚焦，双指或滚轮缩放。P 平移，R 旋转，数字键 0 到 9 选景，M 俯视。"></canvas>
+<canvas id="land" tabindex="0" aria-label="聿怀初级中学三维校园。拖动平移或旋转，双击聚焦，双指或滚轮缩放。P 平移，R 旋转，数字键 0 到 9 选景，M 俯视，J 沿街看。"></canvas>
 <div id="pivot" aria-hidden="true"></div>
 <div id="pins"></div>
 <header id="head">
   <div class="mark">
-    <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="23" r="17"/><ellipse cx="32" cy="23" rx="8" ry="17"/><path d="M16 17q16 4 32 0M16 29q16-4 32 0M32 6v34M6 39q13-2 26 9 13-11 26-9v13Q45 50 32 59 19 50 6 52zM32 48v10M3 56q12-2 22 3m14 0q10-5 22-3"/><circle cx="48" cy="14" r="4" fill="#d58147" stroke="none"/></svg>
-    <div><h1>聿见</h1><p>汕头市聿怀初级中学</p></div>
+    <h1>聿初</h1><p>汕头市聿怀初级中学</p>
   </div>
   <div class="actions">
     <div id="settings">
@@ -256,6 +291,7 @@ button.sel,.primary,#tour{background:var(--deep);color:#fffdf2}
     <button id="bird" aria-label="俯视校园" title="正交俯视与示意图 (M)"><svg viewBox="0 0 24 24"><path d="M2 6l7-3 6 3 7-3v15l-7 3-6-3-7 3zM9 3v15m6-12v15"/></svg></button>
     <button id="marks" aria-label="地标标签" aria-pressed="true" title="地标标签 (L)"><svg viewBox="0 0 24 24"><path d="M19 10q0 5-7 12-7-7-7-12a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.6"/></svg></button>
     <button id="district" aria-label="显示周边街区" aria-pressed="true" title="周边街区 (B)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21h20M4 21V8h7v13m0-10h5v10m0-16h4v16M9 8V3h7v8M7.5 12v1m0 3v1M13 6v1m.5 7v1"/></svg></button>
+    <button id="street" aria-label="沿街看" aria-keyshortcuts="J" aria-controls="walk" aria-expanded="false" title="沿街看 (J)"><svg viewBox="0 0 24 24" aria-hidden="true"><g id="routeGlyph"><circle cx="5" cy="6" r="2.6"/><circle cx="19" cy="18" r="2.6"/><path d="M8 6h8a3 3 0 0 1 0 6H8a3 3 0 0 0 0 6h8"/></g></svg></button>
     <button id="home" aria-label="回到全景" title="回到全景 (0)"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/><circle cx="12" cy="12" r="3"/></svg></button>
   </div>
   <div class="bar glass">
@@ -292,6 +328,15 @@ button.sel,.primary,#tour{background:var(--deep);color:#fffdf2}
 <div id="bottom">
   <button id="compare" aria-pressed="false" hidden><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16m-6-5 3-4m6 2 3-4"/></svg>对照 2019 示意图</button>
   <div id="caption" hidden></div>
+  <section id="walk" class="glass" hidden aria-labelledby="walkTitle">
+    <h2 id="walkTitle"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#routeGlyph"/></svg>沿街看</h2>
+    <div id="walkHelp">拖动滑杆 · 转动视角</div>
+    <div id="walkTrack">
+      <nav id="walkStops" aria-label="沿街取景点"></nav>
+      <input id="walkRange" type="range" min="0" max="1000" value="0" aria-label="沿街位置" aria-describedby="walkHelp">
+    </div>
+    <button id="walkExit" aria-label="退出沿街看" title="返回原视角 (Esc)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>退出</button>
+  </section>
   <div id="dock" class="glass">
     <nav id="locs" aria-label="选择机位"></nav>
     <button id="tour"><span id="tourText">校园导览</span><span id="progress"></span></button>
@@ -302,7 +347,8 @@ button.sel,.primary,#tour{background:var(--deep);color:#fffdf2}
 </div>
 <div id="toast" hidden role="status"></div>
 <dialog id="info" class="dialogBox">
-  <h2>聿见</h2><p>汕头市聿怀初级中学 · 天山北路 18 号</p>
+  <h2>聿初</h2><p>汕头市聿怀初级中学 · 天山北路 18 号</p>
+  <p>按 J 或点路线图标开启「沿街看」。拖动滑杆沿天山北路、春江路移到校后，点地名直达。拖动画面环看，滚轮或双指缩放。按 Esc 返回原视角。这是一条架空取景路线。</p>
   <p>以 2019 年前后为主。沿用旧照中的浅蓝门梁和白栅门，前廊采用 2018 年艺术节画面中的棕色格栅与高悬校训。两者是否同年共存仍待确认。用示意图、三期卫星影像和街景核对位置。楼高、高差、天井进深、书球离墙距离及后楼分界均为估算。周边只画相邻街坊，未加入后来建成的天桥。</p>
   <p>全景采用自然透视。拖动平移，双击或轻点两下选择旋转中心。校外平视等近景默认转头或环绕。滚轮或双指捏合缩放。双指、鼠标右键或 Shift 加拖动随时平移。P 平移，R 旋转。数字 0–9 选景，M 切换正交俯视与原视角，L 切换地标，B 显示或隐藏周边街区。导览中按空格暂停，拖动即可接管。</p>
   <p class="sources"><a href="https://www.sohu.com/a/334062226_120053440" target="_blank" rel="noreferrer">2019 年示意图 ↗</a><a href="https://so1.360tres.com/t01df129602cebb900a.jpg" target="_blank" rel="noreferrer">旧校门照片 ↗</a><a href="https://so1.360tres.com/t01eac58d3aff3b7e95.jpg" target="_blank" rel="noreferrer">早期雕塑近照 ↗</a><a href="https://so1.360tres.com/t013ac4ba90053db589.jpg" target="_blank" rel="noreferrer">运动场早期照片 ↗</a><a href="https://www.bilibili.com/video/BV1Ap411f7se/" target="_blank" rel="noreferrer">2018 艺术节 ↗</a><a href="https://www.sohu.com/a/302984379_120053440" target="_blank" rel="noreferrer">场边回望 ↗</a><a href="https://livingatlas.arcgis.com/wayback/#active=4756&amp;mapCenter=116.7153%2C23.3933%2C19" target="_blank" rel="noreferrer">历史卫星影像 ↗</a><a href="https://static.nfnews.com/content/202004/28/c3466897.html" target="_blank" rel="noreferrer">前廊侧视 ↗</a><a href="https://livingatlas.arcgis.com/wayback/#active=12718&amp;mapCenter=116.7153%2C23.3933%2C19" target="_blank" rel="noreferrer">2025 卫星影像 ↗</a><a href="https://www.bilibili.com/video/BV1FiZVBJEJi/?t=900" target="_blank" rel="noreferrer">2026 天山北路 ↗</a></p>
