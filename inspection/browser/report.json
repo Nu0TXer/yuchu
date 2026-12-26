@@ -2,11 +2,11 @@
   "platform": "win32 10.0.26300",
   "cpu": "13th Gen Intel(R) Core(TM) i7-13650HX",
   "node": "v24.24.0",
-  "htmlSha256": "f23a6dcb7c873d74a3db16be050a8df5147cbb6debcd1af5388290e89d8618de",
+  "htmlSha256": "56e288c64f6dcfc812d460e6671ce2d1d0531f2b0eb5d2eef65b60d790351925",
   "modelSha256": "1d0ac14e63990ec74dead18384f015d10d549b820a9e919465286ff664cc2514",
-  "htmlBytes": 16597698,
+  "htmlBytes": 16598967,
   "headless": true,
-  "started": "2026-12-26T12:48:30.396Z",
+  "started": "2026-12-26T16:19:36.770Z",
   "profiles": [
     {
       "id": "desktop",
@@ -39,14 +39,28 @@
         "desktop-light3.jpg",
         "desktop-map.jpg"
       ],
-      "firstReadyMs": 802,
+      "firstReadyMs": 753,
       "renderer": "WebGL2",
+      "overview": {
+        "projection": "perspective",
+        "d": 227.6,
+        "canvasAspectRatio": 1,
+        "axisRatio": 1,
+        "nearRatio": 1.250000000000001
+      },
       "pin": "正门",
       "drag": {
-        "events": 262,
-        "frames": 262,
-        "durationMs": 3111,
-        "fps": 84.2
+        "events": 314,
+        "frames": 314,
+        "durationMs": 3106,
+        "fps": 101.1
+      },
+      "plan": {
+        "projection": "orthographic",
+        "d": 0,
+        "canvasAspectRatio": 1,
+        "axisRatio": 1.0000000000000033,
+        "nearRatio": 1
       },
       "mapCode": "#yh/0,1,-1.5,5,-12.5,0,1.5708,115,174,0,1,1,0",
       "export": {
@@ -79,33 +93,47 @@
         "portrait-view5.jpg",
         "portrait-map.jpg"
       ],
-      "firstReadyMs": 426,
+      "firstReadyMs": 373,
       "renderer": "WebGL2",
+      "overview": {
+        "projection": "perspective",
+        "d": 227.6,
+        "canvasAspectRatio": 1.0002257336343114,
+        "axisRatio": 1.0000000000000022,
+        "nearRatio": 1.2499999999999993
+      },
       "pin": "正门",
       "drag": {
-        "events": 283,
-        "frames": 282,
-        "durationMs": 3104,
-        "fps": 90.8
+        "events": 449,
+        "frames": 447,
+        "durationMs": 3106,
+        "fps": 143.9
       },
       "pinch": {
         "before": [
-          -1.5,
-          -12.5,
-          199
+          3.28,
+          15.0133,
+          148
         ],
         "after": [
-          -9.815942929770351,
-          -20.630824535111458,
-          99.49999999999999
+          -4.3261948339797405,
+          11.483955873814864,
+          74
         ]
+      },
+      "plan": {
+        "projection": "orthographic",
+        "d": 0,
+        "canvasAspectRatio": 1.0002257336343114,
+        "axisRatio": 1,
+        "nearRatio": 1
       },
       "mapCode": "#yh/0,1,-1.5,5,-12.5,0,1.5708,115,174,0,1,1,0",
       "export": {
         "width": 2048,
         "height": 1280,
         "filename": "聿见_全景_晴日.png",
-        "sha256": "a76e972b5e8b6468a957f2b0b76c81ffc9ee7c4a67a7e87f46f6253f44026761",
+        "sha256": "68a7de7b958593e81d40705156583e5df8f0193fd6d6ce2064982142a63908a4",
         "cleanMeanPixelError": 0
       },
       "touchInterrupted": true
@@ -131,26 +159,40 @@
         "landscape-view5.jpg",
         "landscape-map.jpg"
       ],
-      "firstReadyMs": 386,
+      "firstReadyMs": 418,
       "renderer": "WebGL2",
+      "overview": {
+        "projection": "perspective",
+        "d": 227.6,
+        "canvasAspectRatio": 0.9997743173098623,
+        "axisRatio": 1,
+        "nearRatio": 1.25
+      },
       "pin": "正门",
       "drag": {
-        "events": 403,
-        "frames": 402,
-        "durationMs": 3108,
-        "fps": 129.3
+        "events": 472,
+        "frames": 470,
+        "durationMs": 3104,
+        "fps": 151.4
       },
       "pinch": {
         "before": [
-          -1.5,
-          -12.5,
-          199
+          3.28,
+          15.0133,
+          148
         ],
         "after": [
-          -13.036248232049742,
-          -28.58086429278834,
-          99.49999999999999
+          -10.074224283195134,
+          5.380337146837893,
+          74
         ]
+      },
+      "plan": {
+        "projection": "orthographic",
+        "d": 0,
+        "canvasAspectRatio": 0.9997743173098623,
+        "axisRatio": 1,
+        "nearRatio": 1
       },
       "mapCode": "#yh/0,1,-1.5,5,-12.5,0,1.5708,115,174,0,1,1,0",
       "touchInterrupted": true
@@ -174,11 +216,19 @@
         "subpath-restore.jpg",
         "subpath-crossroads.jpg"
       ],
-      "firstReadyMs": 712,
+      "firstReadyMs": 430,
       "renderer": "WebGL2",
-      "shared": "http://127.0.0.1:58232/yuhuai/#yh/8,2,2.81033,9.53001,4.61342,-0.5975,-0.7432,24,17.7,10.16,0,0,0",
+      "overview": {
+        "projection": "perspective",
+        "d": 227.6,
+        "canvasAspectRatio": 1,
+        "axisRatio": 1,
+        "nearRatio": 1.2499999999999987
+      },
+      "shared": "http://127.0.0.1:54618/yuhuai/#yh/8,2,2.81033,9.53001,4.61342,-0.5975,-0.7432,24,17.7,10.16,0,0,0",
       "legacyCode": "#yh/1,2,0,9.6,35.9,0.001,0.02,42.6,20,0,0,0,1",
       "invalidHashRecovered": true,
+      "previousOverview": "#yh/0,1,-1.5,5,-12.5,-0.655,0.89,199,164,0,0,0,1",
       "oblique": "#yh/0,1,-4.24419,1.67,41.56214,-0.91856,0.38795,86.28025,48.57259,58.20232,0,0,0"
     },
     {
@@ -197,8 +247,15 @@
         "cpu-gate.jpg",
         "cpu-atrium.jpg"
       ],
-      "firstReadyMs": 513,
-      "renderer": "CPU"
+      "firstReadyMs": 547,
+      "renderer": "CPU",
+      "overview": {
+        "projection": "perspective",
+        "d": 227.6,
+        "canvasAspectRatio": 1.0002367424242424,
+        "axisRatio": 0.9999999999999984,
+        "nearRatio": 1.2500000000000044
+      }
     },
     {
       "id": "tour",
@@ -224,26 +281,33 @@
         "tour-stop6.jpg",
         "tour-stop0.jpg"
       ],
-      "firstReadyMs": 645,
+      "firstReadyMs": 487,
       "renderer": "WebGL2",
+      "overview": {
+        "projection": "perspective",
+        "d": 227.6,
+        "canvasAspectRatio": 1,
+        "axisRatio": 1,
+        "nearRatio": 1.2499999999999987
+      },
       "interrupted": true,
       "timeline": [
         {
           "view": 7,
           "name": "校外平视",
-          "ms": 180,
+          "ms": 59,
           "sample": {
-            "elapsedMs": 3111,
+            "elapsedMs": 3044,
             "camera": {
               "name": "校外平视",
               "x": 0,
               "y": 7.786,
               "z": 36,
               "a": 0,
-              "e": -0.14575170356425451,
-              "w": 26.235733111737627,
-              "h": 19.67679983380322,
-              "d": 36.668650040286465,
+              "e": -0.14551984516979358,
+              "w": 26.29800312022668,
+              "h": 19.723502340170008,
+              "d": 36.726660640333684,
               "caption": "站在天山北路，从白色栅门望向校内。",
               "tag": [
                 0,
@@ -257,18 +321,18 @@
         {
           "view": 2,
           "name": "玻璃双塔",
-          "ms": 7155,
+          "ms": 7018,
           "sample": {
-            "elapsedMs": 10134,
+            "elapsedMs": 10007,
             "camera": {
               "name": "玻璃双塔",
               "x": -11.35,
               "y": 10.1,
               "z": 26.9,
-              "a": 0.5488627770019733,
-              "e": 0.2658292814108361,
-              "w": 25.093646675976323,
-              "h": 21.956940841479284,
+              "a": 0.5405201992765546,
+              "e": 0.2697552003404449,
+              "w": 25.193757608681345,
+              "h": 22.044537907596176,
               "caption": "在西侧楼梯间，浅色横带沿着弧形玻璃延伸。",
               "tag": [
                 -10.76,
@@ -282,18 +346,18 @@
         {
           "view": 4,
           "name": "地球仪",
-          "ms": 13851,
+          "ms": 13507,
           "sample": {
-            "elapsedMs": 16758,
+            "elapsedMs": 16497,
             "camera": {
               "name": "地球仪",
               "x": 0,
-              "y": 5.137377050191011,
+              "y": 5.310983042393351,
               "z": 19.997,
-              "a": 0.0588429056411941,
-              "e": -0.051476272165328435,
-              "w": 13.204105920387475,
-              "h": 9.545956369461582,
+              "a": 0.039303100768490334,
+              "e": -0.07235525369597454,
+              "w": 13.778397220946133,
+              "h": 9.961142352635928,
               "caption": "从铜色书页和银色地球仪抬头，可见圆徽两旁的「端、毅、诚、爱」。",
               "tag": [
                 0,
@@ -301,23 +365,23 @@
                 20.1
               ],
               "projection": "perspective",
-              "d": 9.42134424190046
+              "d": 9.86753355566033
             }
           }
         },
         {
           "view": 8,
           "name": "天井仰望",
-          "ms": 20342,
+          "ms": 20451,
           "sample": {
-            "elapsedMs": 23248,
+            "elapsedMs": 23429,
             "camera": {
               "name": "天井仰望",
-              "x": 1.4752729750903395,
-              "y": 9.951027144635715,
-              "z": 4.337513012107903,
-              "a": -0.41849562187310985,
-              "e": -0.8010490366492737,
+              "x": 1.3214226235761728,
+              "y": 10.051061873198279,
+              "z": 4.384829397363544,
+              "a": -0.40107567718314757,
+              "e": -0.8153017186683339,
               "w": 24,
               "h": 17.7,
               "d": 10.16,
@@ -334,18 +398,18 @@
         {
           "view": 3,
           "name": "环形教学楼",
-          "ms": 26817,
+          "ms": 26952,
           "sample": {
-            "elapsedMs": 29744,
+            "elapsedMs": 29956,
             "camera": {
               "name": "环形教学楼",
               "x": 0,
               "y": 11.93,
               "z": 8.19,
-              "a": -0.20186196550021263,
-              "e": 1.082740553552464,
-              "w": 48.66171484962828,
-              "h": 35.25491586044498,
+              "a": -0.1848131922686897,
+              "e": 1.096200111366824,
+              "w": 48.92552218278975,
+              "h": 35.4460415814089,
               "caption": "顺着外廊的弧线，可以看清中间的椭圆天井。",
               "tag": [
                 3.2,
@@ -359,9 +423,9 @@
         {
           "view": 9,
           "name": "场边回望",
-          "ms": 33752,
+          "ms": 33453,
           "sample": {
-            "elapsedMs": 36646,
+            "elapsedMs": 36452,
             "camera": {
               "name": "场边回望",
               "x": -0.91,
@@ -369,8 +433,8 @@
               "z": -3.271,
               "a": -2.723,
               "e": -0.219,
-              "w": 49.39822547877561,
-              "h": 27.705693558931063,
+              "w": 49.6707248392063,
+              "h": 27.858528680070005,
               "d": 26.97,
               "caption": "从广场回望教学楼，圆徽两旁是敞开的连廊。",
               "tag": [
@@ -385,18 +449,18 @@
         {
           "view": 5,
           "name": "运动场",
-          "ms": 40240,
+          "ms": 40420,
           "sample": {
-            "elapsedMs": 43172,
+            "elapsedMs": 43409,
             "camera": {
               "name": "运动场",
               "x": 0.26,
               "y": 3.5,
               "z": -36.8,
-              "a": -0.043138706145719685,
-              "e": 1.3172408625695202,
-              "w": 62.704116227919855,
-              "h": 63.74918483171852,
+              "a": -0.05785837168332541,
+              "e": 1.3074277522111164,
+              "w": 62.29196559286689,
+              "h": 63.330165019414665,
               "caption": "一行树把篮球场和纵向的红跑道分开。",
               "tag": [
                 13.15,
@@ -410,18 +474,18 @@
         {
           "view": 6,
           "name": "食堂与综合楼",
-          "ms": 46800,
+          "ms": 46941,
           "sample": {
-            "elapsedMs": 49711,
+            "elapsedMs": 49947,
             "camera": {
               "name": "食堂与综合楼",
               "x": -1.6,
               "y": 6.6,
               "z": -64.07,
-              "a": 0.3456611666332836,
-              "e": 0.6324219536795938,
-              "w": 49.594352777221395,
-              "h": 25.789063444155126,
+              "a": 0.3647599581393251,
+              "e": 0.646215525322846,
+              "w": 49.91266596898875,
+              "h": 25.95458630387415,
               "caption": "隔着运动场，校园尽头是食堂和综合楼。",
               "tag": [
                 -8,
@@ -435,30 +499,38 @@
         {
           "view": 0,
           "name": "全景",
-          "ms": 53867,
+          "ms": 53461,
           "sample": {
-            "elapsedMs": 56765,
+            "elapsedMs": 56425,
             "camera": {
               "name": "全景",
-              "x": -1.5,
+              "x": 3.28,
               "y": 5,
-              "z": -12.5,
-              "a": -0.5682326318008707,
-              "e": 0.7935918131120785,
-              "w": 172.14067913302506,
-              "h": 141.86468029053322,
+              "z": 15.0133,
+              "a": -0.2268370455191184,
+              "e": 0.7246285796077214,
+              "w": 133.12670637592367,
+              "h": 125.9306681934413,
               "caption": "沿着天山北路，望向两翼之间的蓝白双塔。",
               "tag": [
                 0,
                 0,
                 0
               ],
-              "projection": "orthographic"
+              "projection": "perspective",
+              "d": 227.6
             }
           }
         }
       ],
-      "tourDurationMs": 60354
+      "tourDurationMs": 60382,
+      "finalOverview": {
+        "projection": "perspective",
+        "d": 227.6,
+        "canvasAspectRatio": 1,
+        "axisRatio": 1,
+        "nearRatio": 1.2499999999999987
+      }
     }
   ],
   "errors": [],
@@ -469,8 +541,8 @@
     "/yuchu/"
   ],
   "quick": false,
-  "origin": "http://127.0.0.1:58232",
+  "origin": "http://127.0.0.1:54618",
   "chromium": "159.0.8154.113",
   "passed": true,
-  "completed": "2026-12-26T12:50:13.779Z"
+  "completed": "2026-12-26T16:21:12.916Z"
 }

@@ -6,7 +6,7 @@ let land=el('land'),ctx,g,gpu=null,ready=false,frames=0
 const limit=(v,l,h)=>Math.min(h,Math.max(l,v))
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
 let o={...scenes[0]},loc=0,mode=1,markers=true,overhead=false,compare=false
-let dragPan=true,locked=false,pulse=0
+let dragPan=true,locked=!!o.d,pulse=0
 let pending=0,settle=0,note=0,current=null,previous=null
 let tour=false,paused=false,elapsed=0,begin=0,raf=0,lastTick=0
 const stop=(id)=>clearTimeout(id)
@@ -148,9 +148,12 @@ function dragMode(pan){
   document.body.classList.toggle('rotating',!pan)
   el('hint').textContent=(pan?'拖动平移':'拖动旋转')+' · 双击聚焦 · 滚轮缩放 · '+(pan?'R 旋转':'P 平移')
 }
+// An aerial camera orbits a point on the model. A ground-level
+// perspective preset still turns around the eye until a point is chosen.
+function aerial(){return loc===0&&locked&&o.d>=100}
 function resetDrag(){
-  locked=false
-  dragMode(!o.d)
+  locked=loc===0&&!!o.d
+  dragMode(loc===0||!o.d)
 }
 el('pan').onclick=()=>{cancel();dragMode(true);draw()}
 el('rotate').onclick=()=>{cancel();dragMode(false);draw()}
@@ -188,7 +191,7 @@ function pick(c,x,y){
 function focusAt(x,y){
   const c=cameraCSS(),p=pick(c,x,y)
   if(!p)return
-  if(c.d){
+  if(c.d&&!aerial()){
     const dx=c.eye[0]-p.x,dy=c.eye[1]-p.y,dz=c.eye[2]-p.z
     const d=Math.hypot(dx,dy,dz)
     if(d<.25)return
@@ -203,8 +206,8 @@ function focusAt(x,y){
   request()
 }
 function scaleView(f){
-  const low=o.d?Math.max(1,o.d*.25):4
-  const high=o.d?Math.max(low,o.d*2.6):300
+  const low=o.d&&!aerial()?Math.max(1,o.d*.25):4
+  const high=o.d&&!aerial()?Math.max(low,o.d*2.6):300
   const wide=limit(o.w*f,low,high)
   o.h*=wide/o.w;o.w=wide
 }
@@ -217,18 +220,27 @@ function slide(x,y,X,Y,f=1,depth=o.d){
   if(f!==1)scaleView(f)
   const ratio=o.w/oldWidth,gain=(c.d?depth/c.d:1)/c.k
   const dx=((x-c.cx)-(X-c.cx)*ratio)*gain,dy=((y-c.cy)-(Y-c.cy)*ratio)*gain
-  const along=c.d||n[1]<.15?0:-dy*v[1]/n[1]*limit((n[1]-.15)/.3,0,1)
+  const high=aerial(),eyePan=c.d&&!high
+  // Shift parallel to the NEW pixel ray as well as in screen space.
+  // This keeps the grabbed point under a moving pointer at fixed altitude.
+  // A ray near the horizon falls back to screen space, without division by zero.
+  const sx=high?(X-c.cx)*ratio/(c.k*c.d):0,sy=high?(Y-c.cy)*ratio/(c.k*c.d):0
+  const down=n[1]-sy*v[1]
+  const along=eyePan||down<=.15?0:-dy*v[1]/down*limit((down-.15)/.3,0,1)
   const [mx,mz,rx,rz]=g.island
+  let depthChange=0
   for(let i=0;i<3;i++){
-    const key='xyz'[i],shift=u[i]*dx+v[i]*dy+n[i]*along
-    const offset=c.d*n[i]
-    const lo=i===1?(c.d?1.92:-8):i===0?mx-rx:mz-rz
-    const hi=i===1?(c.d?40:45):i===0?mx+rx:mz+rz
+    const key='xyz'[i],shift=u[i]*dx+v[i]*dy+(n[i]-u[i]*sx-v[i]*sy)*along
+    const offset=eyePan?c.d*n[i]:0
+    const lo=i===1?(eyePan?1.92:high?1.6:-8):i===0?mx-rx:mz-rz
+    const hi=i===1?(eyePan?40:45):i===0?mx+rx:mz+rz
     // An existing close-up may have its eye just outside the board.
     const origin=o[key]+offset
     o[key]=limit(origin+shift,Math.min(lo,origin),Math.max(hi,origin))-offset
+    depthChange+=(o[key]+offset-origin)*n[i]
   }
   request()
+  return high?depth+depthChange:depth
 }
 function pan(dx,dy){slide(0,0,dx,dy)}
 function orbit(dx,dy){
@@ -303,9 +315,9 @@ function bindCanvas(){
     fingers.set(e.pointerId,{x,y})
     if(before){
       const after=pair()
-      slide(before[0],before[1],after[0],after[1],before[2]/after[2],depth)
+      depth=slide(before[0],before[1],after[0],after[1],before[2]/after[2],depth)
     }else if(fingers.size===1){
-      if(dragPan||e.shiftKey||e.buttons===2)slide(last.x,last.y,x,y,1,depth)
+      if(dragPan||e.shiftKey||e.buttons===2)depth=slide(last.x,last.y,x,y,1,depth)
       else orbit(x-last.x,y-last.y)
     }
   }
@@ -340,7 +352,10 @@ function bird(){
     else{loc=0;o={...scenes[0]};resetDrag()}
   }else{
     previous={loc,o:{...o},locked,dragPan}
-    overhead=true;loc=0;o={...scenes[0],x:-1.5,z:-12.5,a:0,e:Math.PI/2,w:115,h:174};resetDrag()
+    overhead=true;loc=0
+    // Independent camera: no perspective distance may leak into the plan.
+    o={name:'俯视',projection:'orthographic',x:-1.5,y:5,z:-12.5,a:0,e:Math.PI/2,w:115,h:174}
+    resetDrag()
   }
   sync();draw()
 }
@@ -399,7 +414,7 @@ function frame(ms){
     case 9:scale=1.09-.13*p;break
     case 5:o.a-=.15*s;o.e-=.1*s;scale=1.04-.07*s;break
     case 6:o.a+=.18*s;o.e+=.13*s;scale=1+.06*s;break
-    case 0:o.a+=.18*(1-p);o.e-=.20*(1-p);scale=.72+.28*p;break
+    case 0:o.a+=.14*(1-p);o.e-=.135*(1-p);scale=.82+.18*p;break
   }
   o.w*=scale;o.h*=scale
   if(loc!==next){loc=next;resetDrag();sync()}

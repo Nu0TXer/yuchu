@@ -11,8 +11,8 @@ function projections() {
   for(const [i,v] of views.entries()) {
     assert(v.w>0&&v.h>0&&[v.x,v.y,v.z,v.a,v.e,v.w,v.h].every(Number.isFinite))
     assert(['orthographic','perspective'].includes(v.projection))
-    if(i===0) assert.equal(v.projection,'orthographic')
-    if(i===7||i===8) assert.equal(v.projection,'perspective')
+    assert.equal(v.projection,[0,4,7,8,9].includes(i)?'perspective':'orthographic')
+    if(i===0)assert(v.d>0&&Number.isFinite(v.d))
     const cam=r.cam(v,1600,1000,false,true)
     const offset=(d)=>[v.x+Math.cos(v.a)+d*Math.sin(v.a)*Math.cos(v.e),
       v.y+d*Math.sin(v.e),v.z-Math.sin(v.a)+d*Math.cos(v.a)*Math.cos(v.e)]
@@ -24,6 +24,9 @@ function projections() {
     assert(Math.abs(mag-(perspective?2:1))<.002,v.name+' 投影深度关系错误')
   }
   const plan=r.cam(map,880,1080,false,true)
+  assert.equal(plan.d,0)
+  assert.equal(map.projection,'orthographic')
+  assert.equal(r.pt(plan,[4,9,-30])[0],r.pt(plan,[4,1,-30])[0])
   assert(r.pt(plan,[0,8,36])[1]>540 && r.pt(plan,[-33,2,0])[0]<440)
 }
 function lightChecks(g){
@@ -61,6 +64,16 @@ async function main(){
   projections()
   const g=geometry(b)
   assert.equal(g.size,info.triangles*3)
+  // Check every GLB vertex against the preset, including the near corners.
+  const c=r.cam(views[0],views[0].w,views[0].h,false,true)
+  let margin=1,nearest=Infinity,farthest=0
+  for(let i=0;i<g.p.length;i+=3){
+    const [x,y,z]=r.pt(c,g.p.subarray(i,i+3))
+    margin=Math.min(margin,x/views[0].w,1-x/views[0].w,y/views[0].h,1-y/views[0].h)
+    nearest=Math.min(nearest,1/z);farthest=Math.max(farthest,1/z)
+  }
+  assert(margin>.02&&nearest>12&&farthest<512,'全景超出相机范围')
+  info.overview={margin,nearest,farthest}
   info.lighting=lightChecks(g)
   const out=dir('previews'), logs=dir('inspection')
   const shots=[...views.slice(0,7).map(o=>[o,1]),[views[0],3,'全景夜色'],[views[1],2,'正门日落'],

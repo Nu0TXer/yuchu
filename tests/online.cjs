@@ -1,6 +1,7 @@
 // Optional last step after publishing. No account, cookies or external content.
 const {fs,path,root,assert,launch,save,dir}=require('./util.cjs')
 const {digest}=require('./model.cjs')
+const overview=require('../views.json')[0]
 const address='https://nu0txer.github.io/yuchu/'
 const html=fs.readFileSync(path.join(root,'dist/index.html'))
 const report={url:address,htmlSha256:digest(html),bytes:html.length,errors:[],views:[]}
@@ -56,12 +57,25 @@ async function test(){
     }
     const initial=await state()
     assert(initial.dragPan&&initial.district&&initial.loc===0)
+    assert(initial.locked&&initial.o.projection==='perspective'&&initial.o.d>0)
+    for(const k of ['x','y','z','w','h','d','a','e'])assert.equal(initial.o[k],overview[k])
     await shot('start.jpg')
     await tab.click('#marks')
     await shake()
     const moved=await state()
     assert(Math.abs(moved.o.x-initial.o.x)+Math.abs(moved.o.z-initial.o.z)>1)
     assert.equal(moved.o.a,initial.o.a)
+    await tab.keyboard.press('m')
+    await tab.waitForFunction(()=>yh.state().top)
+    const top=await state()
+    assert(top.o.projection==='orthographic'&&!top.o.d&&!top.locked)
+    await shot('plan.jpg')
+    await tab.keyboard.press('m')
+    await tab.waitForFunction(()=>!yh.state().top)
+    const back=await state()
+    assert.deepEqual(back.o,moved.o)
+    assert(back.dragPan&&back.locked)
+    report.restoredPerspective=true
     await tab.keyboard.press('m')
     await tab.waitForFunction(()=>yh.state().top)
     const [x,y]=await tab.evaluate(()=>ModelViewer.pt(cameraCSS(),[13.15,1.68,-38.78]))
@@ -94,7 +108,7 @@ async function test(){
     report.completed=new Date().toISOString()
     report.passed=true
     save(path.join(out,'report.json'),report)
-    console.log('PASS HTTPS, byte identity, pan, focus, orbit, district and reload',report.link)
+    console.log('PASS HTTPS, byte identity, perspective, orthographic, return, pan, focus, orbit, district and reload',report.link)
   }finally{await browser.close()}
 }
 test().catch(e=>{console.error(e);process.exitCode=1})

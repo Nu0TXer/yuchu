@@ -27,7 +27,7 @@ for i,v in enumerate(views):
     assert all(math.isfinite(v[k]) for k in 'xyzaewh') and v['w']>0 and v['h']>0
     assert len(v['tag']) == 3 and all(math.isfinite(n) for n in v['tag'])
     assert v['projection'] in ('perspective','orthographic')
-    if i in (4,7,8): assert v['projection']=='perspective'
+    assert v['projection'] == ('perspective' if i in (0,4,7,8,9) else 'orthographic')
     if v['projection']=='perspective': assert v['d']>0 and math.isfinite(v['d'])
 scenes = 'const CampusViews=' + json.dumps(views,ensure_ascii=False,indent=2) + ';\n'
 (folder/'scenes.js').write_text(scenes,encoding='utf8')

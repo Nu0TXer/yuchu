@@ -258,7 +258,7 @@ const ModelViewer=(()=>{
           ao-=occlusion*((z[index+radius]>cutoff?1:0)+(z[index-radius]>cutoff?1:0)+(z[index+near]>cutoff?1:0)+(z[index-near]>cutoff?1:0))
         }
         const f=ids[index]*6
-        const fog=clamp((D?ds-6:6-depth)*.00175*t.haze,0,.14)
+        const fog=clamp((D?ds-Math.max(6,D-54):6-depth)*.00175*t.haze,0,.14)
         let gain=ao*(1-fog)
         pixels[d]=(lut[f]+sh*lut[f+3])*gain+fog*top[0]
         pixels[d+1]=(lut[f+1]+sh*lut[f+4])*gain+fog*top[1]

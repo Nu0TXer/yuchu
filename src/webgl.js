@@ -14,7 +14,7 @@ function createCampusGL(canvas,viewer,g){
   uniform vec4 island;
   uniform float k,d,night,haze,shadowK,nearZ,ns;
   float project(float t){
-    const float farZ=400.;
+    const float farZ=512.;
     return ((farZ+nearZ)*t-2.*farZ*nearZ)/(farZ-nearZ);
   }
   `
@@ -54,7 +54,7 @@ function createCampusGL(canvas,viewer,g){
       ambient=color.a>.99?vec3(1.,.882,.58):vec3(1.,.812,.537)*(.32+color.a*.654);
       direct=vec3(0.);
     }
-    depth=d>0.?t-6.:6.-viewZ;
+    depth=d>0.?t-max(6.,d-54.):6.-viewZ;
   }`
   const fragment=shared+`
   in vec3 shadowPos;
@@ -165,7 +165,11 @@ function createCampusGL(canvas,viewer,g){
     gl.viewport(0,0,w,h)
     gl.clear(gl.DEPTH_BUFFER_BIT)
     const rgb=v=>viewer.rgb(v).map(x=>x/255)
-    const values={island:g.island,size:[w,h],center:[c.cx,c.cy],k:c.k,d:c.d,nearZ:viewer.NEAR,target:c.t,eye:c.eye,X:c.b[0],Y:c.b[1],Z:c.b[2],lx:light.b[0],ly:light.b[1],L:light.b[2],skyTop:rgb(c.d?t.sky:t.top),skyBottom:rgb(c.d?t.horizon:t.bot),shade:t.shade,sun:t.sun,tint:t.tint.map(x=>x/255),night:mode===3?1:0,haze:t.haze,shadowK:light.k,ns}
+    // Keep the full model in front of the near plane. At aerial distances
+    // a street-level near plane would round thin road markings into the asphalt.
+    const axis=c.b[2],minDepth=c.d+axis[0]*c.t[0]+axis[1]*(c.t[1]-6)+axis[2]*c.t[2]-g.diameter*.5
+    const nearZ=c.d>=100?Math.max(viewer.NEAR,Math.min(12,minDepth)):viewer.NEAR
+    const values={island:g.island,size:[w,h],center:[c.cx,c.cy],k:c.k,d:c.d,nearZ,target:c.t,eye:c.eye,X:c.b[0],Y:c.b[1],Z:c.b[2],lx:light.b[0],ly:light.b[1],L:light.b[2],skyTop:rgb(c.d?t.sky:t.top),skyBottom:rgb(c.d?t.horizon:t.bot),shade:t.shade,sun:t.sun,tint:t.tint.map(x=>x/255),night:mode===3?1:0,haze:t.haze,shadowK:light.k,ns}
     function use({p,uniforms}){
       gl.useProgram(p)
       for(const [name,id] of Object.entries(uniforms)){
@@ -180,7 +184,7 @@ function createCampusGL(canvas,viewer,g){
     use(background)
     gl.drawArrays(gl.TRIANGLES,0,3)
     use(building)
-    if(quick&&!c.d&&c.k<8)gl.drawElements(gl.TRIANGLES,g.showDistrict?sparseCount:sparseCampus,gl.UNSIGNED_INT,0)
+    if(quick&&(!c.d||c.d>=100)&&c.k<8)gl.drawElements(gl.TRIANGLES,g.showDistrict?sparseCount:sparseCampus,gl.UNSIGNED_INT,0)
     else gl.drawArrays(gl.TRIANGLES,0,g.visibleSize)
     return c
   }

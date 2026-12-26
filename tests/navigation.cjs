@@ -15,6 +15,48 @@ const camera=p=>p.evaluate(()=>cameraCSS())
 const point=o=>[o.x,o.y,o.z]
 const close=(actual,expected,tolerance=.001)=>assert(Math.abs(actual-expected)<tolerance,actual+' ≠ '+expected)
 const error=(a,b)=>Math.hypot(...a.map((x,i)=>x-b[i]))
+// A perspective drag follows the surface actually under the pointer. A
+// target behind a parapet or tree need not be at the visible surface depth.
+async function anchor(p,x,y){
+  const hit=await p.evaluate(([x,y])=>pick(cameraCSS(),x,y),[x,y])
+  assert(hit&&hit.depth>0,'手势起点未落在模型上')
+  const world=point(hit)
+  assert(error(await project(p,world),[x,y])<.01,'拾取点和投影不一致')
+  return world
+}
+async function overview(p){
+  const s=await state(p)
+  assert.equal(s.loc,0)
+  assert(!s.top&&s.dragPan&&s.locked,'全景应平移且可绕目标旋转')
+  assert.equal(s.o.projection,'perspective')
+  assert(s.o.d>0)
+  const ratio=await p.evaluate(()=>{
+    const c=cameraCSS()
+    const span=d=>{
+      const q=c.t.map((v,i)=>v+c.b[2][i]*d+c.b[0][i]*3)
+      return ModelViewer.pt(c,q)[0]-c.cx
+    }
+    return span(c.d/2)/span(0)
+  })
+  close(ratio,2)
+  return ratio
+}
+async function plan(p){
+  const s=await state(p)
+  assert(s.top&&s.dragPan&&!s.locked)
+  assert.equal(s.o.projection,'orthographic')
+  assert(!s.o.d)
+  const c=await camera(p)
+  assert.equal(c.d,0)
+  close(s.o.e,Math.PI/2)
+  close(s.o.a,0)
+  const [base,east,south,above]=await Promise.all([[0,2,0],[10,2,0],[0,2,10],[0,20,0]].map(pt=>project(p,pt)))
+  close(error(base,above),0)
+  assert(east[0]>base[0]&&south[1]>base[1])
+  const ratio=error(east,base)/error(south,base)
+  close(ratio,1)
+  return ratio
+}
 async function shot(p,file){
   await p.waitForTimeout(230)
   const dest=path.join(out,file+'.jpg')
@@ -28,9 +70,9 @@ async function open(browser,id,width,height,mobile=false,cpu=false){
   await p.goto(url+(cpu?'?cpu':''))
   await p.waitForFunction(()=>window.yh?.state().ready)
   const s=await state(p)
-  assert(s.dragPan&&s.district&&!s.locked)
+  assert(s.district)
   if(cpu)assert.equal(s.renderer,'CPU')
-  const log={id,width,height,renderer:s.renderer}
+  const log={id,width,height,renderer:s.renderer,perspectiveRatio:await overview(p)}
   report.profiles.push(log)
   // Start a drag on top of a landmark. The pin must pass the gesture
   // through to navigation instead of jumping to a preset view.
@@ -50,14 +92,19 @@ async function open(browser,id,width,height,mobile=false,cpu=false){
   return {p,log}
 }
 async function restore(p){
+  const before=await state(p)
   const expected=await code(p)
   await p.goto(p.url().split('#')[0]+expected)
   await p.reload()
   await p.waitForFunction(()=>window.yh?.state().ready)
   assert.equal(await code(p),expected)
+  const after=await state(p)
+  for(const key of ['loc','top','dragPan','locked','compare','markers','mode'])assert.equal(after[key],before[key],key)
+  assert.equal(after.o.projection,before.o.projection)
+  return expected
 }
 async function drag(p,dx,dy,button='left'){
-  const {cx,cy}=await camera(p)
+  const c=await camera(p),cx=Math.round(c.cx),cy=Math.round(c.cy)
   await p.mouse.move(cx,cy)
   await p.mouse.down({button})
   await p.mouse.move(cx+dx,cy+dy,{steps:6})
@@ -85,23 +132,23 @@ async function district(p,log){
 async function desktop(browser,cpu){
   const {p,log}=await open(browser,cpu?'cpu':'desktop',1280,820,false,cpu)
   await district(p,log)
-  const track=[-9,2,-38],start=await pose(p)
-  const projected=await project(p,track)
-  const [x,y]=projected.map(Math.round)
+  const start=await pose(p)
+  const [x,y]=(await project(p,[-9,2,-38])).map(Math.round)
+  const track=await anchor(p,x,y)
   await p.mouse.move(x,y)
   for(let i=0;i<4;i++)await p.mouse.wheel(0,-138)
   await p.waitForTimeout(260)
   const zoomed=await pose(p)
   assert(zoomed.w<start.w/2)
-  log.zoomDriftPx=error(await project(p,track),[
-    x+(projected[0]-x)*start.w/zoomed.w,
-    y+(projected[1]-y)*start.w/zoomed.w])
+  log.zoomDriftPx=error(await project(p,track),[x,y])
   assert(log.zoomDriftPx<.8,'滚轮缩放时指针下的目标漂移')
-  const before=await project(p,track)
+  const c=await camera(p),cx0=Math.round(c.cx),cy0=Math.round(c.cy)
+  const held=await anchor(p,cx0,cy0)
   await drag(p,98,71)
   const moved=await pose(p)
   close(moved.a,start.a);close(moved.e,start.e)
-  log.panDriftPx=error(await project(p,track),[before[0]+98,before[1]+71])
+  close(moved.y,start.y)
+  log.panDriftPx=error(await project(p,held),[cx0+98,cy0+71])
   assert(log.panDriftPx<1,'拖动与场景位移不符')
   await p.keyboard.press('r')
   await drag(p,54,13)
@@ -112,8 +159,12 @@ async function desktop(browser,cpu){
   close((await pose(p)).a,turned.a)
   assert(error(point(await pose(p)),point(turned))>1)
   await p.keyboard.press('p')
+  const perspective=await pose(p)
+  log.overviewCode=await restore(p)
+  await overview(p)
+  assert(error(point(await pose(p)),point(perspective))<.001)
   await p.keyboard.press('m')
-  assert((await state(p)).top)
+  log.mapScaleRatio=await plan(p)
   const limits=await p.evaluate(()=>g.island)
   await drag(p,0,314)
   await drag(p,0,314)
@@ -124,6 +175,29 @@ async function desktop(browser,cpu){
   close(south.z,limits[1]+limits[3])
   log.mapRangeZ=[north.z,south.z]
   await p.keyboard.press('m')
+  await overview(p)
+  assert.equal(await code(p),log.overviewCode,'俯视返回时应恢复之前的透视全景')
+  await p.click('#home')
+  const back=(await project(p,[0,12,-68])).map(Math.round)
+  const rear=await anchor(p,...back)
+  assert(rear[2]<-55,'后楼测试点被前方遮挡')
+  await p.mouse.dblclick(...back)
+  const focused=await pose(p)
+  assert(error(point(focused),rear)<.01)
+  assert(focused.w<start.w)
+  for(const key of ['d','a','e'])close(focused[key],start[key])
+  log.focusCode=await restore(p)
+  await overview(p)
+  await p.click('#rotate')
+  await drag(p,21,-26)
+  const rotated=await pose(p)
+  assert.notEqual(rotated.a,focused.a)
+  assert(error(point(rotated),rear)<.01)
+  await p.keyboard.press('m')
+  await plan(p)
+  await p.keyboard.press('m')
+  assert.deepEqual(await pose(p),rotated)
+  assert(!(await state(p)).dragPan&&(await state(p)).locked)
   await p.keyboard.press('m')
   const target=[14,0,19]
   await p.mouse.dblclick(...(await project(p,target)).map(Math.round))
@@ -150,7 +224,17 @@ async function desktop(browser,cpu){
   assert.deepEqual(point(await pose(p)),point(locked))
   await p.click('#home')
   assert.deepEqual(await pose(p),start)
-  assert((await state(p)).dragPan&&!(await state(p)).locked)
+  await overview(p)
+  const legacy='#yh/0,1,-1.5,5,-12.5,-0.655,0.89,199,164,0,0,0,0'
+  await p.goto(p.url().split('#')[0]+legacy)
+  await p.reload()
+  await p.waitForFunction(()=>window.yh?.state().ready)
+  assert.equal(await code(p),legacy)
+  const old=await state(p)
+  assert.equal(old.o.projection,'orthographic')
+  assert(!old.locked&&old.dragPan)
+  await p.keyboard.press('0')
+  await overview(p)
   await p.close()
   console.log(log)
 }
@@ -160,15 +244,19 @@ async function touch(browser){
   const send=(type,points=[])=>client.send('Input.dispatchTouchEvent',{type,
     touchPoints:points.map(([x,y],i)=>({id:i+1,x,y}))})
   const start=await pose(p)
+  const held=await anchor(p,142,388)
   await send('touchStart',[[142,388]])
   for(let i=1;i<=5;i++)await send('touchMove',[[142+i*11,388-i*5]])
   await send('touchEnd')
   const moved=await pose(p)
   assert(error(point(start),point(moved))>1)
   close(start.a,moved.a)
+  close(start.y,moved.y)
+  log.panDriftPx=error(await project(p,held),[197,363])
+  assert(log.panDriftPx<1,'单指滑动偏离所选表面')
   await p.click('#home')
-  const target=[-11,5,-31]
-  const [x,y]=await project(p,target)
+  const [x,y]=(await project(p,[-11,5,-31])).map(Math.round)
+  const target=await anchor(p,x,y)
   const pair=i=>[[x-40-i*3,y+2*i],[x+40+i*9,y+2*i]]
   await send('touchStart',pair(0))
   for(let i=1;i<=6;i++)await send('touchMove',pair(i))
@@ -181,6 +269,12 @@ async function touch(browser){
   await shot(p,'pinch')
   await p.tap('#bird')
   await p.waitForFunction(()=>yh.state().top)
+  log.mapScaleRatio=await plan(p)
+  await p.tap('#bird')
+  await overview(p)
+  assert.deepEqual(await pose(p),zoomed)
+  await p.tap('#bird')
+  await plan(p)
   const [tx,ty]=(await project(p,[10,0,-34])).map(Math.round)
   for(let i=0;i<2;i++){
     await send('touchStart',[[tx,ty]])

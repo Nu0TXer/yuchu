@@ -12,7 +12,7 @@ from zipfile import ZipFile, ZIP_STORED, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGE = ROOT / "dist/index.html"
-RELEASE = ROOT.parent / "交付" / "街区漫游版"
+RELEASE = ROOT.parent / "交付" / "自然透视版"
 
 
 def check(condition, message):

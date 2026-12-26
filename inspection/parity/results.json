@@ -6,8 +6,8 @@
       "i": 0,
       "mode": 1,
       "name": "全景",
-      "delta": 2.03,
-      "outlierPercent": 0.03
+      "delta": 1.91,
+      "outlierPercent": 0
     },
     {
       "i": 1,
@@ -76,8 +76,8 @@
       "i": 0,
       "mode": 0,
       "name": "全景",
-      "delta": 1.9,
-      "outlierPercent": 0.03
+      "delta": 1.71,
+      "outlierPercent": 0
     },
     {
       "i": 1,

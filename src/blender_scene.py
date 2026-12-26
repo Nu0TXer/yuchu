@@ -174,7 +174,7 @@ guide = bpy.data.texts.new("取景说明")
 guide.write("汕头市聿怀初级中学  ·  天山北路\n\n")
 guide.write(scene["说明"] + "\n")
 guide.write(
-    "时间轴上的每个标记绑定一台相机。全景采用正交，近景另有透视。按小键盘 0 切换相机视图，按 F12 渲染当前构图。\n"
+    "时间轴上的每个标记绑定一台相机。全景采用自然透视。网页版按 M 可切换正交俯视。按小键盘 0 切换相机视图，按 F12 渲染当前构图。\n"
 )
 guide.write(
     f"{len(meshes)} 组网格按建筑和材质分组，可分别移动或隐藏。顶点色随模型保存，无需外部贴图。\n\n"
@@ -209,7 +209,7 @@ for i, v in enumerate(views):
     else:
         data.type = "ORTHO"
         data.ortho_scale = span
-    data.clip_start, data.clip_end = 0.03, 500
+    data.clip_start, data.clip_end = (12 if i == 0 else 0.03), 512
     data.display_size = 2.5
     data.passepartout_alpha = 0.92
     cam = bpy.data.objects.new(title, data)
@@ -265,15 +265,18 @@ scene.frame_set(1)
 assert scene.camera["地点"] == "全景"
 # 全景根据真实顶点留白，避免参考视角微调后模型顶端或底座被切掉。
 camera_space = scene.camera.matrix_world.inverted()
+assert scene.camera.data.type == "PERSP"
+distance = views[0]["d"]
+span = scene.camera.data.sensor_width * distance / scene.camera.data.lens
 max_half_width = 0
 for obj in meshes:
     transform = camera_space @ obj.matrix_world
     for vertex in obj.data.vertices:
         x, y, z = transform @ vertex.co
         assert -scene.camera.data.clip_end < z < -scene.camera.data.clip_start
-        max_half_width = max(max_half_width, abs(x), aspect * abs(y))
-scene.camera.data.ortho_scale = max(scene.camera.data.ortho_scale, 2.11 * max_half_width)
-assert scene.camera.data.ortho_scale > 2 * max_half_width
+        projected = max(abs(x), aspect * abs(y)) * distance / -z
+        max_half_width = max(max_half_width, projected)
+assert max_half_width < span * 0.48, "Please adjust the master perspective frame in views.json"
 
 # 在默认布局中直接打开顶点色全景，避免灯光或相机线框遮挡。
 for screen in bpy.data.screens:

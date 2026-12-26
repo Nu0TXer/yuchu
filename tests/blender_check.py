@@ -52,6 +52,11 @@ for i, v in enumerate(views):
     cam = scene.camera
     assert cam["地点"] == v["name"]
     assert cam.data.type == ("ORTHO" if v["projection"] == "orthographic" else "PERSP")
+    if i == 0:
+        aspect = scene.render.resolution_x / scene.render.resolution_y
+        expected_lens = 36 * v["d"] / max(v["w"], v["h"] * aspect)
+        assert cam.data.type == "PERSP" and abs(cam.data.lens - expected_lens) < 1e-4
+        assert cam.data.clip_start == 12 and cam.data.clip_end == 512
     aim = Vector((v["x"], -v["z"], v["y"]))
     centre = world_to_camera_view(scene, cam, aim)
     assert abs(centre.x - 0.5) < 0.001 and abs(centre.y - 0.5) < 0.001 and centre.z > 0

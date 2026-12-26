@@ -27,10 +27,18 @@ async function main() {
           frame(duration*(j+Math.min(i/200,1-1e-8)))
           const v=window.yh.state()
           if(v.loc!==id) throw Error('Wrong shot')
-          trajectory.push(viewer.cam(v.o,1600,1000).eye)
+          const c=viewer.cam(v.o,1600,1000)
+          if(!(c.d>viewer.NEAR)||!c.eye.every(Number.isFinite)) throw Error('Invalid perspective eye')
+          if(id===0&&i===200){
+            const preset=viewer.cam(scenes[0],1600,1000)
+            if(c.eye.some((v,k)=>Math.abs(v-preset.eye[k])>1e-5)||
+               Math.abs(c.k-preset.k)>1e-5) throw Error('Tour does not end at the overview')
+          }
+          trajectory.push(c.eye)
         }
       }
-      return {id, name:scenes[id].name, trajectory, near:viewer.NEAR}
+      // Test the overview against the largest near plane WebGL can use.
+      return {id, name:scenes[id].name, trajectory, near:id===0?12:viewer.NEAR}
     }))
   } finally { await browser.close() }
   const {Vector3,Box3,Triangle} = THREE
@@ -63,7 +71,8 @@ async function main() {
     results.push({id,name,eyes:eyes.length,minDistance:min,nearestGroup:closest,atSample:sample,
       maxStep:step,near,start:trajectory[0],end:trajectory.at(-1)})
   }
-  assert.deepEqual(results.map(k=>k.id),[7,4,8,9])
+  assert.deepEqual(results.map(k=>k.id),[7,4,8,9,0])
+  assert(results.every(k=>k.eyes===201))
   console.table(results.map(({name,eyes,minDistance,nearestGroup,maxStep})=>({name,eyes,minDistance,nearestGroup,maxStep})))
   save(path.join(root,'inspection/clearance.json'),{
     glb:info.sha256,html:info.htmlSha256,route:shots.map(s=>s.id),perspective:results

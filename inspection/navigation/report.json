@@ -1,18 +1,22 @@
 {
-  "htmlSha256": "f23a6dcb7c873d74a3db16be050a8df5147cbb6debcd1af5388290e89d8618de",
+  "htmlSha256": "56e288c64f6dcfc812d460e6671ce2d1d0531f2b0eb5d2eef65b60d790351925",
   "profiles": [
     {
       "id": "desktop",
       "width": 1280,
       "height": 820,
       "renderer": "WebGL2",
+      "perspectiveRatio": 2,
       "districtTriangles": 64046,
-      "zoomDriftPx": 5.684341886080802e-14,
-      "panDriftPx": 1.1368683772161603e-13,
+      "zoomDriftPx": 1.1368683772161603e-13,
+      "panDriftPx": 5.684341886080802e-14,
+      "overviewCode": "#yh/0,1,-14.20572,5,-31.32311,-0.71,0.8702,59.52595,56.30833,227.6,0,0,0,3",
+      "mapScaleRatio": 0.9999999999999981,
       "mapRangeZ": [
         -95,
         70
       ],
+      "focusCode": "#yh/0,1,0.015,12.38301,-67.46676,-0.305,0.8,93.24,88.2,227.6,0,0,0,3",
       "hit": [
         14.051816461752276,
         16.266000747680664,
@@ -24,20 +28,27 @@
       "width": 390,
       "height": 844,
       "renderer": "WebGL2",
-      "pinchDriftPx": 0.0000031933853424758286
+      "perspectiveRatio": 2.000000000000004,
+      "panDriftPx": 0,
+      "pinchDriftPx": 0,
+      "mapScaleRatio": 0.999999999999999
     },
     {
       "id": "cpu",
       "width": 1280,
       "height": 820,
       "renderer": "CPU",
+      "perspectiveRatio": 2,
       "districtTriangles": 64046,
-      "zoomDriftPx": 5.684341886080802e-14,
-      "panDriftPx": 1.1368683772161603e-13,
+      "zoomDriftPx": 1.1368683772161603e-13,
+      "panDriftPx": 5.684341886080802e-14,
+      "overviewCode": "#yh/0,1,-14.20572,5,-31.32311,-0.71,0.8702,59.52595,56.30833,227.6,0,0,0,3",
+      "mapScaleRatio": 0.9999999999999981,
       "mapRangeZ": [
         -95,
         70
       ],
+      "focusCode": "#yh/0,1,0.015,12.38301,-67.46676,-0.305,0.8,93.24,88.2,227.6,0,0,0,3",
       "hit": [
         14.051816461752276,
         16.266000747680664,

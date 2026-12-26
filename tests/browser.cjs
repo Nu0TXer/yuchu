@@ -38,9 +38,37 @@ const settle=p=>p.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>reque
 async function atView(p,i) {
   await p.waitForFunction(({i,v})=>{
     const s=window.yh.state()
-    return s.loc===i&&!s.top&&['x','y','z','w','h','e'].every(k=>Math.abs(s.o[k]-v[k])<.002)
+    return s.loc===i&&!s.top&&s.o.projection===v.projection&&s.o.d===v.d&&
+      ['x','y','z','w','h','a','e'].every(k=>Math.abs(s.o[k]-v[k])<.002)
   },{i,v:views[i]},{timeout:8000})
   await settle(p)
+  if(i===0){
+    const s=await state(p)
+    assert(s.dragPan&&s.locked,'全景应默认平移，切到旋转时绕选定目标转动')
+    assert(s.o.projection==='perspective'&&s.o.d>0)
+  }
+}
+// Project equal lengths along the two screen axes and at two depths.
+// This catches stretching as well as an accidental orthographic overview.
+async function projectionTest(p,plan=false){
+  const m=await p.evaluate(()=>{
+    const c=cameraCSS(),[X,Y,Z]=c.b
+    const line=(axis,depth)=>{
+      const [a,b]=[-5,5].map(s=>ModelViewer.pt(c,c.t.map((v,i)=>v+s*axis[i]+depth*Z[i])))
+      return Math.hypot(a[0]-b[0],a[1]-b[1])
+    }
+    const canvas=document.getElementById('land')
+    const box=canvas.getBoundingClientRect()
+    return {projection:yh.state().o.projection,d:c.d,
+      canvasAspectRatio:(canvas.width/canvas.height)/(box.width/box.height),
+      axisRatio:line(X,0)/line(Y,0),nearRatio:line(X,c.d?c.d*.2:10)/line(X,0)}
+  })
+  assert.equal(m.projection,plan?'orthographic':'perspective')
+  assert(plan?m.d===0:m.d>0)
+  assert(Math.abs(m.canvasAspectRatio-1)<.003,'画布与视口比例不一致')
+  assert(Math.abs(m.axisRatio-1)<1e-6,'镜头在两个方向的放大率不一致')
+  assert(Math.abs(m.nearRatio-(plan?1:1.25))<1e-6,'近远投影关系不符')
+  return m
 }
 async function open(p,url) {
   const start=Date.now()
@@ -92,6 +120,8 @@ async function newPage(browser,id,width,height,mobile,offline,disableGl=false) {
   console.log(id,log.renderer,'ready',ms+'ms')
   assert.equal(s.loc,0)
   assert.equal(s.mode,1)
+  await atView(p,0)
+  log.overview=await projectionTest(p)
   await shot(p,log,'start')
   return {p,log}
 }
@@ -122,6 +152,8 @@ async function mapTest(p,log) {
   const s=await state(p)
   assert(Math.abs(s.o.e-Math.PI/2)<.001)
   assert(Math.abs(s.o.a)<.001)
+  assert(s.dragPan&&!s.locked&&s.o.d===undefined)
+  log.plan=await projectionTest(p,true)
   await p.click('#compare')
   await p.waitForFunction(()=>window.yh.state().compare)
   await p.waitForTimeout(350)
@@ -133,6 +165,8 @@ async function mapTest(p,log) {
   assert.equal(await code(p),log.mapCode)
   const restored=await state(p)
   assert(restored.compare&&restored.top)
+  assert(restored.o.d===undefined&&!restored.locked)
+  await projectionTest(p,true)
   await p.click('#compare')
   assert.equal((await state(p)).compare,false)
   await p.click('#home')
@@ -315,8 +349,19 @@ async function online(browser){
   log.legacyCode=await code(p)
   await p.goto(report.origin+'/yuhuai/#yh/999,3,Infinity,0,0,0,0,0,0')
   await p.waitForFunction(()=>yh.state().loc===0)
+  await atView(p,0)
   assert((await state(p)).o.w>0)
   log.invalidHashRecovered=true
+  // Saved orthographic overview links must keep their original camera.
+  const old='#yh/0,1,-1.5,5,-12.5,-0.655,0.89,199,164,0,0,0,1'
+  await p.goto(report.origin+'/yuchu/'+old)
+  await ready(p)
+  assert.equal(await code(p),old)
+  const prior=await state(p)
+  assert(!prior.top&&!prior.locked&&prior.o.projection==='orthographic')
+  log.previousOverview=old
+  await p.keyboard.press('0')
+  await atView(p,0)
   const high='#yh/0,1,-4.24419,1.67,41.56214,-0.91856,0.38795,86.28025,48.57259,58.20232,0,0,0'
   await p.goto(report.origin+'/yuchu/'+high)
   await ready(p)
@@ -359,6 +404,7 @@ async function tour(browser){
     while(Date.now()-start<75000) {
       const s=await state(p)
       if(!s.tour) break
+      if(s.loc===0)assert(s.o.projection==='perspective'&&s.o.d>0&&s.dragPan&&s.locked)
       if(log.timeline.at(-1)?.view!==s.loc){
         log.timeline.push({view:s.loc,name:views[s.loc].name,ms:Date.now()-start})
         console.log('tour',log.timeline.at(-1))
@@ -375,6 +421,8 @@ async function tour(browser){
     assert.deepEqual(log.timeline.map(t=>t.view),[7,2,4,8,3,9,5,6,0])
     await atView(p,0)
     assert.equal((await state(p)).tour,false)
+    log.finalOverview=await projectionTest(p)
+    assert.deepEqual(log.finalOverview,log.overview)
   }
   await p.close()
 }

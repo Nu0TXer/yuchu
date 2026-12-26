@@ -75,7 +75,7 @@ async function main(){
       window.view=(v,w,h)=>{
         const span=Math.max(v.h,v.w*h/w),d=v.d||210
         const camera=v.projection==='perspective'?
-          new T.PerspectiveCamera(360/Math.PI*Math.atan(span/(2*d)),w/h,.05,450):
+          new T.PerspectiveCamera(360/Math.PI*Math.atan(span/(2*d)),w/h,v.d>=100?12:.05,512):
           new T.OrthographicCamera(-span*w/h/2,span*w/h/2,span/2,-span/2,.05,450)
         camera.position.set(v.x+d*Math.sin(v.a)*Math.cos(v.e),v.y+d*Math.sin(v.e),v.z+d*Math.cos(v.a)*Math.cos(v.e))
         camera.lookAt(v.x,v.y,v.z)

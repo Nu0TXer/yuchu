@@ -1056,8 +1056,13 @@
       "material": "Porcelain and plaster"
     }
   ],
-  "htmlBytes": 16597698,
-  "htmlSha256": "f23a6dcb7c873d74a3db16be050a8df5147cbb6debcd1af5388290e89d8618de",
+  "htmlBytes": 16598967,
+  "htmlSha256": "56e288c64f6dcfc812d460e6671ce2d1d0531f2b0eb5d2eef65b60d790351925",
+  "overview": {
+    "margin": 0.03169604020343497,
+    "nearest": 178.048806724618,
+    "farthest": 313.5157494411907
+  },
   "lighting": {
     "litWindowTriangles": 5500,
     "darkWindowTriangles": 4546,
@@ -1091,36 +1096,41 @@
       "file": "01_全景.png",
       "camera": {
         "name": "全景",
-        "projection": "orthographic",
+        "projection": "perspective",
         "target": [
-          -1.5,
+          3.28,
           5,
-          -12.5
+          15.0133
         ],
         "out": [
-          -0.3834121538500667,
-          0.7770717475268238,
-          0.49915390359653694
+          -0.20921626993945638,
+          0.7173560908995228,
+          0.6645515715442829
         ],
-        "a": -0.655,
-        "e": 0.89,
-        "w": 199,
-        "h": 164,
-        "distance": null,
-        "horizontalSpan": 262.4,
-        "verticalSpan": 163.99999999999997
+        "a": -0.305,
+        "e": 0.8,
+        "w": 148,
+        "h": 140,
+        "distance": 227.6,
+        "eye": [
+          -44.33762303822027,
+          168.27024628873139,
+          166.26523768347877
+        ],
+        "horizontalFovDeg": 52.402803212440844,
+        "verticalFovDeg": 34.19130559051384
       },
       "width": 2560,
       "height": 1600,
       "mode": 1,
       "lighting": "晴日",
-      "sha256": "49279db0cb2740b3e194d218d4fbbfc18be4f2ebbc5d6435ee19003fefce1753",
+      "sha256": "897505b889ae6df749caad8891dbc7ba8b41a7dfbadfe0d7dd6bf2223845f49a",
       "rgb": [
-        195.98,
-        209.92,
-        204.9
+        202.91,
+        214.47,
+        207.37
       ],
-      "entropy": 6.477
+      "entropy": 4.895
     },
     {
       "file": "02_正门.png",
@@ -1341,36 +1351,41 @@
       "file": "08_全景夜色.png",
       "camera": {
         "name": "全景",
-        "projection": "orthographic",
+        "projection": "perspective",
         "target": [
-          -1.5,
+          3.28,
           5,
-          -12.5
+          15.0133
         ],
         "out": [
-          -0.3834121538500667,
-          0.7770717475268238,
-          0.49915390359653694
+          -0.20921626993945638,
+          0.7173560908995228,
+          0.6645515715442829
         ],
-        "a": -0.655,
-        "e": 0.89,
-        "w": 199,
-        "h": 164,
-        "distance": null,
-        "horizontalSpan": 262.4,
-        "verticalSpan": 163.99999999999997
+        "a": -0.305,
+        "e": 0.8,
+        "w": 148,
+        "h": 140,
+        "distance": 227.6,
+        "eye": [
+          -44.33762303822027,
+          168.27024628873139,
+          166.26523768347877
+        ],
+        "horizontalFovDeg": 52.402803212440844,
+        "verticalFovDeg": 34.19130559051384
       },
       "width": 2560,
       "height": 1600,
       "mode": 3,
       "lighting": "入夜",
-      "sha256": "5e8a77c10807b29c7760506c29ffe8f07d237481a1f55d0df6ee620b31822b5a",
+      "sha256": "097658596f84c207cdb204f49feac85c9b9782d2d7666605e5b809fbd596ba6c",
       "rgb": [
-        33.14,
-        56.92,
-        84.29
+        51.18,
+        81.24,
+        107.69
       ],
-      "entropy": 6.031
+      "entropy": 4.169
     },
     {
       "file": "09_正门日落.png",

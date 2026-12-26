@@ -5,8 +5,8 @@
     "本轮精修"
   ],
   "archivedViewsSha256": "d45c67803d7f9b46da47fcefec385c37f738d9b2d7169a08b5ba254bedad8416",
-  "viewsSha256": "23d720e16d9295001835791c6587770c99be09497f96bd683ec81465f9229688",
-  "rendererSha256": "589cdb48c5275cd9217c40dc32125c7a35c31e5a49aa60bc5192538e94d414ea",
+  "viewsSha256": "f9c8b4001711b20b3247a2a2088f2f72a87e100781e740985c23a35a58ac1486",
+  "rendererSha256": "868630c91766953d3c3f74840ce40dee5fcb52cbb7434503126d36fbd40b189d",
   "textLineEndings": "LF",
   "supersampling": 1.5,
   "gapPx": 12,
@@ -1953,24 +1953,29 @@
       "filename": "01_全景.png",
       "camera": {
         "name": "全景",
-        "projection": "orthographic",
+        "projection": "perspective",
         "target": [
-          -1.5,
+          3.28,
           5,
-          -12.5
+          15.0133
         ],
         "out": [
-          -0.3834121538500667,
-          0.7770717475268238,
-          0.49915390359653694
+          -0.20921626993945638,
+          0.7173560908995228,
+          0.6645515715442829
         ],
-        "a": -0.655,
-        "e": 0.89,
-        "w": 199,
-        "h": 164,
-        "distance": null,
-        "horizontalSpan": 218.66666666666666,
-        "verticalSpan": 164
+        "a": -0.305,
+        "e": 0.8,
+        "w": 148,
+        "h": 140,
+        "distance": 227.6,
+        "eye": [
+          -44.33762303822027,
+          168.27024628873139,
+          166.26523768347877
+        ],
+        "horizontalFovDeg": 44.594729183306065,
+        "verticalFovDeg": 34.19130559051384
       },
       "widthEach": 1600,
       "height": 1200,
@@ -1988,8 +1993,8 @@
           "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=116.7153%2C23.3933%2C19"
         ]
       ],
-      "meanDeltaRGB": 13.492,
-      "sha256": "fc02a7cd6f9b2f9f6352c1024996578e68f17d30ab52a6a54342b0c4ea33baf5"
+      "meanDeltaRGB": 20.2,
+      "sha256": "7a58670a03d9e1c120bf4f0c67c5b512ff50e7cec3e77dc2fceb50dbfa4bc9ba"
     },
     {
       "filename": "02_全校俯视.png",
@@ -2217,9 +2222,9 @@
           "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=116.7153%2C23.3933%2C19"
         ]
       ],
-      "meanDeltaRGB": 23.727,
-      "sha256": "fa07332bbde2db6cc38be7fc114e7f002af6f5a5bcf5e0d0d2c2fc7f44755108"
+      "meanDeltaRGB": 23.761,
+      "sha256": "8d3d1092b60324180c2e8a86e264b4769fa0ee4d179a3c48064228282126ec20"
     }
   ],
-  "overviewSha256": "719c82d085a1d1ec36936a4b657b0ac7abdccf097d9abf5251ffc33e1b9ea559"
+  "overviewSha256": "36e861a53193138847be3c9a0b27d96014ca1677fb9683d0c5b2c4b4f94a18dd"
 }
