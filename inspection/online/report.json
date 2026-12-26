@@ -1,20 +1,20 @@
 {
   "url": "https://nu0txer.github.io/yuchu/",
-  "htmlSha256": "56e288c64f6dcfc812d460e6671ce2d1d0531f2b0eb5d2eef65b60d790351925",
-  "bytes": 16598967,
+  "htmlSha256": "6f20593a74b273811f26225249eaa9e4c3013a00659ebec90062a04dcc62c59b",
+  "bytes": 17849635,
   "errors": [],
   "views": [
     {
       "file": "start.jpg",
       "o": {
         "name": "全景",
-        "x": 3.28,
+        "x": 6.904,
         "y": 5,
-        "z": 15.0133,
+        "z": 13.713,
         "a": -0.305,
         "e": 0.8,
-        "w": 148,
-        "h": 140,
+        "w": 155,
+        "h": 146,
         "caption": "沿着天山北路，望向两翼之间的蓝白双塔。",
         "tag": [
           0,
@@ -31,16 +31,36 @@
       "district": true
     },
     {
+      "file": "chunjiang.jpg",
+      "o": {
+        "name": "沿街看",
+        "projection": "perspective",
+        "a": 0.7,
+        "e": 0.012,
+        "d": 30,
+        "w": 25,
+        "h": 28,
+        "x": -40.32513912362434,
+        "y": 11.140008639937792,
+        "z": 28.056386420765264
+      },
+      "mode": 1,
+      "renderer": "WebGL2",
+      "dragPan": false,
+      "locked": false,
+      "district": true
+    },
+    {
       "file": "plan.jpg",
       "o": {
         "name": "俯视",
         "projection": "orthographic",
-        "x": -1.5,
+        "x": 2,
         "y": 5,
         "z": -12.5,
         "a": 0,
         "e": 1.5707963267948966,
-        "w": 115,
+        "w": 122,
         "h": 174
       },
       "mode": 1,
@@ -54,12 +74,12 @@
       "o": {
         "name": "俯视",
         "projection": "orthographic",
-        "x": 13.150006033706147,
-        "y": 1.720999956130953,
-        "z": -38.779999476325266,
+        "x": 13.149994550797475,
+        "y": 1.7209999561309814,
+        "z": -38.77999724049393,
         "a": -0.6899999999999998,
         "e": 1.354796326794896,
-        "w": 72.45,
+        "w": 76.86,
         "h": 109.62
       },
       "mode": 1,
@@ -71,12 +91,12 @@
     {
       "file": "restored.jpg",
       "o": {
-        "x": 13.15001,
+        "x": 13.14999,
         "y": 1.721,
         "z": -38.78,
         "a": -0.69,
         "e": 1.3548,
-        "w": 72.45,
+        "w": 76.86,
         "h": 109.62,
         "projection": "orthographic"
       },
@@ -88,12 +108,39 @@
     }
   ],
   "browser": "159.0.8154.113",
-  "embeddedSha256": "1d0ac14e63990ec74dead18384f015d10d549b820a9e919465286ff664cc2514",
-  "received": 16598967,
-  "receivedSha256": "56e288c64f6dcfc812d460e6671ce2d1d0531f2b0eb5d2eef65b60d790351925",
+  "embeddedSha256": "2330cd128add282c726218b16340e20df05b81b09cc1c62f04d5ce970b0b70d9",
+  "received": 17849635,
+  "receivedSha256": "6f20593a74b273811f26225249eaa9e4c3013a00659ebec90062a04dcc62c59b",
   "status": 200,
+  "streetStops": [
+    {
+      "name": "东街坊",
+      "code": "#yh/j,0,1,0.43,-0.066,25"
+    },
+    {
+      "name": "正门",
+      "code": "#yh/j,200,1,0,0.01,25"
+    },
+    {
+      "name": "春江大厦",
+      "code": "#yh/j,400,1,0.7,0.012,25"
+    },
+    {
+      "name": "侧门",
+      "code": "#yh/j,600,1,-0.43,0.36,25"
+    },
+    {
+      "name": "西街坊",
+      "code": "#yh/j,800,1,0.55,0.25,25"
+    },
+    {
+      "name": "后街",
+      "code": "#yh/j,1000,1,-1.98,0.2,25"
+    }
+  ],
   "restoredPerspective": true,
-  "link": "https://nu0txer.github.io/yuchu/#yh/0,1,13.15001,1.721,-38.78,-0.69,1.3548,72.45,109.62,0,0,0,0",
-  "completed": "2026-12-26T16:47:40.588Z",
+  "link": "https://nu0txer.github.io/yuchu/#yh/0,1,13.14999,1.721,-38.78,-0.69,1.3548,76.86,109.62,0,0,0,0",
+  "streetLink": "https://nu0txer.github.io/yuchu/#yh/j,400,1,0.7,0.012,25",
+  "completed": "2026-12-26T17:34:17.484Z",
   "passed": true
 }

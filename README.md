@@ -160,4 +160,4 @@ python src/serve.py --port 8080
 - `gh-pages` 是独立发布分支，GitHub Pages 从根目录发布。只包含与 `dist/index.html` 字节一致的 `index.html` 和空标记 `.nojekyll`。网站启用了 HTTPS。
 - 更新网站时先从 `main` 构建并完成验证，再单独更新发布分支中的 `index.html`。请勿将整个主分支合入发布分支。[备用模板](deploy/pages.yml.example)没有启用。
 
-发布后可选运行 `node tests/online.cjs`。该步骤会匿名访问正式站点，要求站点与本地单文件相同。查看[公网验收记录](inspection/online/report.json)或直接[从操场开始拖动](https://nu0txer.github.io/yuchu/#yh/0,1,13.15001,1.721,-38.78,-0.69,1.3548,72.45,109.62,0,0,0,0)。
+发布后可选运行 `node tests/online.cjs`。该步骤会匿名访问正式站点，要求站点与本地单文件相同。查看[公网验收记录](inspection/online/report.json)，或直接打开实测视角，试试[从操场开始拖动](https://nu0txer.github.io/yuchu/#yh/0,1,13.14999,1.721,-38.78,-0.69,1.3548,76.86,109.62,0,0,0,0)和[在春江大厦旁沿街看](https://nu0txer.github.io/yuchu/#yh/j,400,1,0.7,0.012,25)。
