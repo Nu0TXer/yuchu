@@ -156,6 +156,32 @@ async function test(){
     assert.deepEqual((await state()).foot,inside)
     report.walk={street:entry.foot,inside,pillar,link:address+insideCode}
     console.log('PASS first-person entrance, rise, collision, reset and share',report.walkLink)
+    const mobile=await browser.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true,
+      deviceScaleFactor:2,reducedMotion:'reduce',serviceWorkers:'block'})
+    mobile.on('pageerror',e=>report.errors.push(e.message))
+    const responseMobile=await mobile.goto(report.walkLink,{waitUntil:'domcontentloaded',timeout:150000})
+    assert.equal(responseMobile.status(),200)
+    await mobile.waitForFunction(()=>yh.state().ready&&yh.state().foot)
+    const pos=()=>mobile.evaluate(()=>yh.state().foot)
+    assert.deepEqual(await pos(),entry.foot)
+    const stick=await mobile.locator('#stick').boundingBox()
+    assert(stick.width>=70)
+    const touch=await mobile.context().newCDPSession(mobile)
+    const push=(type,offset)=>touch.send('Input.dispatchTouchEvent',{type,touchPoints:offset==null?[]:[
+      {id:1,x:stick.x+stick.width/2,y:stick.y+stick.height*(.5-offset)}]})
+    await push('touchStart',0)
+    await push('touchMove',.42)
+    await mobile.waitForFunction(()=>yh.state().foot.z<32.5)
+    await push('touchEnd')
+    const stopped=await pos()
+    assert(stopped.z>29&&stopped.y>entry.foot.y+.055)
+    await mobile.waitForTimeout(320)
+    assert.deepEqual(await pos(),stopped)
+    await mobile.screenshot({type:'jpeg',quality:92,path:path.join(out,'joystick.jpg')})
+    await mobile.tap('#footExit')
+    assert.equal(await pos(),null)
+    report.walk.touch={width:390,height:844,stopped}
+    console.log('PASS public walk link and emulated touch controls',stopped)
     assert.deepEqual(report.errors,[])
     report.completed=new Date().toISOString()
     report.passed=true

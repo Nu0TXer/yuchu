@@ -1,7 +1,7 @@
 {
   "url": "https://nu0txer.github.io/yuchu/",
-  "htmlSha256": "6f20593a74b273811f26225249eaa9e4c3013a00659ebec90062a04dcc62c59b",
-  "bytes": 17849635,
+  "htmlSha256": "9a3b8d9c3410442fb94f6291284ad78b943e39289e10850b564ccfc04f2f7c6c",
+  "bytes": 17876232,
   "errors": [],
   "views": [
     {
@@ -105,12 +105,54 @@
       "dragPan": true,
       "locked": false,
       "district": true
+    },
+    {
+      "file": "walk.jpg",
+      "o": {
+        "name": "自由步行",
+        "foot": true,
+        "projection": "perspective",
+        "d": 10,
+        "w": 13.5,
+        "h": 13.5,
+        "a": 0,
+        "e": -0.22,
+        "x": 0,
+        "y": 4.768296177402931,
+        "z": 35.741025506693944
+      },
+      "mode": 1,
+      "renderer": "WebGL2",
+      "dragPan": false,
+      "locked": false,
+      "district": true
+    },
+    {
+      "file": "forecourt.jpg",
+      "o": {
+        "name": "自由步行",
+        "foot": true,
+        "projection": "perspective",
+        "d": 10,
+        "w": 13.5,
+        "h": 13.5,
+        "a": 0,
+        "e": -0.22,
+        "x": 0,
+        "y": 4.866296226993995,
+        "z": 23.2107755066939
+      },
+      "mode": 1,
+      "renderer": "WebGL2",
+      "dragPan": false,
+      "locked": false,
+      "district": true
     }
   ],
   "browser": "159.0.8154.113",
   "embeddedSha256": "2330cd128add282c726218b16340e20df05b81b09cc1c62f04d5ce970b0b70d9",
-  "received": 17849635,
-  "receivedSha256": "6f20593a74b273811f26225249eaa9e4c3013a00659ebec90062a04dcc62c59b",
+  "received": 17876232,
+  "receivedSha256": "9a3b8d9c3410442fb94f6291284ad78b943e39289e10850b564ccfc04f2f7c6c",
   "status": 200,
   "streetStops": [
     {
@@ -141,6 +183,34 @@
   "restoredPerspective": true,
   "link": "https://nu0txer.github.io/yuchu/#yh/0,1,13.14999,1.721,-38.78,-0.69,1.3548,76.86,109.62,0,0,0,0",
   "streetLink": "https://nu0txer.github.io/yuchu/#yh/j,400,1,0.7,0.012,25",
-  "completed": "2026-12-26T17:34:17.484Z",
+  "walkLink": "https://nu0txer.github.io/yuchu/#yh/f,0,45.5,1,0,-0.22",
+  "walk": {
+    "street": {
+      "x": 0,
+      "y": 1.6059999465942383,
+      "z": 45.5
+    },
+    "inside": {
+      "x": 0,
+      "y": 1.7039999961853027,
+      "z": 32.969749999999955
+    },
+    "pillar": {
+      "x": -3.212499999999999,
+      "y": 1.6979999542236328,
+      "z": 35.12087499999995
+    },
+    "link": "https://nu0txer.github.io/yuchu/#yh/f,0,32.969749999999955,1,0,-0.22",
+    "touch": {
+      "width": 390,
+      "height": 844,
+      "stopped": {
+        "x": 0,
+        "y": 1.7039999961853027,
+        "z": 32.27494999999964
+      }
+    }
+  },
+  "completed": "2026-12-26T19:03:42.014Z",
   "passed": true
 }
