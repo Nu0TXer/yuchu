@@ -1,7 +1,7 @@
 {
-  "htmlSha256": "340a08f1c851c8d3e24bfb9c0020fe71431e62bd313d63e2e709deec4514927c",
-  "source": "7b65d97bf477bad1e9032aad0b39f6b009b48a2195d474e39d35ade1565f27a4",
-  "glb": "cc41429c4e9e6a64e329d3488dda467c1b53682f467dcded73c1b0be435e6d67",
+  "htmlSha256": "9fe5f7024d33a49704dd999def043147047e9f261cb99ce01c85a8f36b7467d2",
+  "source": "e68fec08d33130d859ab8c7d6e0b04d87eabaa3113633bdeb3f35c2f7c622a14",
+  "glb": "531d69a56d706e9df921a23ccf7b9ddbff4861c90093f861538415742709d614",
   "oldSha": "5e0844ad180a3f27cb3b4f1891f0c759b2ed405c3923435a4511efae7c25018f",
   "shots": [
     {
@@ -16,7 +16,7 @@
       "renderer": "WebGL2",
       "eyeHeight": 2.5859999465942383,
       "old": "570c8c3872b5d8788d97007ebbeb98306f21a310154e6e21583a8224dffb1725",
-      "now": "af736cd703d6ae0a12bb186088aff8b9eda84dc7438585938c93178f621e1bf4"
+      "now": "2be9fb25ed605c580dc5468e78262b3554c0e2765423d21d416c38cde8ec8e7a"
     },
     {
       "id": "east",
@@ -30,7 +30,7 @@
       "renderer": "WebGL2",
       "eyeHeight": 2.5859999465942383,
       "old": "dc97aa8f068e47ed9959c923dedec48a03dc6d7c4c6b28e349b2b4bb238146e1",
-      "now": "2fa615dc425a42ac8109be7e0571b8bc506011a1f9cd8eff7aa79a2abd836c45"
+      "now": "5107d97a8f16b881c1e01c97467e7945a108c60f559ab60c9f8fb28c2ffc9cea"
     },
     {
       "id": "corner",
@@ -44,7 +44,7 @@
       "renderer": "WebGL2",
       "eyeHeight": 2.5859999465942383,
       "old": "55a8cd74858b31485d6a52a8b0c8fd0374ab1ee15131756e70c9db905c42f607",
-      "now": "51065a55e6c12bccaa72218954d5be9540cdeea535b855b448a13f3e28de322e"
+      "now": "d7a99f1d5b26a40518e232571ddc6f538b8343fea0b21a450c0459e8a0257f96"
     },
     {
       "id": "lane",
@@ -72,7 +72,7 @@
       "renderer": "WebGL2",
       "eyeHeight": 2.5859999465942383,
       "old": "3965687d643cb930d85858c8045285b81f7054a564ffbec79d56db958d34cc1c",
-      "now": "516d835923456e0380a3ebad1fe9564acfb4b8a4b5208ff068b1977badc6cb19"
+      "now": "cb9151672b49234a2fd335d6a0be3ffae079a30de616b48cfc3ab1d094aca68a"
     },
     {
       "id": "towers",
@@ -100,7 +100,7 @@
       "renderer": "WebGL2",
       "eyeHeight": 2.5859999465942383,
       "old": "ef179d4d598ac6dbfe9b1a2969a717bd2fd2a582b72e4829e867f8962e6ee2ec",
-      "now": "f400e504152685f1de5b988ebc42dc98f74823cf6a66b45dfdf815a095fb822d"
+      "now": "7147b8bcfd9ed31d1b78b2fcc1a81620ba6c2ab226afb7037a56776772d8aaad"
     },
     {
       "id": "night",
@@ -120,41 +120,41 @@
   "errors": [],
   "passed": true,
   "geometry": {
-    "triangles": 153240,
+    "triangles": 152946,
     "groups": [
       {
         "name": "01 Road continuations",
         "first": 0,
-        "count": 16650
+        "count": 17084
       },
       {
         "name": "02 Rear lanes and housing",
-        "first": 16650,
+        "first": 17084,
         "count": 46426
       },
       {
         "name": "03 Neighbourhood east",
-        "first": 63076,
+        "first": 63510,
         "count": 36254
       },
       {
         "name": "04 West terraces and courts",
-        "first": 99330,
-        "count": 32236
+        "first": 99764,
+        "count": 31508
       },
       {
         "name": "05 Industrial roofs across Tianshan",
-        "first": 131566,
+        "first": 131272,
         "count": 4294
       },
       {
         "name": "06 Verge, gates and avenue planting",
-        "first": 135860,
+        "first": 135566,
         "count": 13518
       },
       {
         "name": "07 Distant masses",
-        "first": 149378,
+        "first": 149084,
         "count": 3862
       }
     ],
@@ -1189,8 +1189,8 @@
         "roof": 12.244999885559082
       }
     ],
-    "trees": 638,
+    "trees": 612,
     "parking": 79
   },
-  "overview": "ea4cb9afffd102ffcd105b19131f9e605d50247fc9658887d57de58be1aa2891"
+  "overview": "1cf40ebe12f97ab8ea92b622458cc34fe9e6814edfa68c8943d4bd5fc173ebd5"
 }

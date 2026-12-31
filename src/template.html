@@ -287,9 +287,13 @@ button.sel,.primary,#tour{background:var(--deep);color:#fffdf2}
 #stickHelp{display:none}
 #stick,#locator{width:var(--round);height:var(--round);border-radius:50%;border:3px solid #ffffffd9;box-shadow:0 3px 18px #16384c4d}
 #locator{right:var(--right);overflow:hidden;padding:0;background:#dae8e6}
+#locator .mapFrame{position:absolute;inset:0}
 #locator canvas{width:100%;height:100%;display:block}
 #locator .arrow{position:absolute;top:50%;left:50%;margin:-12px;width:24px;height:24px;fill:#cc4d16;stroke:white;stroke-width:1.7;filter:drop-shadow(0 1px 2px #532408a6)}
 #locator[aria-expanded=true]{border-radius:15px;width:clamp(145px,25vh,230px);height:auto;aspect-ratio:3/4}
+/* The map and arrow share a 3:4 frame, with room for the tip at all bearings. */
+#locator[aria-expanded=true] .mapFrame{inset:10px 7.5px}
+#locator[aria-expanded=true] .arrow{width:20px;height:20px;margin:-10px}
 #stick{display:none;left:var(--left);cursor:move;touch-action:none;background:radial-gradient(circle,#0e385655 32%,#1039528a 74%);border-width:2px;align-items:center;justify-content:center}
 #stick svg{position:absolute;width:90%;height:90%;color:white;stroke-width:1.6;opacity:.9}
 #thumb{width:36%;height:36%;border:2px solid white;border-radius:100%;background:#fffffaf0;box-shadow:0 3px 10px #092c4473;pointer-events:none}
@@ -356,6 +360,9 @@ button.sel,.primary,#tour{background:var(--deep);color:#fffdf2}
  #footHud{--stickSize:clamp(78px,25vh,105px)}
  #stick,#locator{bottom:calc(var(--safeB) + 16px);width:var(--stickSize);height:auto;aspect-ratio:1}
  #locator[aria-expanded=true]{width:min(116px,calc((100dvh - var(--safeB) - var(--safeT) - 106px)*.75));bottom:calc(var(--safeB) + 60px)}
+}
+@media(min-width:701px) and (max-height:560px){
+ #locator[aria-expanded=true]{max-width:calc((100dvh - var(--base) - var(--safeT) - 46px)*.75)}
 }
 @media(max-width:480px) and (max-height:560px){
  #stick,#locator{bottom:calc(var(--safeB) + 52px)}
@@ -450,8 +457,10 @@ button.sel,.primary,#tour{background:var(--deep);color:#fffdf2}
     <span id="thumb"></span>
   </div>
   <button id="locator" aria-label="展开位置图" aria-expanded="false" title="展开位置图">
-    <canvas id="localMap" aria-hidden="true"></canvas>
-    <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 21 21 12 17 3 21Z"/></svg>
+    <span class="mapFrame">
+      <canvas id="localMap" aria-hidden="true"></canvas>
+      <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 21 21 12 17 3 21Z"/></svg>
+    </span>
   </button>
   <div id="footBar" class="glass">
     <div id="footKeys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>移动</span><kbd>Shift</kbd><span>加速</span>拖动环视</div>

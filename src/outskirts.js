@@ -87,8 +87,12 @@ function createStreetEdges(g,rgb){
       tri(bot,a[j],a[i],paint);quad(a[i],a[j],b[j],b[i],paint);tri(b[i],b[j],top,paint)
     }
   }
-  const trunks=[],parking=[]
+  const trunks=[],parking=[],lamps=[]
   function tree(x,z,h,y=walk,detail=false){
+    // The primary GLB owns all collision geometry inside this rectangle.
+    // Keep the full trunk, including a leaning base, outside the walking area.
+    const [cx,cz,rx,rz]=g.island
+    if(Math.abs(x-cx)<rx-.5&&Math.abs(z-cz)<rz-.5)return
     if(trunks.some(t=>Math.hypot(t.x-x,t.z-z)<1.87))return
     if(blocks.some(t=>Math.abs(t.x-x)<t.w/2+.39&&Math.abs(t.z-z)<t.d/2+.59))return
     trunks.push({x,z})
@@ -112,6 +116,7 @@ function createStreetEdges(g,rgb){
     for(let a=x-len/2+.34;a<x+len/2;a+=.78)crown(a,y+.33,z,.62,.21+rnd()*.21,.465,pick(['639044','829941','759349','4e8839']),4)
   }
   function lamp(x,z,f,y=walk){
+    lamps.push({x,z})
     const h=y+5.1,b=x+.19
     taper([x,y,z],.074,[x+.03,h,z],.037,'64777a')
     box(x,z,y,.22,.22,.31,'919b94')
@@ -122,7 +127,8 @@ function createStreetEdges(g,rgb){
   }
   function car(x,z,angle,y=walk){
     const cs=Math.cos(angle),sn=Math.sin(angle)
-    if(trunks.some(t=>Math.abs((t.x-x)*cs+(t.z-z)*sn)<1.51&&Math.abs((t.z-z)*cs-(t.x-x)*sn)<.83))return
+    const occupied=t=>Math.abs((t.x-x)*cs+(t.z-z)*sn)<1.51&&Math.abs((t.z-z)*cs-(t.x-x)*sn)<.83
+    if(trunks.some(occupied)||lamps.some(occupied))return
     parking.push({x,z,angle})
     const body=pick(['d5d8d0','e7e7dd','8b493e','a7b5b5','465661','48657a','687786','dedfd9'])
     const tall=rnd()<.33
@@ -154,24 +160,57 @@ function createStreetEdges(g,rgb){
   patch(-161,-53.94,-93.72,42,1.587,'bfb8a9')
   patch(57.96,161,-93.72,42,1.587,'b8b7a2')
   patch(-161,161,69,160,1.585,'bebbab')
+  const paint='f2edda',paver='cb9884'
+  // Continue each row from the last measured dash in the GLB. The two
+  // ends of Tianshan use slightly different widths and offsets.
   for(const [a,b] of [[-161,-54],[58,161]]){
     street('Tianshan',a,b,42,60)
-    for(const z of [43.925,45.85,47.775,54.225,56.15,58.075])
-      for(let x=a+.12;x<b-2;x+=4)patch(x,x+1.92,z-.034,z+.034,road+.011,'e8e8d6')
-    for(const z of [42.16,49.5,52.5,59.81])patch(a,b,z,z+.078,road+.01,cream)
-    for(const [l,r] of a<0?[[a,b]]:[[a,117.88],[122.2,b]]){
-      block(l,r,49.69,52.31,1.582,1.812,'c7bda8')
-      patch(l,r,49.87,52.13,1.817,'7c9951')
-      for(let x=l+1.14;x<r-.8;x+=1.56)crown(x,2.08,51,1.17,.42,.91,pick(['658646','7a9d48','669049']),4)
+    for(const z of [43.925,45.85,47.775,54.225,56.15,58.075]){
+      if(a<0){
+        for(let x=-55.88;x>a+1;x-=4)patch(x-.93,x+.93,z-.039,z+.039,1.618,paint)
+      }else{
+        for(let x=60.24;x<b-1.82;x+=4)patch(x,x+1.82,z-.04,z+.04,1.618,paint)
+      }
     }
-    for(const [l,r] of a<0?[[a,b]]:[[a,62],[66,b]])block(l,r,36,42,ground,walk,'d0a18c')
+    patch(a,b,42.16,42.235,1.617,paint)
+    for(const z of [49.5,52.5,59.81])patch(a,b,z-.0375,z+.0375,1.617,paint)
+    for(const [l,r] of a<0?[[a,b]]:[[a,117.88],[122.2,b]]){
+      // Match the pitched shoulders and .12-wide edging strips in sitework.py.
+      for(const s of [-1,1]){
+        const z=51+1.31*s,u=z-.19*s
+        const [p,q]=s<0?[l,r]:[r,l]
+        quad([p,road,z],[p,1.812,u],[q,1.812,u],[q,road,z],'c7bda8')
+        patch(l,r,Math.min(u,51+s),Math.max(u,51+s),1.812,curb)
+      }
+      for(const x of [l,r])if(x!==-54&&x!==58)
+        quad([x,road,49.69],[x,road,52.31],[x,1.812,52.12],[x,1.812,49.88],curb)
+      patch(l,r,50,52,1.812,'77985b')
+      for(let x=l+1.14;x<r-.8;x+=1.56)crown(x,2.02,51,1.17,.39,.91,pick(['658646','7a9d48','669049']),4)
+    }
+    for(const [l,r] of a<0?[[a,b]]:[[a,62],[66,b]]){
+      patch(l,r,36,42,walk,paver)
+      side(l,42,36,ground,walk,paver)
+      side(r,36,42,ground,walk,paver)
+      wall(r,l,36,ground,walk,paver)
+      wall(l,r,42,road,walk,curb)
+      if(l>0){
+        patch(l,r,41.8,42,1.7,curb)
+        for(let x=l+.15;x<r;x+=.5)patch(x-.009,x+.009,36.02,40.24,1.699,'b38778')
+        for(let j=0;j<8;j++)patch(l,r,36.2215+j*.51,36.2385+j*.51,1.698,'b38778')
+        patch(l,r,38.8725,39.1475,1.701,'e1b35c')
+      }
+    }
     for(const [l,r] of a<0?[[a,-77],[-69.8,b]]:[[a,b]]){
-      block(l,r,60,62.54,ground,walk,'d3a98e')
-      block(l,r,62.54,67.18,ground,1.635,'999c98')
-      block(l,r,67.18,69.03,ground,walk,'87a469')
+      block(l,r,60,62.54,ground,walk,paver)
+      patch(l,r,60,60.2,1.7,curb)
+      for(const [f,t,u,v] of [[62.54,63.9,walk,1.635],[63.9,65.98,1.635,1.635],[65.98,67.17,1.635,walk]])
+        quad([l,u,f],[l,v,t],[r,v,t],[r,u,f],'999c98')
+      // Overlap the rounded end of the main island under its foreground pass.
+      block(l===58?57.65:l,r,67.17,68.89,ground,walk,'87a469')
+      patch(l===58?57.29:l,r,67.11,67.27,1.699,curb)
     }
     for(let x=a+2.6;x<b-1;x+=3.83+rnd()*1.6){
-      if(Math.abs(x-120)>2.8)tree(x,51,2.37+rnd()*1.45,1.817)
+      if(Math.abs(x-120)>2.8)tree(x,51,2.37+rnd()*1.45,1.812)
       if((x< -78||x> -70)&&x<137)tree(x+.51,61.74,3.89+1.85*rnd(),walk,Math.abs(x)<101)
       if(x<61||x>67)tree(x-.14,41.17,4+rnd()*1.77,walk,Math.abs(x)<115)
     }
@@ -215,10 +254,11 @@ function createStreetEdges(g,rgb){
   }
   for(const [a,b] of [[-159,-54],[58,141]]){
     street('Rear',a,b,-86,-80)
-    for(let x=a+.36;x<b-2;x+=4)patch(x,x+1.87,-83,-82.93,road+.011,'e5d9af')
+    for(let x=a<0?-156.7:59.3;x<b-1;x+=4)patch(x-.935,x+.935,-83.0345,-82.9655,1.617,'e5d9af')
     for(const z of [-86,-80])block(a,b,z-.05,z+.05,ground,walk,curb)
   }
   street('West lane',-72.34,-54,-55,-49)
+  for(let x=-56.74;x>-69;x-=4)patch(x-.84,x+.84,-52.032,-51.968,1.617,'eee1c5')
   street('Rear access',-29.38,-24.47,-191,-93.8,1.633,'979b94')
   street('West access',-74.8,-69.66,-79.95,35.93,1.617,'90918d')
   street('East access',62,66,-79.95,42,1.62,'9b9d98')
@@ -443,7 +483,7 @@ function createStreetEdges(g,rgb){
   }
   for(const x of [-60,-64,-69,-79,-92,-107,-125,-137])car(x,39.34,1.38+rnd()*.47)
   for(let x=-137;x<140;x+=4.38){
-    if(x< -80||x> -54)tree(x,-78.42,4.31+rnd()*1.5,1.587)
+    if(x< -80||x>60)tree(x,-78.42,4.31+rnd()*1.5,1.587)
     if(x< -59||x>60)tree(x,-87.22,3.75+rnd()*1.73,1.589)
   }
   group('05 Industrial roofs across Tianshan',37)
@@ -508,7 +548,7 @@ function createStreetEdges(g,rgb){
     box(x,z,walk+.34,1.03,1.03,.91,'7e6552')
   }
   group('06 Verge, gates and avenue planting',191)
-  block(-69.3,121.7,68.9,76.6,ground,walk,'c2b9a8')
+  block(-69.3,121.7,68.89,76.6,ground,walk,'c2b9a8')
   for(const [a,b] of [[-69.13,-41.79],[-39.33,-15.36],[-7.43,104.92],[106.96,121.52]]){
     const n=Math.ceil((b-a)/3.22),w=(b-a)/n
     for(let j=0;j<=n;j++){
@@ -534,7 +574,7 @@ function createStreetEdges(g,rgb){
     const x=7.57+i*5.89
     tree(x,75.53,5.32+1.78*rnd(),walk)
   }
-  for(const x of [-54,-36,-17,5,28,51,73,93,110])lamp(x,69.69,-1)
+  for(const x of [-54,-36,-17,5,28,51,72,93,110])lamp(x,69.69,-1)
   for(const x of [-58,-47,-44.1,-29,-25.89,-3,9.2,12,24,38,42,55,70,74,81,100])car(x,69.495,.045*rnd())
   for(const z of [81,87,93,99,105,112])tree(-68.19,z,4.56+1.63*rnd(),1.58)
   group('07 Distant masses',932)
@@ -558,6 +598,6 @@ function createStreetEdges(g,rgb){
   const size=faces*3
   return {distant:true,island:g.island,p:p.subarray(0,size*3),nm:nm.subarray(0,size),
     col:col.subarray(0,size),light:light.subarray(0,faces),surface:surface.subarray(0,faces),
-    diameter:2.03*Math.sqrt(span)+3,size,visibleSize:size,bounds:new Float32Array(size*3),groups,blocks,roads,trunks,parking}
+    diameter:2.03*Math.sqrt(span)+3,size,visibleSize:size,bounds:new Float32Array(size*3),groups,blocks,roads,trunks,parking,lamps}
 }
 if(typeof module!=='undefined')module.exports=createStreetEdges

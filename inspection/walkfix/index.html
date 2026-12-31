@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f7f3">
+<link rel="icon" href="data:,">
+<title>聿初 · 步行修复对照</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#123e49;--muted:#496269;--line:#cfddd6;--tint:#e4ede7;--accent:#a4431c}
+body{max-width:1640px;margin:auto;background:#f5f7f3;color:var(--ink);font:15px/1.6 'Microsoft YaHei','PingFang SC',sans-serif;padding:0 clamp(12px,3vw,44px) 24px}
+h1,h2,p,figure{margin:0}
+header,.row,.tools,nav button,.switch,#more{display:flex;align-items:center;gap:10px}
+header{height:72px;border-bottom:1px solid var(--line)}
+strong{font:700 27px/1 STSong,'Songti SC',SimSun,serif;letter-spacing:.12em}
+h1{font-size:16px;font-weight:500;border-left:1px solid var(--line);padding-left:14px}
+a,button,select{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+a{margin-left:auto;background:var(--ink);color:white;padding:8px 16px;border-radius:22px;text-decoration:none;white-space:nowrap}
+a:hover{background:#26616a}
+button{padding:0}
+button:hover,select:hover,nav button:hover{background:var(--tint)}
+a:focus-visible,button:focus-visible,select:focus-visible,figure:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+main{display:grid;grid-template-columns:212px minmax(0,1fr);gap:clamp(20px,3vw,48px);margin-top:22px}
+nav{display:grid;align-self:start;gap:6px}
+nav button{text-align:left;border-radius:9px;padding:9px 12px;font-size:15px}
+nav span,#count{font:14px monospace;color:var(--accent)}
+nav [aria-current=true],nav [aria-current=true]:hover{background:var(--ink);color:white}
+nav [aria-current=true] span{color:#ffd7b7}
+h2{font-size:22px;font-weight:600}
+.row{margin-bottom:14px}
+#prev,#next{width:40px;height:40px;font:24px Arial;border:1px solid var(--line);border-radius:50%;flex:none}
+#prev{margin-left:auto}
+select{display:none}
+#more{margin:-4px 0 12px;gap:5px}
+#more[hidden]{display:none}
+#more button{padding:4px 12px;border-radius:6px;font-size:14px}
+#more [aria-current=true]{background:var(--tint);box-shadow:inset 0 -2px var(--ink)}
+.stage{background:#e1eae6;border-radius:9px;overflow:hidden}
+figure{position:relative;width:fit-content;max-width:100%;margin:auto;--cut:50%}
+#before{display:block;width:auto;max-width:100%;height:auto;max-height:max(260px,calc(100svh - 276px))}
+#after,figure input{position:absolute;inset:0;width:100%;height:100%;margin:0}
+#after{clip-path:inset(0 0 0 var(--cut))}
+figure input{appearance:none;opacity:0;cursor:ew-resize;touch-action:pan-y}
+figure input::-webkit-slider-thumb{appearance:none;width:1px;height:20px}
+figure input::-moz-range-thumb{width:1px;height:20px;border:0}
+figure i{position:absolute;left:var(--cut);top:0;height:100%;width:2px;transform:translateX(-50%);background:white;box-shadow:0 0 5px #0c354277}
+figure i:after{content:'‹  ›';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:white;box-shadow:0 1px 8px #0c354255;border-radius:50%;font:24px/40px Arial;text-align:center;width:40px;white-space:pre}
+.tools{justify-content:space-between;color:var(--muted);font-size:14px;margin:12px 0}
+.switch{padding:3px;gap:0;border-radius:10px;background:var(--tint)}
+.switch button{padding:6px 14px;border-radius:8px}
+.switch [aria-pressed=true]{background:var(--ink);color:white}
+#note{border-top:1px solid var(--line);padding-top:12px}
+@media(max-width:860px){
+ body{padding:0 12px 16px}
+ header{height:58px;gap:7px}strong{font-size:22px}h1{padding-left:8px;font-size:14px}a{font-size:13px;padding:8px 10px}
+ main{display:block;margin-top:12px}
+ nav,h2,#count{display:none}
+ .row{gap:7px;margin-bottom:10px}
+ select{display:block;font-size:16px;font-weight:600;min-width:0;max-width:calc(100% - 95px);height:40px}
+ #more{margin:0 0 10px}
+ .tools{flex-direction:column-reverse;gap:6px;margin:10px 0;font-size:13px}
+ .switch button{padding:7px 16px;font-size:14px}
+ #note{font-size:14px;padding-top:10px}
+ #before{max-height:max(200px,calc(100svh - 302px))}
+}
+@media(max-height:480px){
+ header{height:48px}main{margin-top:8px}.row{margin-bottom:8px}
+ .tools{flex-direction:row;margin:8px 0}.switch button{padding:5px 10px}
+ #before{max-height:max(175px,calc(100svh - 170px))}
+}
+</style>
+</head>
+<body>
+<header>
+<strong>聿初</strong><h1>步行修复对照</h1>
+<a id="walk">进入步行 ↗</a>
+</header>
+<main>
+<nav aria-label="九项修复"></nav>
+<section>
+<div class="row">
+<span id="count"></span><h2 aria-live="polite"></h2>
+<select aria-label="选择修复项目"></select>
+<button id="prev" aria-label="上一项">‹</button>
+<button id="next" aria-label="下一项">›</button>
+</div>
+<div id="more" role="group" aria-label="道路细节" hidden></div>
+<div class="stage">
+<figure>
+<img id="before" alt="修复前"><img id="after" alt="修复后">
+<i aria-hidden="true"></i>
+<input aria-label="左侧修复前画面占比" type="range" min="0" max="100" value="50">
+</figure>
+</div>
+<div class="tools">
+<span>左侧为修复前，右侧为修复后。拖动分隔线查看。</span>
+<div class="switch" role="group" aria-label="对比方式">
+<button value="100">修复前</button><button value="50">对比</button><button value="0">修复后</button>
+</div>
+</div>
+<p id="note" aria-live="polite"></p>
+</section>
+</main>
+<script>
+const items=[
+ ['service','厂区辅道','50,65,1,-1.57,0.34','沿路面向前看。补齐原先露出绿地的断口后，辅道接向远处的停车带，两侧路沿和树木也有了落脚处。'],
+ ['avenue','春江路口','-27.5,-75.5,1,0,-0.22','从春江路朝后街直走。移出车道的树木给路口留出了通行空间，沿路走时不会再从那棵树干中穿过。'],
+ ['ramp','篮球场后缓坡','-2,-51.75,1,0,0.3','两次都从扶手前按住 W 走 2.08 秒。旧版停在坡脚，新版沿连续坡面上行。右上角链接回到上坡起点。'],
+ ['moving','边走边看地图','0,45.5,1,0,-0.22','左手向前推住摇杆，右手轻点位置图。地图可以在行走时展开。相机、分享、光照、回到起点和退出步行也能用另一指操作。'],
+ ['canopy','树下通行','-24.125,-25.5,1,1.570796,-0.15','两次都从西侧树下按住 W 走 2.08 秒。可以从树冠下方直行，树干仍会挡住去路。右上角链接回到试走起点。'],
+ ['safe','横屏按钮','0,45.5,1,0,-0.22','在 812 × 240 横屏模拟中展开地图，左右各留 44 像素，底部留 21 像素。观察右上角，地图与入夜、分享和相机按钮之间留出了空隙。'],
+ ['lines','道路接缝','56,45.85,1,-1.57,0.4','看天山北路东端的白色虚线，原先挤在一起的两段恢复了正常间距。还可切换到绿带和人行道查看接缝。'],
+ ['lamp','灯杆与车辆','57.15,67.2,1,-1.7,0.052','看厂区前的远处停车带。灯杆从车尾移开，底座落在车身轮廓之外。可切换前后画面核对细小变化。'],
+ ['edge','地图边缘定位','-28.6,-93.7,1,0,0','在 568 × 320 横屏模拟中，站在后街外沿展开地图。看右下角地图上缘，橙色箭头的尖端完整可见。']
+]
+const road=[
+ items[6],
+ ['curb','中央绿带','56.97,49.19,1,-1.99,0.49','沿中央绿带看向路口。两侧路缘和种植带在近景与远景接合处对齐。'],
+ ['tactile','人行道','56.7,39,1,-1.57,0.52','沿校侧人行道向前看，黄色引导带和铺砖纹理继续向街区延伸。']
+]
+const $=s=>document.querySelector(s),range=$('input'),menu=$('select')
+const switches=[...document.querySelectorAll('.switch button')]
+const index=i=>String(i+1).padStart(2,'0')
+let current=0
+function make(target,action){
+ const b=document.createElement('button')
+ b.onclick=action
+ $(target).append(b)
+ return b
+}
+const buttons=items.map((entry,i)=>{
+ const button=make('nav',()=>show(entry))
+ const n=document.createElement('span')
+ n.textContent=index(i)
+ button.append(n,entry[1])
+ menu.add(new Option(index(i)+'　'+entry[1],i))
+ return button
+})
+const tabs=road.map((entry,i)=>{
+ const b=make('#more',()=>show(entry))
+ b.textContent=i===0?'车道标线':entry[1]
+ return b
+})
+function split(v){
+ range.value=v
+ $('figure').style.setProperty('--cut',v+'%')
+ $('figure i').hidden=v===0||v===100
+ switches.forEach(b=>b.setAttribute('aria-pressed',String(+b.value===(v===0||v===100?v:50))))
+}
+function show(entry){
+ const [id,title,pose,note]=entry
+ const roads=road.includes(entry)
+ current=roads?6:items.indexOf(entry)
+ buttons.forEach((b,i)=>b.setAttribute('aria-current',String(i===current)))
+ tabs.forEach((b,i)=>b.setAttribute('aria-current',String(road[i]===entry)))
+ $('#more').hidden=!roads
+ menu.selectedIndex=current
+ $('#count').textContent=index(current)+' / 09'
+ $('h2').textContent=items[current][1]
+ $('#note').textContent=note
+ $('#before').src=id+'-old.jpg'
+ $('#after').src=id+'-now.jpg'
+ $('#before').alt=title+' · 修复前'
+ $('#after').alt=title+' · 修复后'
+ $('#walk').href='../../dist/index.html#yh/f,'+pose
+ history.replaceState(null,'','#'+id)
+ split(50)
+}
+function step(i){show(items[(current+i+items.length)%items.length])}
+function fromLink(){show([...items,...road].find(v=>v[0]===location.hash.slice(1))||items[0])}
+range.oninput=()=>split(+range.value)
+switches.forEach(b=>b.onclick=()=>split(+b.value))
+menu.onchange=()=>show(items[menu.selectedIndex])
+$('#prev').onclick=()=>step(-1)
+$('#next').onclick=()=>step(1)
+addEventListener('keydown',e=>{
+ if(e.target===range||e.target===menu||e.altKey||e.ctrlKey||e.metaKey)return
+ if(e.key==='ArrowLeft')step(-1)
+ if(e.key==='ArrowRight')step(1)
+})
+addEventListener('hashchange',fromLink)
+fromLink()
+</script>
+</body>
+</html>

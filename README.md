@@ -14,6 +14,14 @@
 
 点表头进入对应机位。试着转身找到校门，或在[后街入夜后](https://nu0txer.github.io/yuchu/#yh/f,-28.6,-92,3,-0.3,-0.27)沿树梢看楼间亮起的灯。下载工程后可打开[八组同机位对比](inspection/outskirts/index.html)，拖动分隔线查看上版和本版的差异。
 
+### 从街道走进校园
+
+| [沿厂区辅道向前走](https://nu0txer.github.io/yuchu/#yh/f,50,65,1,-1.57,0.34) | [从春江路走到后街](https://nu0txer.github.io/yuchu/#yh/f,-27.5,-75.5,1,0,-0.22) |
+| --- | --- |
+| ![辅道铺面、路沿与绿化带延伸至远景](inspection/walkfix/service-now.jpg) | ![林荫路口和两侧高楼，车道中间可以通行](inspection/walkfix/avenue-now.jpg) |
+
+试试[从篮球场走上坡道](https://nu0txer.github.io/yuchu/#yh/f,-2,-51.75,1,0,0.3)，或[从楼前走下坡道](https://nu0txer.github.io/yuchu/#yh/f,-2,-57.3,1,3.141592653589793,0.49)。电脑按住 **W**，手机向上推摇杆。下载工程后打开[九项步行修复对照](inspection/walkfix/index.html)，可以在 11 组实测截图间切换。
+
 <details>
 <summary>展开查看步行入校、手机取景、后街远景与正交俯视</summary>
 
@@ -24,6 +32,8 @@
 | 展开地图后向右推摇杆 | 竖屏取景 | 保存后的画面 |
 | --- | --- | --- |
 | ![展开地图后右推摇杆](inspection/mobilefix/push.jpg) | ![在门内仰望旗帜和校训](inspection/mobilefix/portrait-screen.jpg) | ![保存为竖屏，保留旗帜和地球仪](inspection/mobilefix/portrait-download.jpg) |
+
+![横屏展开地图，右上角保留拍照和分享入口](inspection/walkfix/touch-safe.jpg)
 
 ![从后街朝外看，路面、街树和远处楼群衔接模型边缘](inspection/repairs/rear.jpg)
 
@@ -40,6 +50,7 @@
 | 想看什么 | 打开文件 |
 | --- | --- |
 | 从正门走进校园 | [步行到操场的六张截图](inspection/foot/trail.jpg) · [电脑和手机模拟](inspection/foot/overview.jpg) · [地形与碰撞](inspection/foot/terrain.json) |
+| 核对道路、坡度和触摸 | [九项复测](验收记录.md#九项步行复测) · [前后图](inspection/walkfix/overview.jpg) · [站位检测](inspection/walkfix/grid.json) |
 | 复核步行细节 | [摇杆与保存取景](inspection/mobilefix/overview.jpg) · [导览续播、灯杆与后街](inspection/repairs/overview.jpg) · [六项复测](验收记录.md#六项步行修复) |
 | 核对步行远景 | [街面与卫星影像依据](步行远景复核.md) · [八景对照图](inspection/outskirts/overview.jpg) · [含远景的 Blender 工程](inspection/outskirts/walk.blend) |
 | 从天山北路看到后街 | [六站实测截图](inspection/street/overview.jpg) · [新街坊位置与楼高依据](街坊实景复核.md) |
@@ -63,13 +74,15 @@
 | 电脑 | **W / S** 前后走，**A / D** 左右移，按住 **Shift** 加速 | 拖动画面或按方向键 |
 | 手机、平板 | 左手推摇杆，向外推加速，松手停下 | 右手拖动画面，可边走边看 |
 
+在手机上，按住摇杆时可以用另一根手指点开位置图、切换光照，或直接拍照、分享、回到起点和退出步行。拍照与分享会先停下。查看[边走边打开地图](inspection/walkfix/touch-moving.jpg)和[后街方向标记](inspection/walkfix/touch-edge.jpg)。
+
 **回到起点**或 **Home** 回到天山北路。**退出步行**、**Esc** 或 **F** 恢复进入前的取景。从导览进入步行时，进度会保留。退出后点**继续导览**，从原来的镜头接着看。
 
 展开小地图时，左手仍可使用摇杆。右上角可以调光、拍照和分享站位。步行照片跟随屏幕比例，竖屏也能保留取景框内的天空和脚下地面，保存时自动去掉控件。步行分享码为 `#yh/f,x,z,光照,水平角,俯仰角`。打开时会核对脚下地面、身体净空以及到校门的通路，无法到达的位置会回到全景。
 
 走到街区边缘，天山北路、横巷和后街仍向前延伸。校门对街是树带、厂房与堆场，校园同侧是底商和高层，后街两组高楼之间留出巷口。按三期卫星影像定位，结合 2025、2026 年行车视频预览和街面照片判断遮挡。楼层、阳台、门窗及树木分布含推断，未能从两年的航拍预览中确认逐栋楼位。
 
-网页仅在步行时显示外围七组远景。这部分由 [outskirts.js](src/outskirts.js) 生成，合计 153,240 个三角面。可步行范围仍在原街区内。要编辑远景，请打开 [walk.blend](inspection/outskirts/walk.blend)，其中另设五台步行相机。单独的 GLB 和主 Blender 工程保留完整的微缩底座。
+网页仅在步行时显示外围七组远景。这部分由 [outskirts.js](src/outskirts.js) 生成，合计 152,946 个三角面。可步行范围仍在原街区内。要编辑远景，请打开 [walk.blend](inspection/outskirts/walk.blend)，其中另设五台步行相机。单独的 GLB 和主 Blender 工程保留完整的微缩底座。
 
 在步行版 Blender 工程里切换到相机视图，时间轴第 241、265、289、313、337 帧依次对应后街、西侧街口、东侧街口、天山北路和校门外。
 
@@ -159,12 +172,19 @@ node tests/repairs.cjs
 & $blender -b --factory-startup --disable-autoexec --python-exit-code 1 yuhuai.blend --python tests/edge_blender.py
 node tests/outskirts.cjs
 node tests/outskirts_viewer.cjs
+node tests/edge_continuity.cjs
+node tests/grade_walk.cjs
+node tests/walk_grid.cjs
+node tests/walk_touch.cjs
+node tests/walkfix.cjs
+node tests/walkfix_viewer.cjs
 node tests/report.cjs
 node tests/identity.cjs
 python src/package_release.py
 ```
 
 - `--mass` 保留第一轮体块，`inspection/baseline/initial.glb` 是随包保存的未修改初稿，可独立重做早期对照。场地复核读取 `inspection/before-site/`，街区对照从 `inspection/before-streets/` 读取上版（`4113967`）。`inspection/before-neighborhood/` 留存街区扩建前的版本（`2beb45f`）。`tests/baseline.cjs` 只在需重新拍摄原版网页时使用，需另备原附件工程路径。
+- [九项修复对照](tests/walkfix.cjs)直接使用随包的旧图。重拍两版时，在命令后加上 `606e5d1` 的原始 `dist/index.html` 路径。要用旧算法复测坡道，可给 `node tests/grade_walk.cjs` 传入同版的 `src/footing.js` 副本。两者均会校验旧文件摘要。
 - [步行工程脚本](tests/edge_blender.py)调用 [Node 导出脚本](tests/edge_export.cjs)读取网页使用的同一套几何，再保存并复开独立工程。`node tests/outskirts.cjs` 默认使用随包旧图，若要重拍前后两个版本，可在命令末尾传入 `b301e3c` 版的原始 `dist/index.html` 文件路径。脚本会校验其摘要、两侧机位和脚下高度。
 - 可省去字体参数自动搜寻。脚本逐个测试本地候选字体和 TTC 字库，检查校名、题字、校训等所需字符。本机选用 `simkai.ttf` 的索引 0。换字库会改变轮廓和三角面数。先用 `node tests/model.cjs yuhuai.glb` 检查，再核验“聿、怀、毅”等字形、缺面和字距。仅在确认改动符合预期后同步 [expected.json](tests/expected.json)，保留回归断言。
 - 书球默认 `--globe-z 20.1`，允许 19.45 至 21.25。可用 `python src/model.py --globe-z 19.8 -o ../试排书球.glb` 另存试排版本。若定稿位置改变，需一起核对地标、相机、导览和 [补充机位](tests/details.cjs)。

@@ -1,14 +1,14 @@
 {
-  "htmlSha256": "340a08f1c851c8d3e24bfb9c0020fe71431e62bd313d63e2e709deec4514927c",
-  "glb": "cc41429c4e9e6a64e329d3488dda467c1b53682f467dcded73c1b0be435e6d67",
+  "htmlSha256": "9fe5f7024d33a49704dd999def043147047e9f261cb99ce01c85a8f36b7467d2",
+  "glb": "531d69a56d706e9df921a23ccf7b9ddbff4861c90093f861538415742709d614",
   "shots": [
     {
       "file": "pause.jpg",
-      "sha256": "d3335a82509af0379d4f32fa88b5e2ae03d4f543d7ea9a72fca9278fa1e4dc16"
+      "sha256": "50987fa617991782d009785970ed2141a1c9442f6025479617634eea5ef98b4c"
     },
     {
       "file": "return.jpg",
-      "sha256": "66242e429de7269ae1a0b5597cd490067f0d739982299ade7c95f2a33c04d776"
+      "sha256": "8668f6d80681ea9ea41c3cd13e2cf27cc8e6b33f44ce0f6b45b8926cd1972cb5"
     },
     {
       "file": "post.jpg",
@@ -20,16 +20,16 @@
     },
     {
       "file": "overview.jpg",
-      "sha256": "9fb32c8cd0732aa4d85b4307a81601cbf1fc5233dc58c1925fd6ba9a00b5cc11"
+      "sha256": "601ff11ccc732e97cf930388ecb140d934b9ddd0c21ef223df58d6ed0c596c67"
     }
   ],
   "errors": [],
   "passed": true,
   "tour": {
-    "paused": 7372.9999999761585,
-    "returned": 7372.9999999761585,
-    "running": 7798.799999976158,
-    "secondReturn": 7798.799999976158
+    "paused": 7379.799999999999,
+    "returned": 7379.799999999999,
+    "running": 7782.300000023841,
+    "secondReturn": 7782.300000023841
   },
   "edge": "#yh/f,-28.6,-92,1,0,0.15"
 }

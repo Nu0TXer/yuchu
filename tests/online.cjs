@@ -178,16 +178,28 @@ async function test(){
     await mobile.waitForTimeout(320)
     assert.deepEqual(await pos(),stopped)
     await mobile.screenshot({type:'jpeg',quality:92,path:path.join(out,'joystick.jpg')})
-    await mobile.tap('#locator')
+    const mapButton=await mobile.locator('#locator').boundingBox()
+    const pad={id:1,x:stick.x+stick.width*.5,y:stick.y+stick.height*.1}
+    const tap={id:2,x:mapButton.x+mapButton.width*.5,y:mapButton.y+mapButton.height*.5}
+    await push('touchStart',0)
+    await push('touchMove',.4)
+    await mobile.waitForFunction(z=>yh.state().foot.z<z-.2,stopped.z)
+    await touch.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[pad,tap]})
+    await mobile.waitForTimeout(70)
+    await touch.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[tap]})
     await mobile.waitForSelector('#locator[aria-expanded=true]')
+    report.heldMap=await mobile.locator('#stick').evaluate(e=>e.classList.contains('active'))
+    assert(report.heldMap)
+    await push('touchEnd')
     await mobile.waitForTimeout(300)
     const map=await mobile.locator('#locator').boundingBox()
     report.walk.mapGap=map.x-stick.x-stick.width
     assert(report.walk.mapGap>=13.9)
     await mobile.screenshot({type:'jpeg',quality:94,path:path.join(out,'map.jpg')})
+    const withMap=await pos()
     await push('touchStart',0)
     await push('touchMove',.4)
-    await mobile.waitForFunction(z=>yh.state().foot.z<z-.3,stopped.z)
+    await mobile.waitForFunction(z=>yh.state().foot.z<z-.3,withMap.z)
     await push('touchEnd')
     await mobile.waitForSelector('#stick:not(.active)')
     const afterPush=await pos()
@@ -228,6 +240,30 @@ async function test(){
       report.outskirts.push({id,code,...scene})
     }
     console.log('PASS distant street geometry and two verified viewpoints')
+    // Drive real controls through the five approaches in the walking audit.
+    report.routes=[]
+    for(const [id,x,z,a,e,axis,limit,sign] of [
+      ['service',50,65,-Math.PI/2,.34,'x',56.5,1],
+      ['avenue',-27.5,-75.5,0,-.22,'z',-81,-1],
+      ['ramp',-2,-51.75,0,.30,'z',-57,-1],
+      ['down',-2,-57.3,Math.PI,.49,'z',-52,1],
+      ['canopy',-24.125,-25.5,Math.PI/2,-.15,'x',-26.5,-1]
+    ]){
+      const code='#yh/f,'+[x,z,1,a,e].join(',')
+      await tab.goto(address+code)
+      await tab.waitForFunction(c=>yh.state().foot&&yh.shareCode()===c,code)
+      const start=(await state()).foot
+      if(id!=='down'&&id!=='canopy')await shot(id+'.jpg')
+      await tab.keyboard.down('w')
+      try{
+        await tab.waitForFunction(([k,d,s])=>(yh.state().foot[k]-d)*s>0,[axis,limit,sign],{timeout:12000})
+      }finally{await tab.keyboard.up('w')}
+      const end=(await state()).foot
+      assert(Math.abs(axis==='x'?end.z-z:end.x-x)<.01)
+      if(id==='ramp'||id==='down')assert((start.y-end.y)*sign>.13)
+      report.routes.push({id,code,start,end})
+    }
+    console.log('PASS walking routes, both ramp directions and held-stick map')
     await tab.goto(address+'#yh/f,10.76,28.8,1,0,0')
     await tab.waitForFunction(()=>!yh.state().foot)
     assert.deepEqual((await state()).o,initial.o)

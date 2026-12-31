@@ -1,0 +1,308 @@
+{
+  "passed": true,
+  "htmlSha256": "9fe5f7024d33a49704dd999def043147047e9f261cb99ce01c85a8f36b7467d2",
+  "buttons": [
+    {
+      "button": "#locator",
+      "before": {
+        "foot": {
+          "x": 0,
+          "y": 1.6059999465942383,
+          "z": 44.98204999999999
+        },
+        "mode": 1,
+        "active": true,
+        "expanded": false
+      },
+      "after": {
+        "foot": {
+          "x": 0,
+          "y": 1.6059999465942383,
+          "z": 43.3458499999999
+        },
+        "mode": 1,
+        "active": true,
+        "expanded": true
+      }
+    },
+    {
+      "button": "#time button:last-child",
+      "before": {
+        "foot": {
+          "x": 0,
+          "y": 1.6059999465942383,
+          "z": 44.981599999999986
+        },
+        "mode": 1,
+        "active": true,
+        "expanded": false
+      },
+      "after": {
+        "foot": {
+          "x": 0,
+          "y": 1.6059999465942383,
+          "z": 43.373299999999944
+        },
+        "mode": 3,
+        "active": true,
+        "expanded": false
+      }
+    },
+    {
+      "button": "#save",
+      "before": {
+        "foot": {
+          "x": 0,
+          "y": 1.6059999465942383,
+          "z": 44.95414999999997
+        },
+        "mode": 3,
+        "active": true,
+        "expanded": false
+      },
+      "after": {
+        "foot": {
+          "x": 0,
+          "y": 1.6059999465942383,
+          "z": 44.43619999999994
+        },
+        "mode": 3,
+        "active": false,
+        "expanded": false,
+        "dialog": "export"
+      }
+    },
+    {
+      "button": "#share",
+      "before": {
+        "foot": {
+          "x": 0,
+          "y": 1.6059999465942383,
+          "z": 44.92759999999998
+        },
+        "mode": 3,
+        "active": true,
+        "expanded": false
+      },
+      "after": {
+        "foot": {
+          "x": 0,
+          "y": 1.6059999465942383,
+          "z": 44.382199999999955
+        },
+        "mode": 3,
+        "active": false,
+        "expanded": false,
+        "dialog": "export"
+      }
+    },
+    {
+      "button": "#footReset",
+      "before": {
+        "foot": {
+          "x": 0,
+          "y": 1.6059999465942383,
+          "z": 44.98204999999998
+        },
+        "mode": 3,
+        "active": true,
+        "expanded": false
+      },
+      "after": {
+        "foot": {
+          "x": 0,
+          "y": 1.6059999465942383,
+          "z": 45.5
+        },
+        "mode": 3,
+        "active": false,
+        "expanded": false
+      }
+    },
+    {
+      "button": "#footExit",
+      "before": {
+        "foot": {
+          "x": 0,
+          "y": 1.6059999465942383,
+          "z": 44.98159999999998
+        },
+        "mode": 3,
+        "active": true,
+        "expanded": false
+      },
+      "after": {
+        "foot": null,
+        "mode": 3,
+        "active": false,
+        "expanded": false
+      }
+    }
+  ],
+  "layout": [
+    {
+      "button": "#save",
+      "x": 748.5,
+      "y": 25,
+      "gap": 21
+    },
+    {
+      "button": "#share",
+      "x": 714.5,
+      "y": 25,
+      "gap": 21
+    },
+    {
+      "button": "#time button:last-child",
+      "x": 657,
+      "y": 25,
+      "gap": 21
+    }
+  ],
+  "arrows": [
+    {
+      "w": 568,
+      "h": 320,
+      "x": -28.6,
+      "z": -93.7,
+      "a": 0,
+      "clearance": 6.635416666666671
+    },
+    {
+      "w": 568,
+      "h": 320,
+      "x": -53,
+      "z": -93.7,
+      "a": 0.785,
+      "clearance": 8.161716080207214
+    },
+    {
+      "w": 568,
+      "h": 320,
+      "x": 57,
+      "z": -93.7,
+      "a": -0.785,
+      "clearance": 8.171809324957156
+    },
+    {
+      "w": 568,
+      "h": 320,
+      "x": 0,
+      "z": 68.7,
+      "a": 3.14159,
+      "clearance": 6.651041666695988
+    },
+    {
+      "w": 844,
+      "h": 390,
+      "x": -28.6,
+      "z": -93.7,
+      "a": 0,
+      "clearance": 8.119791666666657
+    },
+    {
+      "w": 844,
+      "h": 390,
+      "x": -53,
+      "z": -93.7,
+      "a": 0.785,
+      "clearance": 10.55688664815287
+    },
+    {
+      "w": 844,
+      "h": 390,
+      "x": 57,
+      "z": -93.7,
+      "a": -0.785,
+      "clearance": 10.557474389976033
+    },
+    {
+      "w": 844,
+      "h": 390,
+      "x": 0,
+      "z": 68.7,
+      "a": 3.14159,
+      "clearance": 8.135416666696017
+    },
+    {
+      "w": 320,
+      "h": 568,
+      "x": -28.6,
+      "z": -93.7,
+      "a": 0,
+      "clearance": 8.119791666666686
+    },
+    {
+      "w": 320,
+      "h": 568,
+      "x": -53,
+      "z": -93.7,
+      "a": 0.785,
+      "clearance": 10.55688664815284
+    },
+    {
+      "w": 320,
+      "h": 568,
+      "x": 57,
+      "z": -93.7,
+      "a": -0.785,
+      "clearance": 10.557474389976088
+    },
+    {
+      "w": 320,
+      "h": 568,
+      "x": 0,
+      "z": 68.7,
+      "a": 3.14159,
+      "clearance": 8.135416666696017
+    },
+    {
+      "w": 390,
+      "h": 844,
+      "x": -28.6,
+      "z": -93.7,
+      "a": 0,
+      "clearance": 11.526041666666686
+    },
+    {
+      "w": 390,
+      "h": 844,
+      "x": -53,
+      "z": -93.7,
+      "a": 0.785,
+      "clearance": 12
+    },
+    {
+      "w": 390,
+      "h": 844,
+      "x": 57,
+      "z": -93.7,
+      "a": -0.785,
+      "clearance": 12
+    },
+    {
+      "w": 390,
+      "h": 844,
+      "x": 0,
+      "z": 68.7,
+      "a": 3.14159,
+      "clearance": 11.54166666669596
+    }
+  ],
+  "shots": [
+    {
+      "file": "touch-moving.jpg",
+      "sha256": "bebaf17771640e0f478b13a4867c57e870c682b2c82e6d1bbb026e4daad87178"
+    },
+    {
+      "file": "touch-safe.jpg",
+      "sha256": "8505e1cc49394ff28dd9241deff9785975545b25255732227a024b6aae03b71e"
+    },
+    {
+      "file": "touch-edge.jpg",
+      "sha256": "0fc4a584eebce5c3f5fdfe0d74fb3a7a6559062f33accc230da755e9464e40e6"
+    }
+  ],
+  "errors": [],
+  "browser": "159.0.8154.113"
+}

@@ -703,32 +703,34 @@ el('share').onclick=async()=>{
   if(offline){popup(false,code);return}
   try{await navigator.clipboard.writeText(url);msg('已复制当前视角链接')}catch{popup(false,url)}
 }
-// Chrome can omit the compatibility click just after a rapid stick drag.
-// Handle a short, stationary one-finger tap once, without activating on a swipe.
-const shutter=el('save')
-let shutterTap=null
-shutter.addEventListener('touchstart',e=>{
-  const t=e.touches[0]
-  shutterTap=foot&&e.touches.length===1?{id:t.identifier,x:t.clientX,y:t.clientY,at:e.timeStamp}:null
-},{passive:true})
-function staysOnShutter(t){
-  return shutterTap&&t.identifier===shutterTap.id&&
-    Math.hypot(t.clientX-shutterTap.x,t.clientY-shutterTap.y)<10
-}
-shutter.addEventListener('touchmove',e=>{
-  if(e.touches.length!==1||!staysOnShutter(e.touches[0]))shutterTap=null
-},{passive:true})
-shutter.addEventListener('touchcancel',()=>{shutterTap=null},{passive:true})
-shutter.addEventListener('touchend',e=>{
-  const t=e.changedTouches[0]
-  const tap=foot&&!e.touches.length&&staysOnShutter(t)&&e.timeStamp-shutterTap.at<500
-  shutterTap=null
-  if(tap&&e.cancelable&&shutter.contains(document.elementFromPoint(t.clientX,t.clientY))){
-    e.preventDefault()
-    shutter.click()
+// Touch browsers may omit click during or just after joystick motion.
+// Track the button finger independently. Never translate a swipe into a tap.
+function walkButton(button){
+  let tap=null
+  button.addEventListener('touchstart',e=>{
+    if(!foot)return
+    if(e.cancelable)e.preventDefault()
+    const t=e.changedTouches[0]
+    const alone=[...e.touches].every(q=>q.identifier===t.identifier||el('stick').contains(q.target))
+    tap=alone?{id:t.identifier,x:t.clientX,y:t.clientY,at:e.timeStamp,session:foot}:null
+  },{passive:false})
+  function change(e){
+    if(!tap)return
+    const t=[...e.changedTouches].find(q=>q.identifier===tap.id)
+    if(!t)return
+    if(e.type==='touchcancel'||Math.hypot(t.clientX-tap.x,t.clientY-tap.y)>=10)tap=null
+    if(e.type!=='touchend'||!tap)return
+    const valid=foot===tap.session&&e.timeStamp-tap.at<500
+    tap=null
+    if(e.cancelable)e.preventDefault()
+    if(valid&&button.contains(document.elementFromPoint(t.clientX,t.clientY)))button.click()
   }
-},{passive:false})
-shutter.onclick=()=>{
+  button.addEventListener('touchmove',change,{passive:true})
+  button.addEventListener('touchcancel',change,{passive:true})
+  button.addEventListener('touchend',change,{passive:false})
+}
+for(const b of [el('locator'),el('save'),el('share'),el('footExit'),el('footReset'),...times])walkButton(b)
+el('save').onclick=()=>{
   if(!g||el('export').open)return
   pause()
   const c=document.createElement('canvas')

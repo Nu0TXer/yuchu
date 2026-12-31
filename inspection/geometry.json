@@ -1,5 +1,5 @@
 {
-  "sha256": "cc41429c4e9e6a64e329d3488dda467c1b53682f467dcded73c1b0be435e6d67",
+  "sha256": "531d69a56d706e9df921a23ccf7b9ddbff4861c90093f861538415742709d614",
   "bytes": 13656836,
   "meshes": 74,
   "triangles": 283632,
@@ -1116,8 +1116,8 @@
       "material": "Stone and paving"
     }
   ],
-  "htmlBytes": 18350854,
-  "htmlSha256": "340a08f1c851c8d3e24bfb9c0020fe71431e62bd313d63e2e709deec4514927c",
+  "htmlBytes": 18354321,
+  "htmlSha256": "9fe5f7024d33a49704dd999def043147047e9f261cb99ce01c85a8f36b7467d2",
   "overview": {
     "margin": 0.03262681713712652,
     "nearest": 177.46586032100248,
@@ -1184,11 +1184,11 @@
       "height": 1600,
       "mode": 1,
       "lighting": "晴日",
-      "sha256": "a66f37108237c7fed805535f1875a3fa8db3d5d6b938ec1f819e3cf54a18b84c",
+      "sha256": "14c02a19444218ba84fa0b06d873be8153b8eeb9980a34a95851087ca0d2cb90",
       "rgb": [
         205.39,
-        216.97,
-        210.89
+        216.96,
+        210.9
       ],
       "entropy": 4.759
     },
@@ -1219,7 +1219,7 @@
       "height": 1280,
       "mode": 1,
       "lighting": "晴日",
-      "sha256": "98a237d9bd69c8c995c904ab3d61b163675cd53ff708eb7da23ec49aceeed638",
+      "sha256": "13f19c39c0c5ae0c69ceee6ce02e8b14ddcf4b5b32c7003cab73149cd71e616c",
       "rgb": [
         134.42,
         149.06,
@@ -1439,7 +1439,7 @@
       "height": 1600,
       "mode": 3,
       "lighting": "入夜",
-      "sha256": "bc48fafabb4d757587599b8327fb2b1afc3def7b6434ab69ee8e06adbe845669",
+      "sha256": "92630a3e39ab4c0a71a42ed3669885f82fb0aaecabae27b0cc5a0172c28c82f5",
       "rgb": [
         51.04,
         81.24,
@@ -1474,7 +1474,7 @@
       "height": 1280,
       "mode": 2,
       "lighting": "日落",
-      "sha256": "b1542bf9fd44e2e747982c2cdc06576cfbae28665daa6d84496e1e0e626ed153",
+      "sha256": "f15badaf4af497b7f486e55828747cbf391bec6d3bd5eb225036313131e0f4e7",
       "rgb": [
         133.86,
         111.21,
@@ -1624,13 +1624,13 @@
       "height": 2900,
       "mode": 1,
       "lighting": "晴日",
-      "sha256": "45e1bd350e096c863d3f0c16257515f16a80c16a2b723014e9fb5bc61c662319",
+      "sha256": "ab63f7cb3d9bbcbac09fb346ba2339233ebf7c16410dbc965a45cec2419e3e8a",
       "rgb": [
-        163.72,
-        177.02,
-        163.64
+        163.71,
+        176.99,
+        163.67
       ],
-      "entropy": 6.926
+      "entropy": 6.927
     },
     {
       "file": "14_双塔夜灯.png",

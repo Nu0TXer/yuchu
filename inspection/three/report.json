@@ -1,5 +1,5 @@
 {
-  "fileSha256": "cc41429c4e9e6a64e329d3488dda467c1b53682f467dcded73c1b0be435e6d67",
+  "fileSha256": "531d69a56d706e9df921a23ccf7b9ddbff4861c90093f861538415742709d614",
   "chromium": "159.0.8154.113",
   "revision": "179",
   "meshes": 74,
@@ -23,7 +23,7 @@
       "name": "Stone_-_Streets_and_courts",
       "material": "Stone and paving",
       "triangles": 1686,
-      "positionSha256": "810b40af944870d835643e704d56043258eebd93c6126242d7ac982668b05e08",
+      "positionSha256": "5ee3892d9b2a25eb81c3bee3a01dfceca45d81aa40a8419ea4b978228dd774c1",
       "colorSha256": "998a0d8d2cad22f367852aaa6fbf9f282fbb51d34fbc72bcbac5181448525c91"
     },
     {
@@ -37,7 +37,7 @@
       "name": "Stone_-_Sidewalks",
       "material": "Stone and paving",
       "triangles": 1138,
-      "positionSha256": "0f17c891b240186c05553073e0c62fb72974ce598949a104f8d9d06c91b449e2",
+      "positionSha256": "e2a44c70eea9e60b31bf30d3409ff17c6816d957de341114e67dc5a8f108213b",
       "colorSha256": "f568e826ad8ec3b7f84005ec69cbacd761351131486c26779388cde1a08fd630"
     },
     {

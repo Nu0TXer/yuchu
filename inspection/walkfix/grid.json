@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "glb": "531d69a56d706e9df921a23ccf7b9ddbff4861c90093f861538415742709d614",
+  "solver": "4aa0a97232a9e4f1e786ba3c7bba649b9793e3d62bb9ed6db6b0dc3af3589455",
+  "source": "e68fec08d33130d859ab8c7d6e0b04d87eabaa3113633bdeb3f35c2f7c622a14",
+  "spacing": 0.125,
+  "restored": 860509,
+  "queries": 70190,
+  "near": 0.19300079345703125,
+  "radius": 0.19,
+  "closest": {
+    "point": [
+      -18.75,
+      2.7875000047683716,
+      -57.125
+    ],
+    "surface": [
+      -18.75,
+      2.7875000047683693,
+      -56.93199920654297
+    ],
+    "name": "Rear - West return"
+  }
+}

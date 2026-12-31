@@ -1,5 +1,5 @@
 {
-  "htmlSha256": "340a08f1c851c8d3e24bfb9c0020fe71431e62bd313d63e2e709deec4514927c",
+  "htmlSha256": "9fe5f7024d33a49704dd999def043147047e9f261cb99ce01c85a8f36b7467d2",
   "passed": true,
   "layout": [
     {
@@ -142,15 +142,15 @@
   "shots": [
     {
       "file": "compact.jpg",
-      "sha256": "a5a69c7c43f983e7b04200752a1313db64dc7a2077668168edb660272ee5023a"
+      "sha256": "32c3e591fbcf0d0affb675f46c3096336c4cf96450b7eea0f63106a419bedeae"
     },
     {
       "file": "push.jpg",
-      "sha256": "04a817564b0b39e615103ee9ab4805d09be891f98e3b0bb6809ed8c8dab2c6a7"
+      "sha256": "2b0c6545e4f2581aa72147b044b408e7ca44ea222a12393ce7a0e81a149e41bb"
     },
     {
       "file": "portrait-screen.jpg",
-      "sha256": "8cd4d77e47d7ba46e32fe64439e82d5207075f182a7c42702851d4d020cfcf89"
+      "sha256": "d42abac89b6d45fcd3529f639f9719fc75d75bc669f4e9c649823596c998aefd"
     },
     {
       "file": "portrait-download.jpg",
@@ -158,7 +158,7 @@
     },
     {
       "file": "landscape-screen.jpg",
-      "sha256": "ead4e744e68dcffac7e1ec3770c9b64a113914099df0e326204404f16faa3fb3"
+      "sha256": "f5f10c8aaa82e366e5af4fcbde1ed63c28daf6b2bf46725ff93a4a7b97aef30e"
     },
     {
       "file": "landscape-download.jpg",
@@ -186,9 +186,9 @@
       "z": 45.5
     },
     "stop": {
-      "x": 0.9220183035658684,
+      "x": 1.6028448991145658,
       "y": 1.6059999465942383,
-      "z": 45.50764525956522
+      "z": 45.51329058788653
     }
   },
   "quickTaps": 8

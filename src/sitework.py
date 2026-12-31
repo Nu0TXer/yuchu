@@ -249,7 +249,8 @@ def sidewalks():
         for x in [-19.44, -18.81, -17.59, -16.96]:
             post(x, z - side * 0.11, 0.042, 0.481, I, 0.009, 7)
             post(x, z - side * 0.11, 0.046, 0.397, "#bb674a", 0.321, 7)
-    for a, c in [(-22.36, -5.4), (5.4, 57.9)]:
+    # End at the same X as the first paving tile in the walking extension.
+    for a, c in [(-22.36, -5.4), (5.4, 58)]:
         mat((a + c) / 2, 0.101, 39.01, c - a, 0.275, "#e1b35c")
         for j in range(int((c - a) / 0.5)):
             mat(a + 0.25 + j * 0.5, 0.099, 38.13, 0.018, 4.22, "#b38778")

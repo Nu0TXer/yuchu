@@ -55,12 +55,17 @@ def streets():
             for i in range(6):
                 mat(x, 0.024, z - 0.242 + i * 0.097, 0.205, 0.028, "#9fa6a3")
     # Service drive across Tianshan Road; walker and cars meet at a flush lip.
-    for x0, x1 in [(-54, -19.8), (-19.8, -16.6), (-16.6, 51)]:
+    for x0, x1 in [(-54, -19.8), (-19.8, -16.6), (-16.6, 58)]:
         c = PAVER if x0 == -19.8 else "#999c98"
         apron(x0, x1, 62.54, 63.9, WALK, 0.035, c)
         apron(x0, x1, 63.9, 65.98, 0.035, 0.035, c)
         apron(x0, x1, 65.98, 67.17, 0.035, WALK, c)
-        apron(x0, x1, 67.17, 68.89, WALK, WALK, "#87a469" if c != PAVER else c)
+        verge = "#87a469" if c != PAVER else c
+        # Follow the rounded corner of the display plinth at the east end.
+        outer = 57.74 if x1 == 58 else x1
+        q((x0, WALK, 67.17), (x0, WALK, 68.89), (outer, WALK, 68.89), (x1, WALK, 67.17), verge)
+        for a, b in [(x0, x0), (x1, outer)]:
+            q((a, -0.04, 67.17), (a, WALK, 67.17), (b, WALK, 68.89), (b, -0.04, 68.89), CURB)
     for a, c in [(-53.36, -19.89), (-16.51, -3.47), (3.47, 57.29)]:
         mat((a + c) / 2, 0.099, 67.19, c - a, 0.16, CURB)
     m.group("Stone - Street markings")

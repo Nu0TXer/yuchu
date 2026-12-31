@@ -3,8 +3,8 @@
 function createFooting(g){
   'use strict'
   const {p,nm,part,names,island:[cx,cz,rx,rz]}=g
-  const eyeHeight=.98,radius=.19,head=1.15,step=.15
-  const stride=.055,guard=radius+.003
+  const eyeHeight=.98,radius=.19,step=.15
+  const stride=.055,guard=radius+.003,head=eyeHeight+guard
   const xmin=cx-rx,zmin=cz-rz,width=Math.ceil(rx*2)+1,height=Math.ceil(rz*2)+1
   const grid=new Array(width*height)
   const column=x=>Math.floor(x-xmin),row=z=>Math.floor(z-zmin)
@@ -14,6 +14,7 @@ function createFooting(g){
     n==='Stone - Median'?1.74:n==='Stone - Athletics'?1.684:
     n==='Stone - Basketball and badminton'?1.657:1.845)
   const skip=names.map(n=>/^Stone - (Street island|Street markings|Drainage)$/.test(n))
+  const median=names.indexOf('Stone - Median')
   const floors=names.map(n=>/^(Stone|West|East|Atrium|Stair|Rear|Field side|District - Stone)/.test(n))
   for(let k=0,i=0;i<p.length;i+=9,k++){
     const group=part[k]
@@ -46,8 +47,28 @@ function createFooting(g){
     }
     return y
   }
-  // Contact normal of the nearest face, edge or corner in the body-height
-  // band. Projecting sloping obstacles is conservative for overhanging foliage.
+  // Clip each edge to the walker's height band BEFORE projecting it. Otherwise
+  // the high end of a ramp blocks its foot, and overhead branches block paths.
+  // A triangle cut by two parallel planes has at most five vertices.
+  const polygon=new Float64Array(10)
+  function slice(i,low,high){
+    let n=0
+    for(let a=i+6,b=i;b<=i+6;a=b,b+=3){
+      const y=p[a+1],v=p[b+1]
+      if(y>=low&&y<=high){polygon[n++]=p[a];polygon[n++]=p[a+2]}
+      const first=y<v?low:high,last=y<v?high:low
+      for(let j=0;j<2;j++){
+        const plane=j===0?first:last
+        if((y<plane&&v>plane)||(y>plane&&v<plane)){
+          const t=(plane-y)/(v-y)
+          polygon[n++]=p[a]+t*(p[b]-p[a])
+          polygon[n++]=p[a+2]+t*(p[b+2]-p[a+2])
+        }
+      }
+    }
+    return n
+  }
+  // Contact normal of the nearest face, edge or corner in the body-height band.
   let nx=0,nz=0
   function probe(x,z){
     nx=nz=0
@@ -59,15 +80,17 @@ function createFooting(g){
     let best=guard*guard
     for(const i of cell.walls){
       if(Math.min(p[i+1],p[i+4],p[i+7])>y+head||Math.max(p[i+1],p[i+4],p[i+7])<=y+step)continue
+      // Retain the full toe of the raised traffic island as a road barrier.
+      const n=slice(i,part[i/9]===median?y:y+step,y+head)
       let s=0
-      for(let a=i+6,b=i;b<=i+6;a=b,b+=3){
-        const u=p[b]-p[a],v=p[b+2]-p[a+2],dx=x-p[a],dz=z-p[a+2]
+      for(let a=n-2,b=0;b<n;a=b,b+=2){
+        const u=polygon[b]-polygon[a],v=polygon[b+1]-polygon[a+1],dx=x-polygon[a],dz=z-polygon[a+1]
         const d=u*u+v*v,t=d?Math.min(1,Math.max(0,(u*dx+v*dz)/d)):0
         const ex=dx-u*t,ez=dz-v*t,dist=ex*ex+ez*ez
         if(dist<best){best=dist;nx=ex;nz=ez}
         s+=Math.sign(u*dz-v*dx)
       }
-      if(Math.abs(s)===3)return null
+      if(n>=6&&Math.abs(s)===n/2)return null
     }
     if(best<guard*guard)return null
     return {x,y,z}

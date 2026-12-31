@@ -145,6 +145,27 @@ def check_artifacts(files):
     check(len(terrain["routes"]) >= 5 and len(terrain["stops"]) >= 11 and
           terrain["clearance"]["min"] >= terrain["radius"], "Walking clearance")
     walk = record("inspection/foot/report.json")
+    fixes = "inspection/walkfix/"
+    replay, grade_walk, contact, grid, touch = [
+        record(fixes + name + ".json") for name in ("report", "grade", "edge", "grid", "touch")
+    ]
+    check(all(r["passed"] for r in (replay, grade_walk, contact, grid, touch)), "Retest walk repairs")
+    check(grid["glb"] == grade_walk["glb"] == contact["glb"] == geometry["sha256"]
+          and grid["solver"] == grade_walk["solver"] == terrain["solver"]
+          and grid["source"] == contact["source"] == digest(files["src/outskirts.js"]), "Walk source mismatch")
+    check(grid["near"] >= terrain["radius"] and grid["restored"] > 850000
+          and len(grade_walk["ramp"]) == 8 and len(grade_walk["replay"]) == 7, "Walking coverage")
+    check(touch["htmlSha256"] == replay["htmlSha256"] == geometry["htmlSha256"]
+          and not touch["errors"] and not replay["errors"], "Stale walk replay")
+    check(len(touch["buttons"]) == 6 and len(touch["arrows"]) >= 16 and len(touch["layout"]) >= 3,
+          "Retest touch interaction")
+    check(len(replay["shots"]) == 11 and fixes + "index.html" in files, "Missing walk comparisons")
+    for shot in replay["shots"]:
+        for variant in ("old", "now"):
+            key = fixes + f"{shot['id']}-{variant}.jpg"
+            check(shot[variant] == digest(files[key]), key)
+    for shot in touch["shots"]:
+        check(shot["sha256"] == digest(files[fixes + shot["file"]]), shot["file"])
     trail = record("inspection/foot/path.json")
     edge = record("inspection/outskirts/blender.json")
     background = record("inspection/outskirts/report.json")

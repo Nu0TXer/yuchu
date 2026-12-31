@@ -1070,7 +1070,7 @@
     ]
   },
   "right": {
-    "sha256": "cc41429c4e9e6a64e329d3488dda467c1b53682f467dcded73c1b0be435e6d67",
+    "sha256": "531d69a56d706e9df921a23ccf7b9ddbff4861c90093f861538415742709d614",
     "bytes": 13656836,
     "meshes": 74,
     "triangles": 283632,
@@ -2233,8 +2233,8 @@
           "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=116.7153%2C23.3933%2C19"
         ]
       ],
-      "meanDeltaRGB": 5.858,
-      "sha256": "0b516e9072e0ea10a4f2e3e27b897771622a2956e7150b730cdc6fb641708fbf"
+      "meanDeltaRGB": 5.863,
+      "sha256": "983ae0af880f704948477d5eb9a625afff2ef429804e0d75b185303543dbb50d"
     },
     {
       "filename": "02_全校俯视.png",
@@ -2275,8 +2275,8 @@
           "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=116.7153%2C23.3933%2C19"
         ]
       ],
-      "meanDeltaRGB": 11.62,
-      "sha256": "bffd779c1dc714782e468ab0e9d2447568088c9fb9431f588c05ff7f83fe5920"
+      "meanDeltaRGB": 11.623,
+      "sha256": "3f395f4373185c709b42ac89a77379e5ca3e441209c13e574b39463899f5c6a8"
     },
     {
       "filename": "03_正门街角.png",
@@ -2466,5 +2466,5 @@
       "sha256": "478924c60351f9684523822b66dbc4248a7f8964763de777ae28cd11c431a400"
     }
   ],
-  "overviewSha256": "bfdc10c5df6e162dbdb3f16f33bddef361cb43ca065b3a04ccb83f6c00c859e4"
+  "overviewSha256": "565b036f2512fd60559423cdbd2c56a53d70f4dfe667ae5034a823594a88b68e"
 }
