@@ -1,7 +1,7 @@
 {
   "url": "https://nu0txer.github.io/yuchu/",
-  "htmlSha256": "9a3b8d9c3410442fb94f6291284ad78b943e39289e10850b564ccfc04f2f7c6c",
-  "bytes": 17876232,
+  "htmlSha256": "5e0844ad180a3f27cb3b4f1891f0c759b2ed405c3923435a4511efae7c25018f",
+  "bytes": 17886617,
   "errors": [],
   "views": [
     {
@@ -140,7 +140,28 @@
         "e": -0.22,
         "x": 0,
         "y": 4.866296226993995,
-        "z": 23.2107755066939
+        "z": 23.184525506753637
+      },
+      "mode": 1,
+      "renderer": "WebGL2",
+      "dragPan": false,
+      "locked": false,
+      "district": true
+    },
+    {
+      "file": "rear.jpg",
+      "o": {
+        "name": "自由步行",
+        "foot": true,
+        "projection": "perspective",
+        "d": 10,
+        "w": 13.5,
+        "h": 13.5,
+        "a": 0,
+        "e": 0.15,
+        "x": -28.6,
+        "y": 1.1796186809860538,
+        "z": -101.88771077936042
       },
       "mode": 1,
       "renderer": "WebGL2",
@@ -150,9 +171,9 @@
     }
   ],
   "browser": "159.0.8154.113",
-  "embeddedSha256": "2330cd128add282c726218b16340e20df05b81b09cc1c62f04d5ce970b0b70d9",
-  "received": 17876232,
-  "receivedSha256": "9a3b8d9c3410442fb94f6291284ad78b943e39289e10850b564ccfc04f2f7c6c",
+  "embeddedSha256": "90f6a2b30dd8b6cdc6bd540a95cd30a612020b75645c186a60e723a0e5b87fc4",
+  "received": 17886617,
+  "receivedSha256": "5e0844ad180a3f27cb3b4f1891f0c759b2ed405c3923435a4511efae7c25018f",
   "status": 200,
   "streetStops": [
     {
@@ -193,24 +214,31 @@
     "inside": {
       "x": 0,
       "y": 1.7039999961853027,
-      "z": 32.969749999999955
+      "z": 32.94350000005969
     },
     "pillar": {
-      "x": -3.212499999999999,
+      "x": -3.1967500000000033,
       "y": 1.6979999542236328,
-      "z": 35.12087499999995
+      "z": 35.109750000059755
     },
-    "link": "https://nu0txer.github.io/yuchu/#yh/f,0,32.969749999999955,1,0,-0.22",
+    "link": "https://nu0txer.github.io/yuchu/#yh/f,0,32.94350000005969,1,0,-0.22",
+    "mapGap": 28.109375,
+    "mobilePhoto": [
+      1101,
+      2382
+    ],
     "touch": {
       "width": 390,
       "height": 844,
       "stopped": {
         "x": 0,
         "y": 1.7039999961853027,
-        "z": 32.27494999999964
+        "z": 32.41084999999959
       }
     }
   },
-  "completed": "2026-12-26T19:03:42.014Z",
+  "rearLink": "https://nu0txer.github.io/yuchu/#yh/f,-28.6,-92,1,0,0.15",
+  "resumeMs": 816.9999999761567,
+  "completed": "2026-12-31T12:28:16.889Z",
   "passed": true
 }
