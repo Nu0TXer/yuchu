@@ -1380,7 +1380,10 @@ def outdoors():
     m.group("Furniture - Street lighting")
     for x in (-22.4, 24.7):
         for z in (-57.26, -35.21, -19.1, -6.11, 4.75, 17.7, 28.5, 34.848):
-            post(x, z, 0.059, 2.971, "#506164", 0.063, 7)
+            # Keep the fixtures level. Extend shallow feet just under the
+            # paving, including the downhill edge of the seven-sided base.
+            base = min(0.063, sitework.grade(z, east=x > 0) - 0.004)
+            post(x, z, 0.059, 2.971, "#506164", base, 7)
             with part("Lamp - Opal"):
                 orb(x, 3.082, z, 0.168, "#ffed9b", 8, 4)
     for s in (-1, 1):

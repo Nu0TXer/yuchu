@@ -1,5 +1,5 @@
 {
-  "glb": "2330cd128add282c726218b16340e20df05b81b09cc1c62f04d5ce970b0b70d9",
+  "glb": "90f6a2b30dd8b6cdc6bd540a95cd30a612020b75645c186a60e723a0e5b87fc4",
   "frames": [
     {
       "file": "study-1.png",
@@ -33,7 +33,7 @@
       "height": 1280,
       "mode": 1,
       "lighting": "晴日",
-      "sha256": "6c9fabddedebde371a23f202e745d65412d4a12bd6ef88601f86f8d25bc2dd86",
+      "sha256": "9848bf2430411ce44100bcd7fe5c69977579beb81e73fc3443499d7ca1167270",
       "rgb": [
         127.02,
         122.41,
@@ -73,7 +73,7 @@
       "height": 1280,
       "mode": 1,
       "lighting": "晴日",
-      "sha256": "863a41de332584a1717acd81b9d7ed3c02fa21c073b73847823abfad4b1b7ff0",
+      "sha256": "bae3ff9b742b0df4e122711746a9aa838b346a62cd4e73cf4418a588f550e898",
       "rgb": [
         150.35,
         176.78,

@@ -1,0 +1,35 @@
+{
+  "htmlSha256": "5e0844ad180a3f27cb3b4f1891f0c759b2ed405c3923435a4511efae7c25018f",
+  "glb": "90f6a2b30dd8b6cdc6bd540a95cd30a612020b75645c186a60e723a0e5b87fc4",
+  "shots": [
+    {
+      "file": "pause.jpg",
+      "sha256": "f7e764706a942df4730970458011518f12f450b056582248339da72e7fdb71e7"
+    },
+    {
+      "file": "return.jpg",
+      "sha256": "3c54ab99c4929a37fa6ebe92649d1f44f464c1ae0f061984f2fe7e9df23ca8c5"
+    },
+    {
+      "file": "post.jpg",
+      "sha256": "61b0bd2705c45cebd34f884832c648e6eb5ebe74714f02d1d1d888c3956caf30"
+    },
+    {
+      "file": "rear.jpg",
+      "sha256": "8c973a3085219a8601af88315a1fb65b655f412ca27b3730fb4a3bf875cb135b"
+    },
+    {
+      "file": "overview.jpg",
+      "sha256": "812f48a179e305a297ca72218fe5ef38e0e0bb505fa5d634e5320d10ea60c5c9"
+    }
+  ],
+  "errors": [],
+  "passed": true,
+  "tour": {
+    "paused": 7373.200000047684,
+    "returned": 7373.200000047684,
+    "running": 7775.300000071526,
+    "secondReturn": 7775.300000071526
+  },
+  "edge": "#yh/f,-28.6,-92,1,0,0.15"
+}

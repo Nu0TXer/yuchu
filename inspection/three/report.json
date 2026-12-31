@@ -1,5 +1,5 @@
 {
-  "fileSha256": "2330cd128add282c726218b16340e20df05b81b09cc1c62f04d5ce970b0b70d9",
+  "fileSha256": "90f6a2b30dd8b6cdc6bd540a95cd30a612020b75645c186a60e723a0e5b87fc4",
   "chromium": "159.0.8154.113",
   "revision": "179",
   "meshes": 74,
@@ -401,7 +401,7 @@
       "name": "Furniture_-_Street_lighting",
       "material": "Porcelain and plaster",
       "triangles": 784,
-      "positionSha256": "3264b6c5bb46ed41f7d405d3b67285347c350c01e0f21740bed60196c830c0b4",
+      "positionSha256": "6a68520ba3b0141b5f3c989dbf39704456b9d06d60ba484f6c2a92a6644b6a30",
       "colorSha256": "23f61a0f9f1e3847e4644bf73ccaa423c47524585d017d78f0693206f28861b3"
     },
     {

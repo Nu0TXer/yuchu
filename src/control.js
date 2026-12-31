@@ -399,8 +399,12 @@ function enterFoot(raw=null){
   walker??=createWalker(g,viewer,draw)
   const share=raw&&walker.restore(raw)
   if(raw&&!share)return false
+  // Walking suspends the tour. Keep the timestamp of the last displayed
+  // frame, so time spent exploring never advances or restarts a shot.
+  const back=raw?null:{o,loc,overhead,compare,previous,dragPan,locked,
+    district:g.showDistrict,street,paused:paused||tour,elapsed}
   cancel();fingers.clear()
-  foot={back:raw?null:{o,loc,overhead,compare,previous,dragPan,locked,district:g.showDistrict,street}}
+  foot={back}
   street=null;previous=null;loc=0
   overhead=compare=dragPan=locked=false;g.showDistrict=true
   if(share)mode=share.t
@@ -413,7 +417,7 @@ function leaveFoot(){
   foot=null
   stop(note);el('toast').hidden=true
   if(back){
-    ;({o,loc,overhead,compare,previous,dragPan,locked,street}=back)
+    ;({o,loc,overhead,compare,previous,dragPan,locked,street,paused,elapsed}=back)
     g.showDistrict=back.district
   }else{loc=0;o={...scenes[0]};resetDrag()}
 }
@@ -703,8 +707,20 @@ el('save').onclick=()=>{
   if(!g)return
   pause()
   const c=document.createElement('canvas')
-  const w=c.width=overhead?1800:loc===0&&innerWidth>900?2560:2048,h=c.height=overhead?2480:loc===7?Math.round(w*.75):Math.round(w*.625)
-  const {pixels}=viewer.render(g,o,w,h,mode,(innerWidth<901||innerHeight<=560),false,true)
+  const small=innerWidth<901||innerHeight<=560
+  if(foot){
+    // The walking lens depends on aspect ratio. Keep its framing, with the
+    // same pixel budget as the previous fixed-size desktop and mobile photos.
+    const budget=small?2048*1280:2560*1600
+    const scale=Math.min(2560/Math.max(innerWidth,innerHeight),Math.sqrt(budget/(innerWidth*innerHeight)))
+    c.width=Math.max(1,Math.round(innerWidth*scale))
+    c.height=Math.max(1,Math.round(innerHeight*scale))
+  }else{
+    c.width=overhead?1800:loc===0&&innerWidth>900?2560:2048
+    c.height=overhead?2480:loc===7?Math.round(c.width*.75):Math.round(c.width*.625)
+  }
+  const {width:w,height:h}=c
+  const {pixels}=viewer.render(g,o,w,h,mode,small,false,true)
   c.getContext('2d').putImageData(new ImageData(pixels,w,h),0,0)
   popup(true,c.toDataURL('image/png'))
 }

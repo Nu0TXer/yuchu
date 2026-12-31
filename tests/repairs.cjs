@@ -1,0 +1,78 @@
+// Reproduce the paused/running tour round trip and record the two ground views.
+const {fs,path,assert,sharp,launch,root,dir,save,thumbnailSheet}=require('./util.cjs')
+const {digest}=require('./model.cjs')
+const {geometry,r}=require('./frames.cjs')
+const {pathToFileURL}=require('node:url')
+const out=dir('inspection/repairs')
+const html=path.join(root,'dist/index.html'),url=pathToFileURL(html).href
+const glb=fs.readFileSync(path.join(root,'yuhuai.glb'))
+const report={htmlSha256:digest(fs.readFileSync(html)),glb:digest(glb),shots:[],errors:[],passed:false}
+async function main(){
+  const browser=await launch()
+  try{
+    const p=await browser.newPage({offline:true,viewport:{width:1130,height:710}})
+    p.on('pageerror',e=>report.errors.push(e.message))
+    const state=()=>p.evaluate(()=>yh.state())
+    const shot=async name=>p.screenshot({type:'jpeg',quality:94,path:path.join(out,name+'.jpg')})
+    await p.goto(url)
+    await p.waitForFunction(()=>window.yh?.state().ready)
+    const home=await state()
+    await p.click('#tour')
+    await p.waitForFunction(()=>yh.state().elapsed>=7350)
+    await p.click('#tour')
+    const pause=await state()
+    assert(pause.paused&&!pause.tour)
+    await shot('pause')
+    await p.click('#foot')
+    await p.keyboard.down('w')
+    await p.waitForFunction(()=>yh.state().foot.z<44.8)
+    await p.keyboard.up('w')
+    await p.click('#footReset')
+    await p.keyboard.press('Escape')
+    const back=await state()
+    assert(!back.foot&&back.paused&&!back.tour)
+    assert.deepEqual(back.o,pause.o)
+    assert.equal(back.elapsed,pause.elapsed)
+    assert.equal(await p.textContent('#tourText'),'继续导览')
+    await shot('return')
+    await p.click('#tour')
+    await p.waitForFunction(ms=>yh.state().elapsed>ms+400,pause.elapsed,{timeout:4000})
+    const active=await p.evaluate(()=>{
+      const s=yh.state()
+      document.getElementById('foot').click()
+      return s
+    })
+    assert(active.tour&&(await state()).foot)
+    await p.click('#footExit')
+    const again=await state()
+    assert(again.paused&&!again.tour&&!again.foot)
+    assert.equal(again.elapsed,active.elapsed)
+    assert.deepEqual(again.o,active.o)
+    report.tour={paused:pause.elapsed,returned:back.elapsed,running:active.elapsed,secondReturn:again.elapsed}
+    await p.keyboard.press('0')
+    const reset=await state()
+    assert(!reset.tour&&!reset.paused&&reset.elapsed===0)
+    assert.deepEqual(reset.o,home.o)
+    await p.setViewportSize({width:1200,height:750})
+    report.edge='#yh/f,-28.6,-92,1,0,0.15'
+    await p.goto(url+report.edge)
+    await p.waitForFunction(()=>yh.state().foot)
+    assert.equal(await p.evaluate(()=>yh.shareCode()),report.edge)
+    await p.waitForTimeout(420)
+    await shot('rear')
+    await p.goto(url+'#yh/f,10.76,28.8,1,0,0')
+    await p.waitForFunction(()=>!yh.state().foot)
+    assert.deepEqual((await state()).o,home.o)
+    const {pixels}=r.render(geometry(glb),{projection:'perspective',x:24.7,y:1.71,z:-35.21,a:0,e:0,d:.59,w:.59,h:.323},980,540,1,false,false,true)
+    await sharp(Buffer.from(pixels),{raw:{width:980,height:540,channels:4}}).jpeg({quality:95}).toFile(path.join(out,'post.jpg'))
+    const files=['pause.jpg','return.jpg','post.jpg','rear.jpg']
+    await thumbnailSheet(files.map(f=>path.join(out,f)),path.join(out,'overview.jpg'),2,540,340)
+    for(const file of [...files,'overview.jpg'])report.shots.push({file,sha256:digest(fs.readFileSync(path.join(out,file)))})
+    assert.deepEqual(report.errors,[])
+    assert.equal(report.htmlSha256,digest(fs.readFileSync(html)))
+    report.passed=true
+    console.log('PASS tour, rear walk, invalid tower and lamp close-up',report.tour)
+  }catch(error){report.errors.push(String(error));throw error}
+  finally{save(path.join(out,'report.json'),report);await browser.close()}
+}
+main().catch(error=>{console.error(error);process.exitCode=1})

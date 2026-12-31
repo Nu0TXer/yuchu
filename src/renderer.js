@@ -97,6 +97,148 @@ const ModelViewer=(()=>{
         if(this.visibleSize!==limit){this.visibleSize=limit;this.cache=null}
       },names:parts.map(i=>i.name),diameter:2.03*Math.sqrt(span)+3,bounds:new Float32Array(p.length)}
   }
+  // A view-only streetscape outside the model footprint. It supplies parallax
+  // and a horizon at pedestrian height. No survey or walking area is implied.
+  // Only the four open margins of the board are used. Both renderers share
+  // the same triangles, daylight, window lights and a separate shadow map.
+  function outskirts(g){
+    if(g.outskirts)return g.outskirts
+    const [cx,cz,rx,rz]=g.island
+    const p=[],nm=[],col=[],light=[],palette=new Map()
+    let seed=1645,span=0
+    const rand=()=>((seed=Math.imul(seed,1664525)+1013904223|0)>>>0)/4294967296
+    const pick=a=>a[Math.floor(rand()*a.length)]
+    function tri(a,b,c,colour,lit=0){
+      const u=b[0]-a[0],v=b[1]-a[1],w=b[2]-a[2]
+      const x=c[0]-a[0],y=c[1]-a[1],z=c[2]-a[2]
+      const i=v*z-w*y,j=w*x-u*z,k=u*y-v*x,d=Math.hypot(i,j,k)
+      nm.push(i/d,j/d,k/d);p.push(...a,...b,...c)
+      if(!palette.has(colour))palette.set(colour,rgb(colour))
+      col.push(...palette.get(colour));light.push(lit)
+    }
+    function quad(a,b,c,d,paint,lit){
+      tri(a,b,c,paint,lit);tri(c,d,a,paint,lit)
+    }
+    for(const [nx,nz] of [[0,-1],[1,0],[0,1],[-1,0]]){
+      const span=nz?rx:rz,edge=nz?rz:rx
+      // Local u runs along each edge. v always points away from campus.
+      function point(u,v,h){
+        return [cx+nx*(edge+v)-nz*u,1.56+h,cz+nz*(edge+v)+nx*u]
+      }
+      function band(a,b,h,colour){
+        quad(point(-span-a,a,h),point(span+a,a,h),
+          point(span+b,b,h),point(-span-b,b,h),colour)
+      }
+      function facade(a,b,v,h,t,paint,lit){
+        quad(point(a,v,h),point(b,v,h),point(b,v,t),point(a,v,t),paint,lit)
+      }
+      function box(u,v,h,w,d,y,paint){
+        const l=u-w/2,r=u+w/2,f=v-d/2,b=v+d/2,t=h+y
+        const ul=point(l,f,t),ur=point(r,f,t),bl=point(l,b,t),br=point(r,b,t)
+        facade(l,r,f,h,t,paint);facade(l,r,b,h,t,paint)
+        quad(point(l,f,h),ul,bl,point(l,b,h),paint)
+        quad(point(r,f,h),ur,br,point(r,b,h),paint)
+        quad(ul,ur,br,bl,paint)
+      }
+      // A mitred loop avoids a break when looking diagonally past a corner.
+      band(-2,1.77,0,'a1b965')
+      band(1.77,1.94,0,'c9c6b8')
+      facade(-span-1.94,span+1.94,1.94,-.09,0,'bab9af')
+      band(1.94,10.3,-.09,'7c8b91')
+      band(2.33,2.41,-.08,'e8e7d5')
+      band(9.83,9.91,-.08,'e8e7d5')
+      band(10.3,10.53,0,'cdc9be')
+      facade(-span-10.3,span+10.3,10.3,-.09,0,'bab9af')
+      band(10.53,105,0,'c6bfaf')
+      for(let x=-span-5;x<span+5;x+=4.5)
+        quad(point(x,6.1,-.08),point(x+2,6.1,-.08),point(x+2,6.21,-.08),point(x,6.21,-.08),'e4d8b5')
+      // Irregular low-poly crowns, with the tree base on the raised verge.
+      function tree(u,v,h){
+        box(u,v,0,.19,.19,h*.7,'756353')
+        const colour=pick(['618955','527d53','698756','4b8061','48745c'])
+        const cap=point(u,v,h),base=point(u,v,.48*h),a=[],b=[]
+        for(let n=0;n<6;n++){
+          const t=n*Math.PI/3,r=h*(.24+rand()*.1)
+          const x=r*Math.cos(t),z=r*Math.sin(t)
+          a.push(point(u+x,v+z,h*(.61+rand()*.09)))
+          b.push(point(u+.65*x-.28*z,v+.65*z+.28*x,h*(.84+rand()*.09)))
+        }
+        for(let i=0;i<6;i++){
+          const j=(i+1)%6
+          tri(base,a[j],a[i],colour);quad(a[i],a[j],b[j],b[i],colour)
+          tri(cap,b[i],b[j],colour)
+        }
+      }
+      for(let u=-span+2;u<span;u+=6+rand()*2){
+        tree(u,1,3.6+rand()*1.5)
+        if(rand()<.48)box(u+1.6,1,0,2.9,.8,.36,'699052')
+      }
+      for(let u=-span-8;u<span+9;u+=4.5+rand()*1.6)tree(u,11.7,4.3+rand()*2.4)
+      for(let u=-span;u<span;u+=23){
+        box(u,11,0,.12,.12,4.8,'76878a')
+        box(u,10.42,4.72,.12,1.28,.13,'879a99')
+        facade(u-.17,u+.17,9.76,4.62,4.8,'fff1ca',255)
+      }
+      // Keep cars along the far curb so they do not obscure the street.
+      for(const [i,u] of [-span*.72,-span*.61,-span*.15,span*.44,span*.53].entries()){
+        const v=9.05,paint=['8f5347','d1d2c9','49626e','d9d7c7','747b7d'][i]
+        box(u,v,.045,2.85,1.15,.48,paint)
+        for(const side of [-1,1]){
+          const a=point(u-1,v+side*.52,.52),b=point(u+1.14,v+side*.52,.52)
+          const c=point(u+.83,v+side*.46,.89),d=point(u-.62,v+side*.46,.89)
+          quad(a,b,c,d,'435865')
+          quad(a,d,point(u-.62,v,.89),point(u-1,v,.52),'526475')
+          quad(b,c,point(u+.83,v,.89),point(u+1.14,v,.52),'526475')
+        }
+        box(u+.105,v,.89,1.45,.93,.07,paint)
+        for(const x of [-.91,.91]){
+          const wheel=(a,r,z)=>point(u+x+r*Math.cos(a),v+z,.11+r*Math.sin(a))
+          for(let n=0;n<10;n++){
+            const a=n*Math.PI/5,b=a+Math.PI/5
+            quad(wheel(a,.2,-.59),wheel(b,.2,-.59),wheel(b,.2,.59),wheel(a,.2,.59),'353b44')
+            tri(wheel(a,.2,-.59),wheel(b,.2,-.59),wheel(0,0,-.59),'353b44')
+            tri(wheel(a,.1,-.6),wheel(b,.1,-.6),wheel(0,0,-.6),'939b9f')
+          }
+        }
+        quad(point(u+.04,v-.53,.52),point(u+.12,v-.53,.52),point(u+.12,v-.47,.89),point(u+.04,v-.47,.89),paint)
+        facade(u-1.42,u-1.19,v-.58,.34,.47,'e4dec7')
+        facade(u+1.27,u+1.42,v-.58,.3,.47,'b9523a')
+      }
+      // Staggered terraces, a few open shop bays and a second skyline.
+      let left=-span-15
+      while(left<span+13){
+        const bays=4+Math.floor(rand()*4),w=2.3*bays,f=16+rand()*6
+        const floors=4+Math.floor(rand()*5),h=2.04*floors,centre=left+w/2
+        const wall=pick(['d5d0bd','cbccc5','e3dcc9','ccb2a1','ccc4b6','d5caba'])
+        box(centre,f+4,0,w,8,h,wall)
+        box(centre,f+4,h,w+.3,8.3,.22,'e7e4d5')
+        box(centre+w*(rand()-.5)*.5,f+3,h+.22,3.2,2.5,1.26,'c4c3b9')
+        for(let j=0;j<floors;j++){
+          const y=2.04*j
+          for(let i=0;i<bays;i++){
+            const u=left+i*2.3+.32
+            const lit=rand()<.36?140+Math.floor(rand()*84):0
+            facade(u,u+1.65,f-.025,y+(j?.58:.05),y+1.68,pick(['6c8189','576c74','8a9a9e','748c92']),lit)
+            facade(u+.86,u+.94,f-.04,y+.56,y+1.68,'d4d1be')
+          }
+          box(centre,f-.08,y+1.89,w,.28,.135,'e2e0d1')
+        }
+        if(rand()<.6)box(centre,f-.57,1.78,w+.1,1.15,.15,pick(['997560','648381','798b98']))
+        left+=w+.45+rand()*2.6
+      }
+      for(let u=-span-29;u<span+38;u+=16+rand()*6){
+        const f=49+rand()*29,h=18+Math.floor(rand()*20)
+        box(u,f+6,0,15,12,h,pick(['b6c2c3','c8cec6','c9c5bd']))
+        for(let y=4;y<h-1;y+=2.2)facade(u-6.7,u+6.7,f-.08,y,y+1,'889da7')
+        box(u+1.76,f-.26,0,1.75,.58,h+.65,'ced0c7')
+      }
+    }
+    for(let i=0;i<p.length;i+=3)span=Math.max(span,p[i]**2+(p[i+1]-6)**2+p[i+2]**2)
+    const size=p.length/3
+    return g.outskirts={distant:true,island:g.island,p:new Float32Array(p),nm:new Float32Array(nm),
+      col:new Uint8ClampedArray(col),light:new Uint8Array(light),surface:new Uint8Array(size/3),
+      diameter:2.03*Math.sqrt(span)+3,size,visibleSize:size,bounds:new Float32Array(p.length)}
+  }
   // Sutherland–Hodgman clipping in camera space, used only for the few triangles
   // intersecting the eye plane. Projected z is affine in screen coordinates.
   function clip(v,j,c,f,scan,id){
@@ -201,6 +343,14 @@ const ModelViewer=(()=>{
     const t=themes[mode],camV=cam(o,w,h,small,clean,rect),C=camV.b,T=camV.t,D=camV.d
     const {map,light,ns}=shadow(g,t,small),L=light.b,eye=C[2],sun=L[2]
     if(!g.frame||g.frame.w!==w||g.frame.h!==h)g.frame={w,h,ids:new Uint32Array(w*h),z:new Float32Array(w*h),pixels:new Uint8ClampedArray(w*h*4)}
+    const backdrop=camV.foot&&!g.distant
+    if(backdrop){
+      // Reuse the framebuffer; depthPass resets depth before the GLB pass.
+      const town=outskirts(g)
+      town.frame=g.frame
+      render(town,o,w,h,mode,true,fast,clean,rect)
+      town.frame=null
+    }
     const {ids,z,pixels}=g.frame
     depthPass(g,camV,w,h,ids,z,fast)
     let lut=g.lut||(g.lut=new Float32Array(g.size*2)),N=g.nm,co=g.col
@@ -222,7 +372,7 @@ const ModelViewer=(()=>{
         const fill=.81+.166*y-.046*x+.022*d
         const lambert=Math.max(0,x*sun[0]+y*sun[1]+d*sun[2])
         const direct=Math.pow(lambert,.637)*.98
-        bias[i/3]=Math.min(.53,.99/light.k/Math.max(.085,lambert))
+        bias[i/3]=Math.min(g.distant?2:.53,(g.distant?1.35:.99)/light.k/Math.max(.085,lambert))
         const glow=mode===3?g.light[i/3]:0
         const material=g.surface[i/3],gloss=material>0&&material<3
         const fresnel=gloss?(1-Math.min(1,Math.abs(x*eye[0]+y*eye[1]+d*eye[2])))**2:0
@@ -284,6 +434,7 @@ const ModelViewer=(()=>{
           }
         }
         if(depth===EMPTY){
+          if(backdrop)continue
           let streak=fast?0:(rand()-.5)*1.7
           let contact=0
           if(showShadow){
@@ -315,7 +466,8 @@ const ModelViewer=(()=>{
           ao-=occlusion*((z[index+radius]>cutoff?1:0)+(z[index-radius]>cutoff?1:0)+(z[index+near]>cutoff?1:0)+(z[index-near]>cutoff?1:0))
         }
         const f=ids[index]*6
-        const fog=clamp((D?ds-Math.max(6,D-54):6-depth)*.00175*t.haze,0,.14)
+        const fog=g.distant?clamp((ds-6)*.006*t.haze,0,.48):
+          clamp((D?ds-Math.max(6,D-54):6-depth)*.00175*t.haze,0,.14)
         let gain=ao*(1-fog)
         pixels[d]=(lut[f]+sh*lut[f+3])*gain+fog*top[0]
         pixels[d+1]=(lut[f+1]+sh*lut[f+4])*gain+fog*top[1]
@@ -324,6 +476,6 @@ const ModelViewer=(()=>{
     }
     return {pixels,camV}
   }
-  return {model,render,pt,cam,scenes,themes,tags,shadow,basis,rgb,dot,NEAR}
+  return {model,render,pt,cam,scenes,themes,tags,shadow,basis,rgb,dot,NEAR,outskirts}
 })()
 if(typeof module!=='undefined')module.exports=ModelViewer

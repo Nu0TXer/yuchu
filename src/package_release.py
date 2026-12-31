@@ -145,6 +145,16 @@ def check_artifacts(files):
           terrain["clearance"]["min"] >= terrain["radius"], "Walking clearance")
     walk = record("inspection/foot/report.json")
     trail = record("inspection/foot/path.json")
+    for suite in ("mobilefix", "repairs"):
+        result = record(f"inspection/{suite}/report.json")
+        check(result["passed"] and not result["errors"] and result["htmlSha256"] == digest(PAGE),
+              f"Retest {suite}")
+        for shot in result["shots"]:
+            check(shot["sha256"] == digest(files[f"inspection/{suite}/" + shot["file"]]), shot["file"])
+        if suite == "mobilefix":
+            check(len(result["layout"]) >= 10 and len(result["photos"]) == 3, "Mobile coverage")
+        else:
+            check(result["glb"] == geometry["sha256"], "Retest ground views")
     for result in (walk, trail):
         check(result["passed"] and not result["errors"] and result["htmlSha256"] == digest(PAGE),
               "Retest first-person controls and the field route")

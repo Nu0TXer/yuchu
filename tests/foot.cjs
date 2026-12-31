@@ -130,8 +130,9 @@ async function finish(p,log,initial){
   assert.equal(await code(p),log.link,'直接访问分享链接未还原步行视角')
   await active(p)
   if(log.id==='desktop'){
-    // The first value is inside a gate pier, the second past the model edge.
-    const bad=['-3.296,36,1,0,0','999,0,1,0,0','0,48,5,0,0','0,48,1,0,1.5',
+    // Sealed tower and planter interiors, a gate pier, outside the model and malformed codes.
+    const bad=['10.76,28.8,1,0,0','-10.76,28.8,1,0,0','2.3,20.2,1,0,0','-2.3,20.2,1,0,0',
+      '-3.296,36,1,0,0','999,0,1,0,0','0,48,5,0,0','0,48,1,0,1.5',
       '0,48,1,NaN,0','0,,1,0,0','0,48,1,0,0,0']
     for(const values of bad){
       await p.goto(base+'#yh/f,'+values)

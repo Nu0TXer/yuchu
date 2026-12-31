@@ -12,7 +12,7 @@ function createCampusGL(canvas,viewer,g){
   uniform vec3 X,Y,Z,eye,target,skyTop,skyBottom,sun,shade,tint,L,lx,ly;
   uniform vec2 size,center;
   uniform vec4 island;
-  uniform float k,d,night,haze,shadowK,nearZ,ns,onFoot;
+  uniform float k,d,night,haze,shadowK,nearZ,ns,onFoot,distant;
   float project(float t){
     const float farZ=512.;
     return ((farZ+nearZ)*t-2.*farZ*nearZ)/(farZ-nearZ);
@@ -36,7 +36,7 @@ function createCampusGL(canvas,viewer,g){
     vec3 normal=material.xyz;
     vec3 N=(dot(normal,d>0.?eye-p:Z)<0.)?-normal:normal;
     float cosine=max(0.,dot(N,L));
-    float bias=min(.53,.99/shadowK/max(.085,cosine));
+    float bias=min(distant>0.?2.:.53,(distant>0.?1.35:.99)/shadowK/max(.085,cosine));
     vec3 t0=p-vec3(0.,6.,0.);
     shadowPos=vec3(ns*.5+shadowK*vec2(dot(lx,t0),dot(ly,t0)),dot(p,L)+bias);
     float fill=.81+.166*N.y-.046*N.x+.022*N.z;
@@ -69,7 +69,8 @@ function createCampusGL(canvas,viewer,g){
     vec2 f=fract(shadowPos.xy);
     float s=mix(mix(sampleLight(p),sampleLight(p+ivec2(1,0)),f.x),
                 mix(sampleLight(p+ivec2(0,1)),sampleLight(p+ivec2(1,1)),f.x),f.y);
-    frag=vec4(mix(ambient+s*direct,skyTop,clamp(depth*.00175*haze,0.,.14)),1.);
+    float fog=distant>0.?clamp(depth*.006*haze,0.,.48):clamp(depth*.00175*haze,0.,.14);
+    frag=vec4(mix(ambient+s*direct,skyTop,fog),1.);
   }`
   const skyVertex=shared+`
   void main(){
@@ -127,46 +128,47 @@ function createCampusGL(canvas,viewer,g){
     return {p,uniforms}
   }
   const building=link(vertex,fragment),background=link(skyVertex,skyFrag)
-  const colors=new Uint8Array(g.size*4),normals=new Int8Array(g.size*4)
-  let sparse=[],sparseCampus=0
-  for(let i=0;i<g.size;i+=3){
-    for(let j=0;j<3;j++){
-      for(let n=0;n<3;n++){
-        colors[(i+j)*4+n]=g.col[i+n]
-        normals[(i+j)*4+n]=Math.round(127*g.nm[i+n])
+  function upload(g){
+    const vao=gl.createVertexArray()
+    gl.bindVertexArray(vao)
+    const colors=new Uint8Array(g.size*4),normals=new Int8Array(g.size*4)
+    let sparse=[],sparseCampus=0
+    for(let i=0;i<g.size;i+=3){
+      for(let j=0;j<3;j++){
+        for(let n=0;n<3;n++){
+          colors[(i+j)*4+n]=g.col[i+n]
+          normals[(i+j)*4+n]=Math.round(127*g.nm[i+n])
+        }
+        colors[(i+j)*4+3]=g.light[i/3]
+        normals[(i+j)*4+3]=g.surface[i/3]
       }
-      colors[(i+j)*4+3]=g.light[i/3]
-      normals[(i+j)*4+3]=g.surface[i/3]
+      const p=g.p,s=i*3
+      // Tiny end caps and twigs can be skipped when much smaller than one pixel.
+      let max=0
+      for(let k=0;k<3;k++)max=Math.max(max,Math.abs(p[s+k]-p[s+k+3]),Math.abs(p[s+k]-p[s+k+6]))
+      if(max>.085)sparse.push(i,i+1,i+2)
+      if(i+3===g.campusSize)sparseCampus=sparse.length
     }
-    const p=g.p,s=i*3
-    // Tiny end caps and twigs can be skipped when much smaller than one pixel.
-    let max=0
-    for(let k=0;k<3;k++)max=Math.max(max,Math.abs(p[s+k]-p[s+k+3]),Math.abs(p[s+k]-p[s+k+6]))
-    if(max>.085)sparse.push(i,i+1,i+2)
-    if(i+3===g.campusSize)sparseCampus=sparse.length
+    for(const [loc,data,n,type] of [[0,g.p,3,gl.FLOAT],[1,normals,4,gl.BYTE],[2,colors,4,gl.UNSIGNED_BYTE]]){
+      const buf=gl.createBuffer()
+      gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW)
+      gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,n,type,loc!==0,0,0)
+    }
+    const sparseCount=sparse.length
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer())
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint32Array(sparse),gl.STATIC_DRAW)
+    sparse=null
+    const texture=gl.createTexture()
+    gl.bindTexture(gl.TEXTURE_2D,texture)
+    for(const id of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,id,gl.NEAREST)
+    gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL)
+    return {vao,texture,sparseCount,sparseCampus}
   }
-  for(const [loc,data,n,type] of [[0,g.p,3,gl.FLOAT],[1,normals,4,gl.BYTE],[2,colors,4,gl.UNSIGNED_BYTE]]){
-    const buf=gl.createBuffer()
-    gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW)
-    gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,n,type,loc!==0,0,0)
-  }
-  const sparseCount=sparse.length
-  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer())
-  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint32Array(sparse),gl.STATIC_DRAW)
-  sparse=null
-  const texture=gl.createTexture()
-  gl.bindTexture(gl.TEXTURE_2D,texture)
-  for(const id of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,id,gl.NEAREST)
-  gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL)
-  let previous
+  const main=upload(g)
+  let skyline
   return function draw(o,w,h,mode,small,quick,rect){
     const c=viewer.cam(o,w,h,small,false,rect)
-    const t=viewer.themes[mode],s=viewer.shadow(g,t,small),{ns,light}=s
-    if(s!==previous){
-      gl.bindTexture(gl.TEXTURE_2D,texture)
-      gl.texImage2D(gl.TEXTURE_2D,0,gl.R32F,ns,ns,0,gl.RED,gl.FLOAT,s.map)
-      previous=s
-    }
+    const t=viewer.themes[mode]
     gl.viewport(0,0,w,h)
     gl.clear(gl.DEPTH_BUFFER_BIT)
     const rgb=v=>viewer.rgb(v).map(x=>x/255)
@@ -174,7 +176,8 @@ function createCampusGL(canvas,viewer,g){
     // a street-level near plane would round thin road markings into the asphalt.
     const axis=c.b[2],minDepth=c.d+axis[0]*c.t[0]+axis[1]*(c.t[1]-6)+axis[2]*c.t[2]-g.diameter*.5
     const nearZ=c.d>=100?Math.max(viewer.NEAR,Math.min(12,minDepth)):viewer.NEAR
-    const values={island:g.island,size:[w,h],center:[c.cx,c.cy],k:c.k,d:c.d,nearZ,target:c.t,eye:c.eye,X:c.b[0],Y:c.b[1],Z:c.b[2],lx:light.b[0],ly:light.b[1],L:light.b[2],skyTop:rgb(c.d?t.sky:t.top),skyBottom:rgb(c.d?t.horizon:t.bot),shade:t.shade,sun:t.sun,tint:t.tint.map(x=>x/255),night:mode===3?1:0,haze:t.haze,shadowK:light.k,ns}
+    const values={island:g.island,size:[w,h],center:[c.cx,c.cy],k:c.k,d:c.d,nearZ,target:c.t,eye:c.eye,X:c.b[0],Y:c.b[1],Z:c.b[2],skyTop:rgb(c.d?t.sky:t.top),skyBottom:rgb(c.d?t.horizon:t.bot),shade:t.shade,sun:t.sun,tint:t.tint.map(x=>x/255),night:mode===3?1:0,haze:t.haze}
+    values.L=viewer.basis(t.a,t.e)[2]
     values.onFoot=c.foot?1:0
     function use({p,uniforms}){
       gl.useProgram(p)
@@ -189,9 +192,26 @@ function createCampusGL(canvas,viewer,g){
     }
     use(background)
     gl.drawArrays(gl.TRIANGLES,0,3)
-    use(building)
-    if(quick&&(!c.d||c.d>=100)&&c.k<8)gl.drawElements(gl.TRIANGLES,g.showDistrict?sparseCount:sparseCampus,gl.UNSIGNED_INT,0)
-    else gl.drawArrays(gl.TRIANGLES,0,g.visibleSize)
+    function layer(scene,buffers){
+      const s=viewer.shadow(scene,t,scene.distant||small),{ns,light}=s
+      gl.bindVertexArray(buffers.vao)
+      gl.bindTexture(gl.TEXTURE_2D,buffers.texture)
+      if(s!==buffers.previous){
+        gl.texImage2D(gl.TEXTURE_2D,0,gl.R32F,ns,ns,0,gl.RED,gl.FLOAT,s.map)
+        buffers.previous=s
+      }
+      Object.assign(values,{lx:light.b[0],ly:light.b[1],L:light.b[2],shadowK:light.k,ns,distant:scene.distant?1:0})
+      use(building)
+      if(quick&&(!c.d||c.d>=100)&&c.k<8)gl.drawElements(gl.TRIANGLES,g.showDistrict?buffers.sparseCount:buffers.sparseCampus,gl.UNSIGNED_INT,0)
+      else gl.drawArrays(gl.TRIANGLES,0,scene.visibleSize)
+    }
+    if(c.foot){
+      const town=viewer.outskirts(g)
+      skyline??=upload(town)
+      layer(town,skyline)
+      gl.clear(gl.DEPTH_BUFFER_BIT)
+    }
+    layer(g,main)
     return c
   }
 }

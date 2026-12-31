@@ -28,7 +28,33 @@ const bytes=last.flatMap(code=>{
   return [Buffer.from(word),utf16,Buffer.from(utf16).swap16(),Buffer.from(Buffer.from(word).toString('base64'))]
 })
 
+// PNG IDAT is a compressed pixel stream. A four-byte UTF-16 match in it is
+// unrelated to the picture's text. Keep all metadata and also check the
+// decoded text of compressed zTXt and international iTXt records.
+function pngMetadata(data){
+  if(!data.subarray(0,8).equals(Buffer.from('89504e470d0a1a0a','hex')))return data
+  const fields=[]
+  for(let at=8;at<data.length;){
+    const end=at+12+data.readUInt32BE(at)
+    if(end>data.length)throw Error('Truncated PNG chunk')
+    const type=data.toString('ascii',at+4,at+8),body=data.subarray(at+8,end-4)
+    if(type!=='IDAT')fields.push(data.subarray(at,end))
+    if(type==='zTXt'||type==='iTXt'){
+      const flag=body.indexOf(0)+1
+      if(type==='zTXt')fields.push(zlib.inflateSync(body.subarray(flag+1)))
+      else if(body[flag]===1){
+        const languageEnd=body.indexOf(0,flag+2),titleEnd=body.indexOf(0,languageEnd+1)
+        fields.push(zlib.inflateSync(body.subarray(titleEnd+1)))
+      }
+    }
+    at=end
+    if(type==='IEND'){fields.push(data.subarray(end));break}
+  }
+  return Buffer.concat(fields)
+}
+
 function scanData(name,data){
+  if(name.endsWith('.png'))data=pngMetadata(data)
   if(name.endsWith('.blend')){
     if(data.readUInt32LE(0)===0xfd2fb528){
       if(!zlib.zstdDecompressSync){

@@ -13,9 +13,13 @@ const poses=[
   ['field',14,2.63,-28,Math.PI,-.13],
   ['curb',-25.9,2.586,-12,-1.4,1.18],
   ['sky',5,2.68,15,-1.8,-1.3],
-  ['edge',-53,2.586,44,1.57,.22]
+  ['edge',-53,2.586,44,1.57,.22],
+  ['rear',-28.6,2.677,-92,0,.15],
+  ['dawn',-28.6,2.677,-92,-.35,-.1,360,780,0],
+  ['east',57,2.677,46,-1.57,.05,640,360,2],
+  ['south',1,2.677,65,Math.PI,-.13,640,360,3]
 ]
-function shot([name,x,y,z,a,e,W=640,H=360]){
+function shot([name,x,y,z,a,e,W=640,H=360,mode=1]){
   const d=10,n=r.basis(a,e)[2]
   const o={projection:'perspective',d,foot:true,w:13.5,h:13.5,a,e,
     x:x-d*n[0],y:y-d*n[1],z:z-d*n[2]}
@@ -27,20 +31,26 @@ function shot([name,x,y,z,a,e,W=640,H=360]){
   assert(Math.abs(point(1.01*r.NEAR)[0]-c.cx)<1e-6)
   const fov=Math.atan(W/(2*c.d*c.k))*360/Math.PI
   assert(fov>55&&fov<95)
-  return {name,o,W,H}
+  return {name,o,W,H,mode}
 }
-function reference({name,o,W,H},fast){
+function reference({name,o,W,H,mode},fast){
   const c=r.cam(o,W,H)
   const full={...o,foot:false,w:W/c.k,h:H/c.k}
-  r.render(g,full,W,H,1,false,fast,true)
+  r.render(g,full,W,H,mode,false,fast,true)
   const depth=g.frame.z.slice(),ids=g.frame.ids.slice(),before=g.frame.pixels.slice()
-  const {pixels}=r.render(g,o,W,H,1,false,fast,true)
+  const {pixels}=r.render(g,o,W,H,mode,false,fast,true)
+  let streetEdges=0
   for(let i=0;i<depth.length;i++){
     if(depth[i]!==g.frame.z[i])throw Error(name+' incorrect depth at '+i)
-    if(depth[i]<0)continue // Outside the GLB the two modes use different ground backdrops.
+    if(depth[i]<0){
+      // Blank sky or a flat ground gradient cannot replace the street.
+      if(i%W&&depth[i-1]<0&&Math.abs(pixels[4*i+1]-pixels[4*i-3])>25)streetEdges++
+      continue
+    }
     if(g.frame.ids[i]!==ids[i])throw Error(name+' hidden face at '+i)
     for(let k=i*4;k<i*4+3;k++)if(pixels[k]!==before[k])throw Error(name+' shading mismatch at '+i)
   }
+  if(name==='rear'||name==='edge')assert(streetEdges>W*H*.004,'missing street at '+name)
   return Buffer.from(pixels)
 }
 async function main(){
@@ -64,10 +74,10 @@ async function main(){
     if(!active){console.warn('SKIP WebGL2 context unavailable');return}
     for(const [i,params] of shots.entries()){
       const {name,W,H}=params
-      const raw=await page.evaluate(({W,H,o})=>{
+      const raw=await page.evaluate(({W,H,o,mode})=>{
         const canvas=document.querySelector('canvas')
         canvas.width=W;canvas.height=H
-        window.drawGL(o,W,H,1,false,false,[0,0,W,H])
+        window.drawGL(o,W,H,mode,false,false,[0,0,W,H])
         const gl=canvas.getContext('webgl2')
         if(gl.getError())throw Error('WebGL draw failed')
         return canvas.toDataURL().split(',')[1]

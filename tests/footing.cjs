@@ -77,10 +77,25 @@ async function main(){
   const slide=record(move(at(-28.6,-20),12,-8))
   assert(slide.x< -23.8&&slide.z< -27.9)
   const blocked=[[17,20],[-17,20],[-42.13,28.31],[-46.23,-66.87],[42.7,5.37],[42.12,-38.56],[42.43,-65.76],
-    [10,-70],[0,18],[0,51],[-7,35.8],[-3.296,36],[0,-4.266],[0,20.1],[4,-300],[99,0]]
+    [10,-70],[0,18],[0,51],[-7,35.8],[-3.296,36],[0,-4.266],[0,20.1],[4,-300],[99,0],
+    // A horizontal slice alone admitted these isolated pockets inside the
+    // glass towers, low planters and the strips behind the rear buildings.
+    [10.76,28.8],[-10.76,28.8],[2.3,20.2],[-2.3,20.2],[25.6,-93.7],[-10.2,-93.8]]
   for(const [x,z] of blocked)assert.equal(locate(x,z),null,'非法分享机位 '+[x,z])
   result.invalidPositions=blocked
   assert.equal(locate(NaN,0),null);assert.equal(locate(0,Infinity),null)
+  // Simulate direct links on a fresh load. A legitimate link must preserve
+  // the exact walking position even in a gap narrower than the search grid.
+  const valid=[[10.76,30.2],[-10.76,30.2],[2.3,21.8],[-2.3,21.8],[-28.6,-92],
+    [-46.09746692174889,37.725591630179395],[-2.9177910547137844,-76.31197956736918],
+    [9.143689765693514,41.596806382300485],...result.routes.map(r=>r.path.at(-1))]
+  for(const [x,z] of valid){
+    const restored=createFooting(g).locate(x,z)
+    assert(restored,'有效步行位置未能恢复 '+[x,z])
+    assert.deepEqual([restored.x,restored.z],[x,z])
+    record(restored)
+  }
+  result.restoredPositions=valid
   // Include oblique contacts on other parts of the site. Record the seed for
   // reproducibility, then check every position against raw triangles below.
   let seed=result.seed=246801

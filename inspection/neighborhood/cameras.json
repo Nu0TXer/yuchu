@@ -6,7 +6,7 @@
   ],
   "archivedViewsSha256": "f9c8b4001711b20b3247a2a2088f2f72a87e100781e740985c23a35a58ac1486",
   "viewsSha256": "62de4aac55bd80d9f559e2794b84bea5065420870e1c5afb62da55a855f8c949",
-  "rendererSha256": "9b06e72cee766ba5422888b7a1c6e2798db4642fa89e0422cc487f50e723311a",
+  "rendererSha256": "ac40cac3477e2dbcfa5acfdb77bbd4d5735c5f9d3b26b36de4a03072c895b53d",
   "textLineEndings": "LF",
   "supersampling": 1.5,
   "gapPx": 12,
@@ -1070,7 +1070,7 @@
     ]
   },
   "right": {
-    "sha256": "2330cd128add282c726218b16340e20df05b81b09cc1c62f04d5ce970b0b70d9",
+    "sha256": "90f6a2b30dd8b6cdc6bd540a95cd30a612020b75645c186a60e723a0e5b87fc4",
     "bytes": 13326116,
     "meshes": 74,
     "triangles": 276742,
@@ -2365,7 +2365,7 @@
         ]
       ],
       "meanDeltaRGB": 11.883,
-      "sha256": "0d2ae37658944895bad571a2dbba63a095d11ce22567e0c7eed331dc3cea7f53"
+      "sha256": "17db43ca49d62cff85c66f733f5887d06ce5685f2923a767e969ca34cd901b66"
     },
     {
       "filename": "05_侧门廊棚.png",
@@ -2416,7 +2416,7 @@
         ]
       ],
       "meanDeltaRGB": 9.4,
-      "sha256": "e90a7bb05e24d640fb9c1c6ca5c70e482e5989d041546cbd936cf3e7f976f342"
+      "sha256": "2ff89c49d833d483920473ff5de03da451575c4a5ad6d4dc244b661c2297a81d"
     },
     {
       "filename": "06_东侧街坊.png",
@@ -2463,8 +2463,8 @@
         ]
       ],
       "meanDeltaRGB": 13.418,
-      "sha256": "565e93fdbfe9aea1b94f0b754c88ca3882ab8eeea16f5274bfd551ca03f9b019"
+      "sha256": "5d9877ae4b9ee74888fddd62320328134d07a8572deb10e81bfcbb2950bdc11a"
     }
   ],
-  "overviewSha256": "cfc515415c6c029e9df439b94aba34a90ba93f986be25b8a2da7d706ff6d689b"
+  "overviewSha256": "2941442efc5b2bc3565ad94afb3b9ce914eeefce0a71678bfa5defaa7341d8f0"
 }

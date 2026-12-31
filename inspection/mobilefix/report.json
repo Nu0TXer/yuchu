@@ -1,0 +1,194 @@
+{
+  "htmlSha256": "5e0844ad180a3f27cb3b4f1891f0c759b2ed405c3923435a4511efae7c25018f",
+  "passed": true,
+  "layout": [
+    {
+      "width": 320,
+      "height": 800,
+      "stickWidth": 105,
+      "mapWidth": 171,
+      "mapHeight": 228,
+      "gap": 14,
+      "inFrame": true,
+      "covered": []
+    },
+    {
+      "width": 360,
+      "height": 920,
+      "stickWidth": 111.59375,
+      "mapWidth": 204.390625,
+      "mapHeight": 272.515625,
+      "gap": 14.015625,
+      "inFrame": true,
+      "covered": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "stickWidth": 120.890625,
+      "mapWidth": 211,
+      "mapHeight": 281.328125,
+      "gap": 28.109375,
+      "inFrame": true,
+      "covered": []
+    },
+    {
+      "width": 390,
+      "height": 1000,
+      "stickWidth": 120.890625,
+      "mapWidth": 225.09375,
+      "mapHeight": 300.125,
+      "gap": 14.015625,
+      "inFrame": true,
+      "covered": []
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "stickWidth": 80,
+      "mapWidth": 116,
+      "mapHeight": 154.65625,
+      "gap": 350,
+      "inFrame": true,
+      "covered": []
+    },
+    {
+      "width": 667,
+      "height": 375,
+      "stickWidth": 93.75,
+      "mapWidth": 116,
+      "mapHeight": 154.65625,
+      "gap": 435.25,
+      "inFrame": true,
+      "covered": []
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "stickWidth": 101.390625,
+      "mapWidth": 145,
+      "mapHeight": 193.328125,
+      "gap": 575.609375,
+      "inFrame": true,
+      "covered": []
+    },
+    {
+      "width": 915,
+      "height": 412,
+      "stickWidth": 107.109375,
+      "mapWidth": 145,
+      "mapHeight": 193.328125,
+      "gap": 640.890625,
+      "inFrame": true,
+      "covered": []
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "stickWidth": 124,
+      "mapWidth": 192,
+      "mapHeight": 256,
+      "gap": 646.5625,
+      "inFrame": true,
+      "covered": []
+    },
+    {
+      "width": 344,
+      "height": 922,
+      "stickWidth": 106.625,
+      "mapWidth": 193.359375,
+      "mapHeight": 257.8125,
+      "gap": 14.015625,
+      "inFrame": true,
+      "covered": []
+    }
+  ],
+  "photos": [
+    {
+      "id": "portrait",
+      "width": 390,
+      "height": 844,
+      "renderer": "WebGL2",
+      "w": 1101,
+      "h": 2382,
+      "meanAbsChannelError": 4.715,
+      "pngSha256": "1dc2dbbda63b2d021e781b9694050afdc0f8e36e39b25ad4aa14b4610e314118",
+      "flagY": [
+        133,
+        132
+      ]
+    },
+    {
+      "id": "landscape",
+      "width": 844,
+      "height": 390,
+      "renderer": "WebGL2",
+      "w": 2382,
+      "h": 1101,
+      "meanAbsChannelError": 3.091,
+      "pngSha256": "953d6ee65fb081fade933572cbb69ef2450ac2da5a796ce0e557d2eba6a6478a"
+    },
+    {
+      "id": "desktop",
+      "width": 1280,
+      "height": 800,
+      "renderer": "WebGL2",
+      "w": 2560,
+      "h": 1600,
+      "meanAbsChannelError": 2.941,
+      "pngSha256": "713c94baa24d0be4ea057bb7c9cf539dc91f2cb18f18bac92aec0d26e6e69ba9"
+    }
+  ],
+  "shots": [
+    {
+      "file": "compact.jpg",
+      "sha256": "6cbd1b925f36d1c837ab66645152ba69ecc4074710c321bcf9d1d3b594e258e0"
+    },
+    {
+      "file": "push.jpg",
+      "sha256": "0389efb903631f980c0f69a2965167098775de2310835c0fc464b95f80d543f8"
+    },
+    {
+      "file": "portrait-screen.jpg",
+      "sha256": "d42abac89b6d45fcd3529f639f9719fc75d75bc669f4e9c649823596c998aefd"
+    },
+    {
+      "file": "portrait-download.jpg",
+      "sha256": "e91b4dfb4baa03d56627ebfec57d310c0df2f36bdb465776ae8902d56dbbdb46"
+    },
+    {
+      "file": "landscape-screen.jpg",
+      "sha256": "ac697656bda07729598aa52d11cf454f116aa74b5f97e722b93bbc94cccc3964"
+    },
+    {
+      "file": "landscape-download.jpg",
+      "sha256": "0f0914e4d890dad0a8ede9acffb2b5f3039eea43a482561ebba45773518fbd10"
+    },
+    {
+      "file": "desktop-screen.jpg",
+      "sha256": "163436520d7bf832040d1c47bd31019327a040537d62963cd0aa411bf58a9247"
+    },
+    {
+      "file": "desktop-download.jpg",
+      "sha256": "be3fe87d19c90adecbaa16ae22247e6567386572ab2a3da88d1e9ebcbc102dc3"
+    }
+  ],
+  "errors": [],
+  "browser": "159.0.8154.113",
+  "touch": {
+    "width": 344,
+    "height": 922,
+    "x": 106,
+    "y": 791,
+    "start": {
+      "x": 0,
+      "y": 1.6059999465942383,
+      "z": 45.5
+    },
+    "stop": {
+      "x": 0.9139185822245337,
+      "y": 1.6059999465942383,
+      "z": 45.50757809769678
+    }
+  }
+}

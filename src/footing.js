@@ -7,38 +7,6 @@ function createFooting(g){
   const stride=.055,guard=radius+.003
   const xmin=cx-rx,zmin=cz-rz,width=Math.ceil(rx*2)+1,height=Math.ceil(rz*2)+1
   const grid=new Array(width*height)
-  // A shared position can appear *inside* a closed building without touching
-  // any of its walls. To disallow this, flood the accessible side of a single
-  // horizontal cut common to all walkers. Mark an 8-connected line of cells
-  // for each cut segment, flood with 4 neighbours. The cell diagonal is less
-  // than the body radius. This mask never rounds or constrains the actual walk.
-  const cut=2.513,scale=8,w=width*scale,h=height*scale,mask=new Uint8Array(w*h)
-  const index=(x,z)=>Math.floor((z-zmin)*scale)*w+Math.floor((x-xmin)*scale)
-  function slice(i){
-    let x,z
-    for(let a=i+6,b=i;b<=i+6;a=b,b+=3){
-      if((p[a+1]<cut)===(p[b+1]<cut))continue
-      const t=(cut-p[a+1])/(p[b+1]-p[a+1])
-      const u=p[a]+t*(p[b]-p[a]),v=p[a+2]+t*(p[b+2]-p[a+2])
-      if(x===undefined){x=u;z=v;continue}
-      const n=Math.ceil(Math.max(Math.abs(x-u),Math.abs(z-v))*scale)+1
-      for(let j=0;j<=n;j++)mask[index(x+(u-x)*j/n,z+(v-z)*j/n)]=1
-    }
-  }
-  function flood(source){
-    const queue=new Int32Array(w*h)
-    let at=0,end=0
-    function visit(k){
-      if(!mask[k]){mask[k]=2;queue[end++]=k}
-    }
-    mask.fill(1,0,w);mask.fill(1,-w)
-    for(let j=0;j<h;j++)mask[j*w]=mask[j*w+w-1]=1
-    visit(source)
-    while(at<end){
-      const k=queue[at++]
-      visit(k-1);visit(k+1);visit(k-w);visit(k+w)
-    }
-  }
   const column=x=>Math.floor(x-xmin),row=z=>Math.floor(z-zmin)
   // Ignore the display plinth and paint. Include the low stairs on the dais
   // facing the track. Roofs, parked cars and stair flights are not terrain.
@@ -52,7 +20,6 @@ function createFooting(g){
     if(skip[group])continue
     const lo=Math.min(p[i+1],p[i+4],p[i+7]),hi=Math.max(p[i+1],p[i+4],p[i+7])
     if(lo>2.015+head||hi<1.599)continue
-    if(lo<=cut&&hi>=cut)slice(i)
     const top=floors[group]&&hi<=caps[group]&&nm[k*3+1]>.90
     // Paint on the athletics pitches is offset slightly to avoid z-fighting.
     // One face can be a tread from the top and a high edge from the side.
@@ -106,9 +73,81 @@ function createFooting(g){
     return {x,y,z}
   }
   const spawn=probe(0,45.5)
-  flood(index(spawn.x,spawn.z))
+  // A shared point can have ample headroom yet be trapped inside a curved
+  // window or a ring of low planters. Look for an actual path from that point
+  // to the gate. Test every link with the same substeps as walking, without
+  // wall sliding (which would change the endpoint). Never snap a shared pose.
+  function connected(a,b){
+    const dx=b.x-a.x,dz=b.z-a.z,n=Math.ceil(Math.hypot(dx,dz)/stride)
+    let y=a.y
+    for(let j=1;j<n;j++){
+      const q=probe(a.x+dx*j/n,a.z+dz*j/n)
+      if(!q||Math.abs(q.y-y)>step)return false
+      y=q.y
+    }
+    return Math.abs(b.y-y)<=step
+  }
+  // Search only when loading a link. A coarse grid guides the search, while
+  // the continuous triangle probes decide if a passage is clear.
+  const scale=4,w=width*scale,h=height*scale
+  const sx=Math.round((spawn.x-xmin)*scale),sz=Math.round((spawn.z-zmin)*scale)
+  const index=(x,z)=>(sz+Math.round((z-spawn.z)*scale))*w+sx+Math.round((x-spawn.x)*scale)
+  let reach
+  function accessible(pos){
+    if(!reach){
+      reach=new Uint8Array(w*h)
+      reach[index(spawn.x,spawn.z)]=1
+    }
+    const seen=[],front=[]
+    let best=Infinity
+    function visit(a,k){
+      if(reach[k]===2)return false
+      const x=spawn.x+(k%w-sx)/scale,z=spawn.z+(Math.floor(k/w)-sz)/scale
+      const b=probe(x,z)
+      if(!b||!connected(a,b))return false
+      if(reach[k]===1)return true
+      reach[k]=2;seen.push(k)
+      // Explore towards the gate first; detours around buildings remain
+      // on the frontier.
+      const d=Math.round(scale*Math.hypot(spawn.x-x,spawn.z-z))
+      if(!front[d])front[d]=[]
+      front[d].push({k,b})
+      best=Math.min(best,d)
+      return false
+    }
+    function seed(q){
+      const i=index(q.x,q.z)
+      return visit(q,i)||visit(q,i-1)||visit(q,i+1)||visit(q,i-w)||visit(q,i+w)
+    }
+    function search(){
+      while(best<front.length){
+        if(!front[best]?.length){best++;continue}
+        const {k,b}=front[best].pop()
+        if(visit(b,k-1)||visit(b,k+1)||visit(b,k-w)||visit(b,k+w))return true
+      }
+      return false
+    }
+    let found=seed(pos)||search()
+    // The free space around posts or rounded edges can be thinner than the
+    // grid spacing. Follow the normal walking solver out of the gap first.
+    for(let i=0;i<8&&!found;i++){
+      const dx=Math.cos(i*Math.PI/4)/scale,dz=Math.sin(i*Math.PI/4)/scale
+      let a=pos
+      for(let j=0;j<12;j++){
+        const b=move(a,dx,dz)
+        if(b===a)break
+        if(seed(b)||search()){found=true;break}
+        a=b
+      }
+    }
+    // All visited nodes are connected through pos. Persist only proven
+    // paths; another sub-grid point may connect along a different approach.
+    for(const k of seen)reach[k]=found?1:0
+    return found
+  }
   function locate(x,z){
-    return Number.isFinite(x)&&Number.isFinite(z)&&mask[index(x,z)]===2?probe(x,z):null
+    const q=Number.isFinite(x)&&Number.isFinite(z)&&probe(x,z)
+    return q&&accessible(q)?q:null
   }
   function move(pos,dx,dz){
     const travel=Math.hypot(dx,dz)

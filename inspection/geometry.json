@@ -1,5 +1,5 @@
 {
-  "sha256": "2330cd128add282c726218b16340e20df05b81b09cc1c62f04d5ce970b0b70d9",
+  "sha256": "90f6a2b30dd8b6cdc6bd540a95cd30a612020b75645c186a60e723a0e5b87fc4",
   "bytes": 13326116,
   "meshes": 74,
   "triangles": 276742,
@@ -1116,8 +1116,8 @@
       "material": "Stone and paving"
     }
   ],
-  "htmlBytes": 17876232,
-  "htmlSha256": "9a3b8d9c3410442fb94f6291284ad78b943e39289e10850b564ccfc04f2f7c6c",
+  "htmlBytes": 17886617,
+  "htmlSha256": "5e0844ad180a3f27cb3b4f1891f0c759b2ed405c3923435a4511efae7c25018f",
   "overview": {
     "margin": 0.0301305904959354,
     "nearest": 177.4655716671909,
@@ -1184,7 +1184,7 @@
       "height": 1600,
       "mode": 1,
       "lighting": "晴日",
-      "sha256": "4756e354f46c756c612877f9db9b9e8273b89cb3225aa30f420925f7fe83d68c",
+      "sha256": "15592005414a1ddf8d75d1ad33226c872033f8b4fde15e7e8a4b2a4ba5024b5f",
       "rgb": [
         202.51,
         214.2,
@@ -1289,7 +1289,7 @@
       "height": 1280,
       "mode": 1,
       "lighting": "晴日",
-      "sha256": "b771944886183354417319b2d6e0541e5bb84e3602e4baa3142a83b21f2e4c67",
+      "sha256": "f738e1ec5eedb2bec3e33851445d505d23272956e3b005d4e75c71f0065e6c42",
       "rgb": [
         178.59,
         182.94,
@@ -1364,7 +1364,7 @@
       "height": 1280,
       "mode": 1,
       "lighting": "晴日",
-      "sha256": "1c9f6c5fdfd3bdc49b5b8bbaacd548c101ea77dad603ed30664fa2b82d247194",
+      "sha256": "c909eeba525f028f287816d2b2ee5cbee023e252adec8b79be372efb0bd6ca60",
       "rgb": [
         163.08,
         175.74,
@@ -1439,7 +1439,7 @@
       "height": 1600,
       "mode": 3,
       "lighting": "入夜",
-      "sha256": "1697952598b8b74592e89078c35426c5a6d0c6988c9a34321325ef10843b1ffe",
+      "sha256": "ec201ce99efc8440d8086c013229a1a331ae55e72ad913b00731f24c52e08f06",
       "rgb": [
         51.07,
         81.02,
@@ -1509,7 +1509,7 @@
       "height": 1280,
       "mode": 0,
       "lighting": "清晨",
-      "sha256": "337ffabf9ce19cbf72621b157407ea33211e44a3271bbda776b3139f148d74fe",
+      "sha256": "2445bd6cc8ae4077eb3bb246cce0abb456f098a2306c5b21469381a19b48e9c7",
       "rgb": [
         140.03,
         152.59,

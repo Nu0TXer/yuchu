@@ -14,12 +14,15 @@ PROFILE = [
     (-6, PORCH),
     (36, PORCH),
 ]
+# The return near the canteen begins farther back on the east side.
+EAST_PROFILE = [({-55: -62.25, -58: -65.25}.get(z, z), y) for z, y in PROFILE]
 WEST, EAST = -23.56, 25.77
 CURB, LANE, PAVER, FLAG, EDGE = "#c7c8bc", "#75838b", "#cb9884", "#e3d9c7", "#f2edda"
 
 
-def grade(z):
-    for (a, u), (b0, v) in zip(PROFILE, PROFILE[1:]):
+def grade(z, *, east=False):
+    profile = EAST_PROFILE if east else PROFILE
+    for (a, u), (b0, v) in zip(profile, profile[1:]):
         if a <= z <= b0:
             return u + (v - u) * (z - a) / (b0 - a)
     return BACK if z < -76 else PORCH
@@ -44,12 +47,8 @@ def pavement():
     m.group("Stone - Streets and courts")
     # The far turn and the west return overlap in Z but not in X. Keep the
     # athletic pad level, then rise separately to each leg of the L.
-    for (z0, u), (z1, v) in zip(PROFILE, PROFILE[1:]):
-
-        def offset(z):
-            return {-55: -62.25, -58: -65.25}.get(z, z)
-
-        e0, e1 = offset(z0), offset(z1)
+    for i, ((z0, u), (z1, v)) in enumerate(zip(PROFILE, PROFILE[1:])):
+        e0, e1 = EAST_PROFILE[i][0], EAST_PROFILE[i + 1][0]
         col = "#d2cfc0" if z0 < -14 else "#d9d5c8"
         panel(WEST, -0.23, z0, z1, u, v, col)
         panel(2.02, EAST, e0, e1, u, v, col)

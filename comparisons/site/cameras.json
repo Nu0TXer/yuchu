@@ -749,7 +749,7 @@
     ]
   },
   "right": {
-    "sha256": "2330cd128add282c726218b16340e20df05b81b09cc1c62f04d5ce970b0b70d9",
+    "sha256": "90f6a2b30dd8b6cdc6bd540a95cd30a612020b75645c186a60e723a0e5b87fc4",
     "bytes": 13326116,
     "meshes": 74,
     "triangles": 276742,
@@ -1868,7 +1868,7 @@
     ]
   },
   "archivedViewsSha256": "a79c3ef62f588cf988676abc3342323ab632e3cd132c40a09f25f5b272efea56",
-  "rendererSha256": "9b06e72cee766ba5422888b7a1c6e2798db4642fa89e0422cc487f50e723311a",
+  "rendererSha256": "ac40cac3477e2dbcfa5acfdb77bbd4d5735c5f9d3b26b36de4a03072c895b53d",
   "rendererLineEndings": "LF",
   "supersampling": 1.5,
   "gapPx": 12,
@@ -1933,7 +1933,7 @@
       "mode": 1,
       "lighting": "晴日",
       "meanDeltaRGB": 31.688,
-      "sha256": "62eacafe3af10ee9746040595205467dee5687148ddc9cf0190fae7fe6e9865e"
+      "sha256": "cdaf6099d6a461a3511e4dd55c2b1ca0378491262e6dc61b0ca9f2f7dbfdeb29"
     },
     {
       "filename": "03_门前广场.png",
@@ -2164,8 +2164,8 @@
       "height": 900,
       "mode": 1,
       "lighting": "晴日",
-      "meanDeltaRGB": 25.657,
-      "sha256": "21ff02443ea0e20c352cc1fcf1a5e0338b788220d1a630fa1a035f99113a38cd"
+      "meanDeltaRGB": 25.656,
+      "sha256": "1af61e5cdce5d8fdec1bbfd3903c2af8a55e4d25213ee3118a8eba1c89218883"
     },
     {
       "filename": "10_运动区.png",
@@ -2196,7 +2196,7 @@
       "mode": 1,
       "lighting": "晴日",
       "meanDeltaRGB": 34.156,
-      "sha256": "08a5daf33ede8ef2b171cb2e4d5d12c270a807467af3ade0cec5ba45a25c080d"
+      "sha256": "5a3f4a514ccf4ff5649982467e6bae83b6d0c60143c316243f45538a876b1996"
     },
     {
       "filename": "11_后楼转折.png",

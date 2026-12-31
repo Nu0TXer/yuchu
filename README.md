@@ -7,11 +7,19 @@
 ![自然透视全景，前方是天山北路与正门，后方是运动场和综合楼](inspection/readme/overview.jpg)
 
 <details>
-<summary>展开查看第一人称步行、沿街视角和正交俯视图</summary>
+<summary>展开查看步行入校、手机取景、后街远景与正交俯视</summary>
 
 ![校门前的第一人称视角，按 W 走向两扇栅门之间](inspection/foot/desktop-street.jpg)
 
 ![用触屏摇杆从街道走到校内前坪](inspection/foot/landscape-campus.jpg)
+
+| 展开地图后向右推摇杆 | 竖屏取景 | 保存后的画面 |
+| --- | --- | --- |
+| ![展开地图后右推摇杆](inspection/mobilefix/push.jpg) | ![在门内仰望旗帜和校训](inspection/mobilefix/portrait-screen.jpg) | ![保存为竖屏，保留旗帜和地球仪](inspection/mobilefix/portrait-download.jpg) |
+
+![从后街朝外看，路面、街树和远处楼群衔接模型边缘](inspection/repairs/rear.jpg)
+
+[在后街环视](https://nu0txer.github.io/yuchu/#yh/f,-28.6,-92,1,0,0.15)　·　边界以外的远景为环境示意。
 
 ![沿街看，在春江路口回望圆角楼和西侧街坊](inspection/street/desktop-2.jpg)
 
@@ -24,6 +32,7 @@
 | 想看什么 | 打开文件 |
 | --- | --- |
 | 从正门走进校园 | [步行到操场的六张截图](inspection/foot/trail.jpg) · [电脑和手机模拟](inspection/foot/overview.jpg) · [地形与碰撞](inspection/foot/terrain.json) |
+| 复核步行细节 | [摇杆与保存取景](inspection/mobilefix/overview.jpg) · [导览续播、灯杆与后街](inspection/repairs/overview.jpg) · [六项复测](验收记录.md#六项步行修复) |
 | 从天山北路看到后街 | [六站实测截图](inspection/street/overview.jpg) · [新街坊位置与楼高依据](街坊实景复核.md) |
 | 查看本轮校园与街坊 | [六组同机位对照](inspection/neighborhood/index.html) · [总览](inspection/neighborhood/overview.jpg) · [楼位及依据](街区与楼位复核.md) |
 | 核对近年影像 | [2025、2026 年实拍](校园实拍复核2025-2026.md) · [双向行车与高位镜头](街景与航拍复核2025-2026.md) |
@@ -45,7 +54,11 @@
 | 电脑 | **W / S** 前后走，**A / D** 左右移，按住 **Shift** 加速 | 拖动画面或按方向键 |
 | 手机、平板 | 左手推摇杆，向外推加速，松手停下 | 右手拖动画面，可边走边看 |
 
-**回到起点**或 **Home** 回到天山北路。**退出步行**、**Esc** 或 **F** 恢复进入前的取景。右上角仍可调整光线、保存无界面截图或分享站位与朝向。步行分享码为 `#yh/f,x,z,光照,水平角,俯仰角`，打开时重新检查该点的地面和净空。
+**回到起点**或 **Home** 回到天山北路。**退出步行**、**Esc** 或 **F** 恢复进入前的取景。从导览进入步行时，进度会保留。退出后点**继续导览**，从原来的镜头接着看。
+
+展开小地图时，左手仍可使用摇杆。右上角可以调光、拍照和分享站位。步行照片跟随屏幕比例，竖屏也能保留取景框内的天空和脚下地面，保存时自动去掉控件。步行分享码为 `#yh/f,x,z,光照,水平角,俯仰角`。打开时会核对脚下地面、身体净空以及到校门的通路，无法到达的位置会回到全景。
+
+在街区边缘向外看，可以看到道路、车辆、行道树和楼群。这部分远景由网页在步行时生成，用于衔接视野，楼位和外观为示意。远景不计入 GLB、Blender 建筑或可步行范围。
 
 [步行控制](src/foot.js)按当前朝向移动。[碰撞检测](src/footing.js)读取网页中的 GLB 三角面，逐步检查脚下的道路、台阶与坡度。范围限模型内的街道、校园室外和开放通道，楼内房间和上楼路线没有开放。小地图以正门朝下，仅供模型内辨认方位。
 
@@ -128,6 +141,8 @@ node tests/footing.cjs
 node tests/footrender.cjs
 node tests/foot.cjs
 node tests/footpath.cjs
+node tests/mobilefix.cjs
+node tests/repairs.cjs
 node tests/report.cjs
 node tests/identity.cjs
 python src/package_release.py
