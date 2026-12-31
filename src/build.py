@@ -32,7 +32,7 @@ for i,v in enumerate(views):
 scenes = 'const CampusViews=' + json.dumps(views,ensure_ascii=False,indent=2) + ';\n'
 (folder/'scenes.js').write_text(scenes,encoding='utf8')
 out = (folder/'template.html').read_text(encoding='utf8')
-for key in ('scenes','renderer','webgl','footing','foot','control','payload'):
+for key in ('scenes','outskirts','renderer','webgl','footing','foot','control','payload'):
     marker='/*'+key.upper()+'*/'
     assert out.count(marker) == 1
     text=base64.b64encode(data).decode('ascii') if key=='payload' else (folder/(key+'.js')).read_text(encoding='utf8')

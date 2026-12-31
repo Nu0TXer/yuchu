@@ -3,7 +3,7 @@
     "width": 320,
     "height": 568,
     "view": "overview",
-    "buttons": 32,
+    "buttons": 33,
     "issues": []
   },
   {
@@ -108,7 +108,7 @@
     "width": 568,
     "height": 320,
     "view": "overview",
-    "buttons": 31,
+    "buttons": 32,
     "issues": []
   },
   {

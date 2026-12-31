@@ -36,7 +36,13 @@ function shot([name,x,y,z,a,e,W=640,H=360,mode=1]){
 function reference({name,o,W,H,mode},fast){
   const c=r.cam(o,W,H)
   const full={...o,foot:false,w:W/c.k,h:H/c.k}
-  r.render(g,full,W,H,mode,false,fast,true)
+  // Full reference pass without the miniature plinth, using the same sun
+  // map. Degenerate its triangles rather than sharing the culling logic.
+  assert(g.plinth>0&&g.names[0]==='Stone - Street island')
+  r.shadow(g,r.themes[mode],false)
+  const plate=g.p.slice(0,3*g.plinth)
+  g.p.fill(0,0,plate.length)
+  try{r.render(g,full,W,H,mode,false,fast,true)}finally{g.p.set(plate)}
   const depth=g.frame.z.slice(),ids=g.frame.ids.slice(),before=g.frame.pixels.slice()
   const {pixels}=r.render(g,o,W,H,mode,false,fast,true)
   let streetEdges=0
@@ -65,7 +71,7 @@ async function main(){
       body:'<!doctype html><canvas id="scene"></canvas>'}))
     await page.goto('http://localhost/?forceGL')
     await page.addScriptTag({content:'const CampusViews='+JSON.stringify(views)})
-    for(const name of ['renderer.js','webgl.js'])await page.addScriptTag({path:path.join(root,'src',name)})
+    for(const name of ['outskirts.js','renderer.js','webgl.js'])await page.addScriptTag({path:path.join(root,'src',name)})
     const active=await page.evaluate(raw=>{
       const model=ModelViewer.model(Uint8Array.from(atob(raw),c=>c.charCodeAt(0)).buffer)
       window.drawGL=createCampusGL(document.querySelector('canvas'),ModelViewer,model)

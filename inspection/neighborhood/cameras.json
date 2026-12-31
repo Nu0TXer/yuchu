@@ -5,8 +5,8 @@
     "本轮精修"
   ],
   "archivedViewsSha256": "f9c8b4001711b20b3247a2a2088f2f72a87e100781e740985c23a35a58ac1486",
-  "viewsSha256": "62de4aac55bd80d9f559e2794b84bea5065420870e1c5afb62da55a855f8c949",
-  "rendererSha256": "ac40cac3477e2dbcfa5acfdb77bbd4d5735c5f9d3b26b36de4a03072c895b53d",
+  "viewsSha256": "7adf730d999ad6f74e93cf2b3905d7bef9cbb8ec150a97aa215bcb6f3ffa34e6",
+  "rendererSha256": "45ff85fe6358576a1258954c4701a7929924479837fcd4b813b914c2701f4306",
   "textLineEndings": "LF",
   "supersampling": 1.5,
   "gapPx": 12,
@@ -1070,10 +1070,10 @@
     ]
   },
   "right": {
-    "sha256": "90f6a2b30dd8b6cdc6bd540a95cd30a612020b75645c186a60e723a0e5b87fc4",
-    "bytes": 13326116,
+    "sha256": "cc41429c4e9e6a64e329d3488dda467c1b53682f467dcded73c1b0be435e6d67",
+    "bytes": 13656836,
     "meshes": 74,
-    "triangles": 276742,
+    "triangles": 283632,
     "colors": 3330,
     "groups": [
       {
@@ -2023,7 +2023,7 @@
       },
       {
         "name": "District - Windows",
-        "triangles": 8556,
+        "triangles": 10032,
         "min": [
           -54.117000579833984,
           1.7115000486373901,
@@ -2031,7 +2031,7 @@
         ],
         "max": [
           57.23699951171875,
-          28.429000854492188,
+          29.262500762939453,
           36.452999114990234
         ],
         "material": "Window satin blue"
@@ -2068,7 +2068,7 @@
       },
       {
         "name": "District - Far street",
-        "triangles": 8785,
+        "triangles": 14199,
         "min": [
           -53.7859992980957,
           1.694000005722046,
@@ -2076,7 +2076,7 @@
         ],
         "max": [
           57.51599884033203,
-          15.335000038146973,
+          30.78499984741211,
           -86.8239974975586
         ],
         "material": "Porcelain and plaster"
@@ -2195,9 +2195,9 @@
         "name": "全景",
         "projection": "perspective",
         "target": [
-          6.904,
-          5,
-          13.713
+          6.254,
+          8.106,
+          10.156
         ],
         "out": [
           -0.20921626993945638,
@@ -2206,16 +2206,16 @@
         ],
         "a": -0.305,
         "e": 0.8,
-        "w": 155,
-        "h": 146,
+        "w": 160,
+        "h": 158,
         "distance": 227.6,
         "eye": [
-          -40.71362303822028,
-          168.27024628873139,
-          164.96493768347878
+          -41.363623038220275,
+          171.37624628873138,
+          161.4079376834788
         ],
-        "horizontalFovDeg": 46.308029963220214,
-        "verticalFovDeg": 35.56605419624334
+        "horizontalFovDeg": 49.669421254875225,
+        "verticalFovDeg": 38.28379367086793
       },
       "widthEach": 1600,
       "height": 1200,
@@ -2233,8 +2233,8 @@
           "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=116.7153%2C23.3933%2C19"
         ]
       ],
-      "meanDeltaRGB": 5.481,
-      "sha256": "14baa2b793efe47aaa1a243d2861816f5b4b15823f2e3c786c67dc3536b79eb4"
+      "meanDeltaRGB": 5.858,
+      "sha256": "0b516e9072e0ea10a4f2e3e27b897771622a2956e7150b730cdc6fb641708fbf"
     },
     {
       "filename": "02_全校俯视.png",
@@ -2275,8 +2275,8 @@
           "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=116.7153%2C23.3933%2C19"
         ]
       ],
-      "meanDeltaRGB": 11.609,
-      "sha256": "176db2eeb614501c03761060d1eee05ff55f34bccad599731da84beb22318065"
+      "meanDeltaRGB": 11.62,
+      "sha256": "bffd779c1dc714782e468ab0e9d2447568088c9fb9431f588c05ff7f83fe5920"
     },
     {
       "filename": "03_正门街角.png",
@@ -2322,8 +2322,8 @@
           "https://www.jjnz.com/zj/202607/12298.html"
         ]
       ],
-      "meanDeltaRGB": 10.492,
-      "sha256": "122ccc9214078249e3545f352ccc57044839e701f0036154f383fd22b3cf497c"
+      "meanDeltaRGB": 11.337,
+      "sha256": "78ddd117a007f63d7e9cf0bdf6d9ebd170539fa425dcadb898c5e582f783a3dd"
     },
     {
       "filename": "04_后楼折角.png",
@@ -2364,8 +2364,8 @@
           "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/12718/19/227085/432123"
         ]
       ],
-      "meanDeltaRGB": 11.883,
-      "sha256": "17db43ca49d62cff85c66f733f5887d06ce5685f2923a767e969ca34cd901b66"
+      "meanDeltaRGB": 16.415,
+      "sha256": "fa0909ded059bafcc901e37e500c83c95311666fc24fe845c19c73e64e0cccab"
     },
     {
       "filename": "05_侧门廊棚.png",
@@ -2415,8 +2415,8 @@
           "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/12718/19/227086/432122"
         ]
       ],
-      "meanDeltaRGB": 9.4,
-      "sha256": "2ff89c49d833d483920473ff5de03da451575c4a5ad6d4dc244b661c2297a81d"
+      "meanDeltaRGB": 10.209,
+      "sha256": "8a11b4426ba0fad0b199e3eeed0a26a7ffdb3ca51069c136d373f8329dd2d9f7"
     },
     {
       "filename": "06_东侧街坊.png",
@@ -2462,9 +2462,9 @@
           "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=116.7153%2C23.3933%2C19"
         ]
       ],
-      "meanDeltaRGB": 13.418,
-      "sha256": "5d9877ae4b9ee74888fddd62320328134d07a8572deb10e81bfcbb2950bdc11a"
+      "meanDeltaRGB": 15.871,
+      "sha256": "478924c60351f9684523822b66dbc4248a7f8964763de777ae28cd11c431a400"
     }
   ],
-  "overviewSha256": "2941442efc5b2bc3565ad94afb3b9ce914eeefce0a71678bfa5defaa7341d8f0"
+  "overviewSha256": "bfdc10c5df6e162dbdb3f16f33bddef361cb43ca065b3a04ccb83f6c00c859e4"
 }

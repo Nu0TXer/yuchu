@@ -6,6 +6,14 @@
 
 ![自然透视全景，前方是天山北路与正门，后方是运动场和综合楼](inspection/readme/overview.jpg)
 
+### 站在天山北路上
+
+| [顺着天山北路看住宅和底商](https://nu0txer.github.io/yuchu/#yh/f,47,59,1,-1.27,-0.26) | [背对校门看厂区](https://nu0txer.github.io/yuchu/#yh/f,0,55,1,3.14159,-0.06) |
+| --- | --- |
+| ![沿街高层与两侧树带，路面一直延伸到街口](inspection/outskirts/east-now.jpg) | ![树冠下的围栏、浅灰厂房和露天堆场](inspection/outskirts/factory-now.jpg) |
+
+点表头进入对应机位。试着转身找到校门，或在[后街入夜后](https://nu0txer.github.io/yuchu/#yh/f,-28.6,-92,3,-0.3,-0.27)沿树梢看楼间亮起的灯。下载工程后可打开[八组同机位对比](inspection/outskirts/index.html)，拖动分隔线查看上版和本版的差异。
+
 <details>
 <summary>展开查看步行入校、手机取景、后街远景与正交俯视</summary>
 
@@ -19,7 +27,7 @@
 
 ![从后街朝外看，路面、街树和远处楼群衔接模型边缘](inspection/repairs/rear.jpg)
 
-[在后街环视](https://nu0txer.github.io/yuchu/#yh/f,-28.6,-92,1,0,0.15)　·　边界以外的远景为环境示意。
+[在后街环视](https://nu0txer.github.io/yuchu/#yh/f,-28.6,-92,1,0,0.15)　·　[查看街区影像与楼高估算依据](步行远景复核.md)
 
 ![沿街看，在春江路口回望圆角楼和西侧街坊](inspection/street/desktop-2.jpg)
 
@@ -33,6 +41,7 @@
 | --- | --- |
 | 从正门走进校园 | [步行到操场的六张截图](inspection/foot/trail.jpg) · [电脑和手机模拟](inspection/foot/overview.jpg) · [地形与碰撞](inspection/foot/terrain.json) |
 | 复核步行细节 | [摇杆与保存取景](inspection/mobilefix/overview.jpg) · [导览续播、灯杆与后街](inspection/repairs/overview.jpg) · [六项复测](验收记录.md#六项步行修复) |
+| 核对步行远景 | [街面与卫星影像依据](步行远景复核.md) · [八景对照图](inspection/outskirts/overview.jpg) · [含远景的 Blender 工程](inspection/outskirts/walk.blend) |
 | 从天山北路看到后街 | [六站实测截图](inspection/street/overview.jpg) · [新街坊位置与楼高依据](街坊实景复核.md) |
 | 查看本轮校园与街坊 | [六组同机位对照](inspection/neighborhood/index.html) · [总览](inspection/neighborhood/overview.jpg) · [楼位及依据](街区与楼位复核.md) |
 | 核对近年影像 | [2025、2026 年实拍](校园实拍复核2025-2026.md) · [双向行车与高位镜头](街景与航拍复核2025-2026.md) |
@@ -58,7 +67,11 @@
 
 展开小地图时，左手仍可使用摇杆。右上角可以调光、拍照和分享站位。步行照片跟随屏幕比例，竖屏也能保留取景框内的天空和脚下地面，保存时自动去掉控件。步行分享码为 `#yh/f,x,z,光照,水平角,俯仰角`。打开时会核对脚下地面、身体净空以及到校门的通路，无法到达的位置会回到全景。
 
-在街区边缘向外看，可以看到道路、车辆、行道树和楼群。这部分远景由网页在步行时生成，用于衔接视野，楼位和外观为示意。远景不计入 GLB、Blender 建筑或可步行范围。
+走到街区边缘，天山北路、横巷和后街仍向前延伸。校门对街是树带、厂房与堆场，校园同侧是底商和高层，后街两组高楼之间留出巷口。按三期卫星影像定位，结合 2025、2026 年行车视频预览和街面照片判断遮挡。楼层、阳台、门窗及树木分布含推断，未能从两年的航拍预览中确认逐栋楼位。
+
+网页仅在步行时显示外围七组远景。这部分由 [outskirts.js](src/outskirts.js) 生成，合计 153,240 个三角面。可步行范围仍在原街区内。要编辑远景，请打开 [walk.blend](inspection/outskirts/walk.blend)，其中另设五台步行相机。单独的 GLB 和主 Blender 工程保留完整的微缩底座。
+
+在步行版 Blender 工程里切换到相机视图，时间轴第 241、265、289、313、337 帧依次对应后街、西侧街口、东侧街口、天山北路和校门外。
 
 [步行控制](src/foot.js)按当前朝向移动。[碰撞检测](src/footing.js)读取网页中的 GLB 三角面，逐步检查脚下的道路、台阶与坡度。范围限模型内的街道、校园室外和开放通道，楼内房间和上楼路线没有开放。小地图以正门朝下，仅供模型内辨认方位。
 
@@ -82,7 +95,7 @@
 
 - [Blender 文件](yuhuai.blend)可直接编辑。时间轴第 1、25、49、73、97、121、145、169、193、217 帧分别对应 0 至 9。使用小键盘 0 看相机，F12 渲染当前景。默认 1600 × 1000、48 采样。交付图另以 2048 像素宽、32 采样与降噪输出，机位 7 使用 4 比 3。街景仅对相机隐藏人工底座切边，并由世界材质补地平线以下的铺地。街道和建筑保留。网页坐标转至 Blender 为 `(x, -z, y)`。
 - 工程按校门与楼梯、窗面、雕塑与前廊、环楼、场地与后楼、环境及周边街区分组，可在大纲中单独选择。`Window` 和 `Lamp` 名称标识区分窗灯和灯具。**如需手工修改，请另存副本**。重跑 [blender_scene.py](src/blender_scene.py)会从 GLB 重新生成同名工程，手工修改不会自动反写网页。
-- GLB 有 74 组具名网格、6 种材质、276,742 个三角面。每组为独立三角形列表、无索引、无外部贴图或节点变换，位置 Float32，颜色为线性归一化 RGBA8 `COLOR_0`。实体字由简体字形轮廓三角化，交付不含字体文件。任意 Blender 默认导出可能带索引、变换或纹理，替换前须通过模型检查。
+- GLB 有 74 组具名网格、6 种材质、283,632 个三角面。每组为独立三角形列表、无索引、无外部贴图或节点变换，位置 Float32，颜色为线性归一化 RGBA8 `COLOR_0`。实体字由简体字形轮廓三角化，交付不含字体文件。任意 Blender 默认导出可能带索引、变换或纹理，替换前须通过模型检查。
 - [WebGL2](src/webgl.js)合批绘制，在低倍率的全景或正交视图中拖动时略去小于像素的末端细节。小屏的静止像素比上限为 2.1，阴影图 1280，拖动降低分辨率。无 WebGL2 时回退[软件光栅器](src/renderer.js)，可在网址末尾加 `?cpu` 检查。离线成图由软件光栅器输出，和 Cycles 的光照、反射不同。
 
 ## 在当前电脑复现
@@ -143,12 +156,16 @@ node tests/foot.cjs
 node tests/footpath.cjs
 node tests/mobilefix.cjs
 node tests/repairs.cjs
+& $blender -b --factory-startup --disable-autoexec --python-exit-code 1 yuhuai.blend --python tests/edge_blender.py
+node tests/outskirts.cjs
+node tests/outskirts_viewer.cjs
 node tests/report.cjs
 node tests/identity.cjs
 python src/package_release.py
 ```
 
 - `--mass` 保留第一轮体块，`inspection/baseline/initial.glb` 是随包保存的未修改初稿，可独立重做早期对照。场地复核读取 `inspection/before-site/`，街区对照从 `inspection/before-streets/` 读取上版（`4113967`）。`inspection/before-neighborhood/` 留存街区扩建前的版本（`2beb45f`）。`tests/baseline.cjs` 只在需重新拍摄原版网页时使用，需另备原附件工程路径。
+- [步行工程脚本](tests/edge_blender.py)调用 [Node 导出脚本](tests/edge_export.cjs)读取网页使用的同一套几何，再保存并复开独立工程。`node tests/outskirts.cjs` 默认使用随包旧图，若要重拍前后两个版本，可在命令末尾传入 `b301e3c` 版的原始 `dist/index.html` 文件路径。脚本会校验其摘要、两侧机位和脚下高度。
 - 可省去字体参数自动搜寻。脚本逐个测试本地候选字体和 TTC 字库，检查校名、题字、校训等所需字符。本机选用 `simkai.ttf` 的索引 0。换字库会改变轮廓和三角面数。先用 `node tests/model.cjs yuhuai.glb` 检查，再核验“聿、怀、毅”等字形、缺面和字距。仅在确认改动符合预期后同步 [expected.json](tests/expected.json)，保留回归断言。
 - 书球默认 `--globe-z 20.1`，允许 19.45 至 21.25。可用 `python src/model.py --globe-z 19.8 -o ../试排书球.glb` 另存试排版本。若定稿位置改变，需一起核对地标、相机、导览和 [补充机位](tests/details.cjs)。
 - `tests/clearance.cjs` 读取实际导览轨迹，`tests/report.cjs` 核对网页、GLB 和预览摘要后生成图册。完整浏览器回归会实际播放约一分钟。若某条命令报错，应先查阅该次输出，避免把旧验证数据当作新结果。

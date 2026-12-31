@@ -749,10 +749,10 @@
     ]
   },
   "right": {
-    "sha256": "90f6a2b30dd8b6cdc6bd540a95cd30a612020b75645c186a60e723a0e5b87fc4",
-    "bytes": 13326116,
+    "sha256": "cc41429c4e9e6a64e329d3488dda467c1b53682f467dcded73c1b0be435e6d67",
+    "bytes": 13656836,
     "meshes": 74,
-    "triangles": 276742,
+    "triangles": 283632,
     "colors": 3330,
     "groups": [
       {
@@ -1702,7 +1702,7 @@
       },
       {
         "name": "District - Windows",
-        "triangles": 8556,
+        "triangles": 10032,
         "min": [
           -54.117000579833984,
           1.7115000486373901,
@@ -1710,7 +1710,7 @@
         ],
         "max": [
           57.23699951171875,
-          28.429000854492188,
+          29.262500762939453,
           36.452999114990234
         ],
         "material": "Window satin blue"
@@ -1747,7 +1747,7 @@
       },
       {
         "name": "District - Far street",
-        "triangles": 8785,
+        "triangles": 14199,
         "min": [
           -53.7859992980957,
           1.694000005722046,
@@ -1755,7 +1755,7 @@
         ],
         "max": [
           57.51599884033203,
-          15.335000038146973,
+          30.78499984741211,
           -86.8239974975586
         ],
         "material": "Porcelain and plaster"
@@ -1868,7 +1868,7 @@
     ]
   },
   "archivedViewsSha256": "a79c3ef62f588cf988676abc3342323ab632e3cd132c40a09f25f5b272efea56",
-  "rendererSha256": "ac40cac3477e2dbcfa5acfdb77bbd4d5735c5f9d3b26b36de4a03072c895b53d",
+  "rendererSha256": "45ff85fe6358576a1258954c4701a7929924479837fcd4b813b914c2701f4306",
   "rendererLineEndings": "LF",
   "supersampling": 1.5,
   "gapPx": 12,
@@ -1901,8 +1901,8 @@
       "height": 1600,
       "mode": 1,
       "lighting": "晴日",
-      "meanDeltaRGB": 43.485,
-      "sha256": "202af5de1d4fd81873f657a1713a3e708da9a5349518fd4403b7b67a651b9771"
+      "meanDeltaRGB": 43.478,
+      "sha256": "bfa8d682facdfb11067a44377b5a2f6ec823e5529a9b2492474da31336af119f"
     },
     {
       "filename": "02_楼群与场地.png",
@@ -1932,8 +1932,8 @@
       "height": 900,
       "mode": 1,
       "lighting": "晴日",
-      "meanDeltaRGB": 31.688,
-      "sha256": "cdaf6099d6a461a3511e4dd55c2b1ca0378491262e6dc61b0ca9f2f7dbfdeb29"
+      "meanDeltaRGB": 31.969,
+      "sha256": "4b9d011a7546d5556e06f79e743feb24d0a42808a36ba99a77799dffae046b78"
     },
     {
       "filename": "03_门前广场.png",
@@ -2226,8 +2226,8 @@
       "height": 900,
       "mode": 1,
       "lighting": "晴日",
-      "meanDeltaRGB": 48.342,
-      "sha256": "66680e7b1c41d7b47a57e8e43522479d7bc45f121c16966ed33d82c95cf4c94d"
+      "meanDeltaRGB": 48.881,
+      "sha256": "d31b3e0705bd55f1198e06407b25f7f8829726f0bd1473e6dd8a9f281b37b3cd"
     },
     {
       "filename": "12_跑道尽头.png",
@@ -2262,8 +2262,8 @@
       "height": 900,
       "mode": 1,
       "lighting": "晴日",
-      "meanDeltaRGB": 27.314,
-      "sha256": "9eb2fed15974cf6f4e4dbe8cdb39284c205b2ce6dd3dfa6cd2eb2a6469b6bef0"
+      "meanDeltaRGB": 30.21,
+      "sha256": "f0223078aa5d6cd6cda4cbf5c38b7ff7e0557f0088852cd05f5f5bb6c7177e16"
     },
     {
       "filename": "13_路口高位.png",
@@ -2770,8 +2770,8 @@
       "height": 912,
       "mode": 1,
       "lighting": "晴日",
-      "meanDeltaRGB": 53.218,
-      "sha256": "11856132d7995aa0f02815d4f072a1c9400998daf9f42ca557717f71f6b73a4c"
+      "meanDeltaRGB": 54.203,
+      "sha256": "0a6f43b26de33c75a53e1eaaa91295e2d4074bc6a95222c366cdf00b0e6ac770"
     }
   ]
 }

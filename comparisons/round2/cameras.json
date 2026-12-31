@@ -209,10 +209,10 @@
     ]
   },
   "right": {
-    "sha256": "90f6a2b30dd8b6cdc6bd540a95cd30a612020b75645c186a60e723a0e5b87fc4",
-    "bytes": 13326116,
+    "sha256": "cc41429c4e9e6a64e329d3488dda467c1b53682f467dcded73c1b0be435e6d67",
+    "bytes": 13656836,
     "meshes": 74,
-    "triangles": 276742,
+    "triangles": 283632,
     "colors": 3330,
     "groups": [
       {
@@ -1162,7 +1162,7 @@
       },
       {
         "name": "District - Windows",
-        "triangles": 8556,
+        "triangles": 10032,
         "min": [
           -54.117000579833984,
           1.7115000486373901,
@@ -1170,7 +1170,7 @@
         ],
         "max": [
           57.23699951171875,
-          28.429000854492188,
+          29.262500762939453,
           36.452999114990234
         ],
         "material": "Window satin blue"
@@ -1207,7 +1207,7 @@
       },
       {
         "name": "District - Far street",
-        "triangles": 8785,
+        "triangles": 14199,
         "min": [
           -53.7859992980957,
           1.694000005722046,
@@ -1215,7 +1215,7 @@
         ],
         "max": [
           57.51599884033203,
-          15.335000038146973,
+          30.78499984741211,
           -86.8239974975586
         ],
         "material": "Porcelain and plaster"
@@ -1354,7 +1354,7 @@
         "horizontalSpan": 122,
         "verticalSpan": 195.2
       },
-      "meanDeltaRGB": 50.44
+      "meanDeltaRGB": 50.46
     },
     {
       "filename": "02_正门.png",
@@ -1382,7 +1382,7 @@
         "horizontalSpan": 35,
         "verticalSpan": 21.875
       },
-      "meanDeltaRGB": 60.03
+      "meanDeltaRGB": 60.27
     },
     {
       "filename": "03_玻璃双塔.png",

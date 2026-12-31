@@ -1,22 +1,22 @@
 {
-  "htmlSha256": "5e0844ad180a3f27cb3b4f1891f0c759b2ed405c3923435a4511efae7c25018f",
+  "htmlSha256": "340a08f1c851c8d3e24bfb9c0020fe71431e62bd313d63e2e709deec4514927c",
   "profiles": [
     {
       "id": "desktop",
       "width": 1280,
       "height": 820,
       "renderer": "WebGL2",
-      "perspectiveRatio": 2,
-      "districtTriangles": 83036,
-      "zoomDriftPx": 0.13036028717585463,
-      "panDriftPx": 5.684341886080802e-14,
-      "overviewCode": "#yh/0,1,-13.0236,5,-31.81674,-0.71,0.8702,62.34136,58.72154,227.6,0,0,0,3",
+      "perspectiveRatio": 1.99999999999999,
+      "districtTriangles": 89926,
+      "zoomDriftPx": 0.12258046334326679,
+      "panDriftPx": 0,
+      "overviewCode": "#yh/0,1,-14.70059,8.106,-32.61973,-0.71,0.8702,64.35237,63.54797,227.6,0,0,0,3",
       "mapScaleRatio": 1,
       "mapRangeZ": [
         -95,
         70
       ],
-      "focusCode": "#yh/0,1,-0.0219,11.979,-68.2149,-0.305,0.8,97.65,91.98,227.6,0,0,0,3",
+      "focusCode": "#yh/0,1,0.015,12.26827,-67.37229,-0.305,0.8,100.8,99.54,227.6,0,0,0,3",
       "hit": [
         13.977232932227963,
         16.266000747680636,
@@ -28,9 +28,9 @@
       "width": 390,
       "height": 844,
       "renderer": "WebGL2",
-      "perspectiveRatio": 2,
-      "panDriftPx": 6.355287432313019e-14,
-      "pinchDriftPx": 8.038873388460929e-14,
+      "perspectiveRatio": 1.999999999999996,
+      "panDriftPx": 0,
+      "pinchDriftPx": 5.684341886080802e-14,
       "mapScaleRatio": 0.999999999999999
     },
     {
@@ -38,17 +38,17 @@
       "width": 1280,
       "height": 820,
       "renderer": "CPU",
-      "perspectiveRatio": 2,
-      "districtTriangles": 83036,
-      "zoomDriftPx": 0.13036028717585463,
-      "panDriftPx": 5.684341886080802e-14,
-      "overviewCode": "#yh/0,1,-13.0236,5,-31.81674,-0.71,0.8702,62.34136,58.72154,227.6,0,0,0,3",
+      "perspectiveRatio": 1.99999999999999,
+      "districtTriangles": 89926,
+      "zoomDriftPx": 0.12258046334326679,
+      "panDriftPx": 0,
+      "overviewCode": "#yh/0,1,-14.70059,8.106,-32.61973,-0.71,0.8702,64.35237,63.54797,227.6,0,0,0,3",
       "mapScaleRatio": 1,
       "mapRangeZ": [
         -95,
         70
       ],
-      "focusCode": "#yh/0,1,-0.0219,11.979,-68.2149,-0.305,0.8,97.65,91.98,227.6,0,0,0,3",
+      "focusCode": "#yh/0,1,0.015,12.26827,-67.37229,-0.305,0.8,100.8,99.54,227.6,0,0,0,3",
       "hit": [
         13.977232932227963,
         16.266000747680636,

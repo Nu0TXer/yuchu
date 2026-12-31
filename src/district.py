@@ -394,7 +394,7 @@ def residence(x, z, w, d, levels, base, style, accent, flip):
                 disc(-2.29 * flip, h + 0.75, 0.11 + i * 0.48, 0.353, 0.353, MILK, 8)
 
 
-def terrace(x, z, w, d, floors, roof, scheme, corner=False):
+def terrace(x, z, w, d, floors, roof, scheme, corner=False, former_levels=None):
     """Party-wall units of different widths, with added shade roofs and utility rooms."""
     col = ["#d9cfbc", "#cbb693", "#c3bab0", "#d1bdaf", "#c3c5b7", "#cdb69d"][scheme % 6]
     fh = 1.545 if not corner else 1.687
@@ -411,6 +411,9 @@ def terrace(x, z, w, d, floors, roof, scheme, corner=False):
                 pitch = a / n
                 balcony = side == 0 or (side == 1 and corner)
                 for k in range(floors):
+                    # Keep the original colour sequence in the other wings.
+                    if k == former_levels:
+                        palette_state = random.getstate()
                     y = k * fh
                     wall(0, y + fh - 0.08, v + 0.014, a, 0.101, SILL)
                     for i in range(n):
@@ -453,6 +456,8 @@ def terrace(x, z, w, d, floors, roof, scheme, corner=False):
                                     0.074,
                                     C(["#638894", "#ae7966", "#7c938e"]),
                                 )
+                if former_levels is not None:
+                    random.setstate(palette_state)
                 if balcony:
                     for j in range(1, n):
                         b(-a * 0.5 + j * pitch, h * 0.5, v + 0.163, 0.139, h, 0.382, SILL)
@@ -602,7 +607,10 @@ def west_and_rear():
             (54.14, 6.13, -91.33, 4.34, 6, 1),
         ]
     ):
-        terrace(x, z, w, d, n, roof, i)
+        # Matched rooftop displacement is roughly twice that of the centre
+        # row, on both sides of the opening and again around X=33.
+        levels = {0: 18, 1: 17, 5: 17, 6: 18, 7: 17}.get(i)
+        terrace(x, z, w, d, levels or n, roof, i, former_levels=n if levels else None)
     mat(-28.58, 0.098, -90.56, 5.74, 6.24, "#9d9f98")
     for i in [0, 1, 3, 4, 5, 7, 8]:
         parked(-35.24, 23.67 + i * 1.39, WALK, pi / 2)

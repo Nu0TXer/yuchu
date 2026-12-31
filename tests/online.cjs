@@ -16,7 +16,7 @@ async function test(){
       const url=route.request().url().split('#')[0]
       if(url===address){
         // Route the unmodified GET response through Playwright so that the
-        // 16 MB document is read before Chromium evicts it from its cache.
+        // full document is read before Chromium evicts it from its cache.
         return route.fetch({timeout:145000,maxRedirects:0}).then(async response=>{
           const bytes=await response.body()
           const encoded=bytes.toString('utf8').match(/<script id="data" type="text\/plain">([A-Za-z0-9+/=]+)<\/script>/)
@@ -189,6 +189,11 @@ async function test(){
     await push('touchMove',.4)
     await mobile.waitForFunction(z=>yh.state().foot.z<z-.3,stopped.z)
     await push('touchEnd')
+    await mobile.waitForSelector('#stick:not(.active)')
+    const afterPush=await pos()
+    await touch.detach()
+    await mobile.waitForTimeout(320)
+    assert.deepEqual(await pos(),afterPush)
     assert.equal(await mobile.getAttribute('#locator','aria-expanded'),'true')
     await mobile.tap('#save')
     await mobile.waitForSelector('#photo:visible')
@@ -208,6 +213,21 @@ async function test(){
     await tab.waitForFunction(()=>yh.state().foot?.z===-92)
     assert.equal(address+await tab.evaluate(()=>yh.shareCode()),report.rearLink)
     await shot('rear.jpg')
+    const reference=JSON.parse(fs.readFileSync(path.join(root,'inspection/outskirts/report.json'),'utf8'))
+    assert(reference.passed && reference.htmlSha256===report.receivedSha256)
+    report.outskirts=[]
+    for(const id of ['factory','east']){
+      const {code,x,z}=reference.shots.find(q=>q.id===id)
+      await tab.goto(address+code)
+      await tab.waitForFunction(c=>yh.state().foot&&yh.shareCode()===c,code)
+      const scene=await tab.evaluate(()=>({triangles:g.outskirts.size/3,groups:g.outskirts.groups.length,foot:yh.state().foot}))
+      assert.equal(scene.triangles,reference.geometry.triangles)
+      assert.equal(scene.groups,reference.geometry.groups.length)
+      assert.deepEqual([scene.foot.x,scene.foot.z],[x,z])
+      await shot(id+'.jpg')
+      report.outskirts.push({id,code,...scene})
+    }
+    console.log('PASS distant street geometry and two verified viewpoints')
     await tab.goto(address+'#yh/f,10.76,28.8,1,0,0')
     await tab.waitForFunction(()=>!yh.state().foot)
     assert.deepEqual((await state()).o,initial.o)

@@ -59,12 +59,12 @@
         {
           "i": 0,
           "file": "single-0.jpg",
-          "sha256": "a63c3095b6a714a901da6f1e79376009d3a4615cce848eb0542984589ed8ecce"
+          "sha256": "6d03220daa04ec036c3f42f509ee6f805e3224c3fcaa62ace487a7e2773b74d9"
         },
         {
           "i": 1,
           "file": "single-1.jpg",
-          "sha256": "8dd979858b8d48a06915c9b3fbfd2328dc1973184af888f2078433daf41761cf"
+          "sha256": "24c06ccdfdb5d12dc26486562ec36787863b72289e4e89b5a665c350bd28b847"
         },
         {
           "i": 2,
@@ -89,7 +89,7 @@
         {
           "i": 6,
           "file": "single-6.jpg",
-          "sha256": "1d7e2ed9a05510d760b2a184389e8ffc87e2d24370a426346851eacaa2a341f8"
+          "sha256": "4c00b306891d8bd8056ad9b1e33c0e81d8865cd945fcb9fd43d8eea53d6b89dd"
         },
         {
           "i": 7,
@@ -99,7 +99,7 @@
         {
           "i": 8,
           "file": "single-8.jpg",
-          "sha256": "4f9ef3577abcef8a027235471f46232f97c112a8a1e83fab8b4b0dbae6e09f77"
+          "sha256": "03448e531750875ede101f3fc624b985371299bb0590592ae5d5d01677a7a8f9"
         },
         {
           "i": 9,
@@ -121,12 +121,12 @@
         {
           "i": 0,
           "file": "project-0.jpg",
-          "sha256": "0d0379607f48ed4060686a88d5595582c832a48ad5ea6651f0eae1520ff56ffb"
+          "sha256": "4ee73ef7f647ad2fc35bc637588ad75fae2bd117565f2f21266b6d9b439bdd75"
         },
         {
           "i": 1,
           "file": "project-1.jpg",
-          "sha256": "82cfcf173217df471ef940fcd6c88b88510d7d169a3f83279043f710390151f1"
+          "sha256": "06e41ff07f3a6f4599320af0944bc5f9668e0e94061a15a32f54c724325dbf69"
         },
         {
           "i": 2,
@@ -146,12 +146,12 @@
         {
           "i": 5,
           "file": "project-5.jpg",
-          "sha256": "f4354eee097b9110487814b228b2e7c853a0648fd39bd81d5e1e57ac28a5413f"
+          "sha256": "1748b74fbb8d480c2a5311e03d6e9dd2792808f11963420ba52fcb18c0e1d30d"
         },
         {
           "i": 6,
           "file": "project-6.jpg",
-          "sha256": "e26bbeb3e0e010de455a9bdfe7815c25f01d6cb4d1b61608f21987e648ad23ff"
+          "sha256": "5d2c67a930375d3bda4469478ec65ef241aa98c9fa2c35074d06fa663b19b1a6"
         },
         {
           "i": 7,
@@ -161,7 +161,7 @@
         {
           "i": 8,
           "file": "project-8.jpg",
-          "sha256": "7abc6422333966e7a864debf5d1fd628fce74edb5d84f6fa815ac091b153e3e5"
+          "sha256": "871bc50604ac66d3b91aa08d8da84711fb3c2e3c29c11948119431cb80586fbd"
         },
         {
           "i": 9,
@@ -184,12 +184,12 @@
         {
           "i": 0,
           "file": "archive-0.jpg",
-          "sha256": "37d3f97a3304f405ca6aa40a909a449e41c3a400bc0c123f56a453aa94f87b92"
+          "sha256": "c3219d3109d25d86c0ce79cd1a1a73200f8c9eebafa8f1f42315884c925dc935"
         },
         {
           "i": 1,
           "file": "archive-1.jpg",
-          "sha256": "5fb61b48a47b720cdb24f15a27059bff092741060d7e005f4a7e5b0e30ddd7cf"
+          "sha256": "a47fdd0781a7aea32924b119029f1fa04ee906db3aa2601dbd3d3ef17bef1d62"
         },
         {
           "i": 2,
@@ -214,7 +214,7 @@
         {
           "i": 6,
           "file": "archive-6.jpg",
-          "sha256": "6127e6d826819bff2bdf2c46f384eff441dacad7595596cea91093c45baa083d"
+          "sha256": "f6500839959ad98ccb877f8383d29aebdc1366821a5ac788453b1fce26bed8e7"
         },
         {
           "i": 7,
@@ -224,7 +224,7 @@
         {
           "i": 8,
           "file": "archive-8.jpg",
-          "sha256": "ce9ff9ad8521cd860e6dd66a151fc67f40d79151f2e5e8c40c76bb5bc99ca024"
+          "sha256": "b09be829ca6f605987e6f4e01f58d84b837831dc671a5c7823ef45583c2b8791"
         },
         {
           "i": 9,
@@ -247,12 +247,12 @@
         {
           "i": 0,
           "file": "published-0.jpg",
-          "sha256": "07c0e1311beed775a425827fc0f32bfae5d68ae718ae29c5e646716eaf3c0de7"
+          "sha256": "87173d675b38d14093c1b776b7622ed4719e4df7c695551bd5c14147ec6770f0"
         },
         {
           "i": 1,
           "file": "published-1.jpg",
-          "sha256": "4028d36bb56e01942b7abe15939d9383b84a38bb4859b26241aeeaa052e5377d"
+          "sha256": "05ece238dd926b6bab8f776ca92b9e7abbff032196019f4e654bec65797f8d71"
         },
         {
           "i": 2,
@@ -277,7 +277,7 @@
         {
           "i": 6,
           "file": "published-6.jpg",
-          "sha256": "c13521ace63de920336ad53b0f8ba29e16aab709774d2c57f246162acef1dd64"
+          "sha256": "4117174dfbee459d3c089b7ad0575e21b14bb379f72489867edbe6366ab78357"
         },
         {
           "i": 7,
@@ -287,7 +287,7 @@
         {
           "i": 8,
           "file": "published-8.jpg",
-          "sha256": "59cc7a41cdd563d378f50f6925e728441f2651ff1bd8e8f87740a29228507833"
+          "sha256": "c0f92596f0c7ec820ef035e718951ff86572b43bfacd4dcc02ec5d8b41117f42"
         },
         {
           "i": 9,
@@ -300,13 +300,13 @@
   ],
   "geometry": {
     "meshes": 74,
-    "triangles": 276742,
-    "glbHash": "90f6a2b30dd8b6cdc6bd540a95cd30a612020b75645c186a60e723a0e5b87fc4",
-    "htmlHash": "5e0844ad180a3f27cb3b4f1891f0c759b2ed405c3923435a4511efae7c25018f"
+    "triangles": 283632,
+    "glbHash": "cc41429c4e9e6a64e329d3488dda467c1b53682f467dcded73c1b0be435e6d67",
+    "htmlHash": "340a08f1c851c8d3e24bfb9c0020fe71431e62bd313d63e2e709deec4514927c"
   },
   "atlas": {
     "count": 12,
-    "links": 80
+    "links": 81
   },
   "passed": true
 }

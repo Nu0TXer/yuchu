@@ -703,8 +703,33 @@ el('share').onclick=async()=>{
   if(offline){popup(false,code);return}
   try{await navigator.clipboard.writeText(url);msg('已复制当前视角链接')}catch{popup(false,url)}
 }
-el('save').onclick=()=>{
-  if(!g)return
+// Chrome can omit the compatibility click just after a rapid stick drag.
+// Handle a short, stationary one-finger tap once, without activating on a swipe.
+const shutter=el('save')
+let shutterTap=null
+shutter.addEventListener('touchstart',e=>{
+  const t=e.touches[0]
+  shutterTap=foot&&e.touches.length===1?{id:t.identifier,x:t.clientX,y:t.clientY,at:e.timeStamp}:null
+},{passive:true})
+function staysOnShutter(t){
+  return shutterTap&&t.identifier===shutterTap.id&&
+    Math.hypot(t.clientX-shutterTap.x,t.clientY-shutterTap.y)<10
+}
+shutter.addEventListener('touchmove',e=>{
+  if(e.touches.length!==1||!staysOnShutter(e.touches[0]))shutterTap=null
+},{passive:true})
+shutter.addEventListener('touchcancel',()=>{shutterTap=null},{passive:true})
+shutter.addEventListener('touchend',e=>{
+  const t=e.changedTouches[0]
+  const tap=foot&&!e.touches.length&&staysOnShutter(t)&&e.timeStamp-shutterTap.at<500
+  shutterTap=null
+  if(tap&&e.cancelable&&shutter.contains(document.elementFromPoint(t.clientX,t.clientY))){
+    e.preventDefault()
+    shutter.click()
+  }
+},{passive:false})
+shutter.onclick=()=>{
+  if(!g||el('export').open)return
   pause()
   const c=document.createElement('canvas')
   const small=innerWidth<901||innerHeight<=560

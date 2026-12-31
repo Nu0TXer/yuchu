@@ -64,6 +64,48 @@ async function checkMap(p){
   await p.tap('#locator')
 }
 
+async function rapidPhotos(p){
+  await p.setViewportSize({width:390,height:844})
+  await p.goto(url+'#yh/f,0,32.4,1,0,-0.22')
+  await p.waitForFunction(()=>window.yh?.state().foot?.z===32.4)
+  await p.tap('#locator')
+  await pause(p)
+  const c=await p.context().newCDPSession(p)
+  const stick=await p.locator('#stick').boundingBox()
+  const button=await p.locator('#save').boundingBox()
+  const send=(type,rect,offset=0)=>c.send('Input.dispatchTouchEvent',{type,touchPoints:rect?[
+    {id:1,x:rect.x+rect.width*.5,y:rect.y+rect.height*(.5-offset)}]:[]})
+  await p.evaluate(()=>{
+    window.shotsTaken=0
+    document.querySelector('#save').addEventListener('click',()=>window.shotsTaken++)
+  })
+  for(const end of ['touchEnd','touchCancel']){
+    await send('touchStart',button)
+    if(end==='touchEnd')await send('touchMove',button,-2)
+    await send(end)
+    await pause(p)
+    assert(!await p.isVisible('#photo'))
+  }
+  for(let i=0;i<8;i++){
+    const {z}=(await state(p)).foot
+    await send('touchStart',stick)
+    await send('touchMove',stick,i%2?-.4:.4)
+    await p.waitForFunction(z=>Math.abs(yh.state().foot.z-z)>.3,z,{timeout:5000})
+    await send('touchEnd')
+    await p.tap('#save')
+    await p.waitForSelector('#photo:visible',{timeout:6000})
+    await p.evaluate(()=>document.querySelector('#photo').decode())
+    assert.equal(await p.evaluate(()=>window.shotsTaken),i+1)
+    await p.keyboard.press('Escape')
+    await pause(p)
+  }
+  assert.equal(await p.getAttribute('#locator','aria-expanded'),'true')
+  report.quickTaps=await p.evaluate(()=>window.shotsTaken)
+  await c.detach()
+  await p.tap('#locator')
+  console.log('PASS 8 quick shutter taps after stick release, no swipe or cancelled touch capture')
+}
+
 async function photo(p,id,width,height,touch){
   await p.setViewportSize({width,height})
   await p.goto(url+'#yh/f,0,29,1,0,-0.22')
@@ -128,6 +170,7 @@ async function main(){
       p.on('pageerror',e=>report.errors.push(String(e)))
       if(touch){
         await checkMap(p)
+        await rapidPhotos(p)
         await photo(p,'portrait',390,844,true)
         await photo(p,'landscape',844,390,true)
       }else await photo(p,'desktop',1280,800,false)

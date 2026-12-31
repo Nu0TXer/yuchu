@@ -12,7 +12,7 @@ async function main() {
     const page=await browser.newPage({offline:true})
     await page.setContent('<!doctype html><html><body><canvas width="960" height="600" id="image"></canvas></body></html>')
     await page.addScriptTag({content:'const CampusViews='+JSON.stringify(views)})
-    for(const file of ['renderer.js','webgl.js']) await page.addScriptTag({path:path.join(root,'src',file)})
+    for(const file of ['outskirts.js','renderer.js','webgl.js']) await page.addScriptTag({path:path.join(root,'src',file)})
     report.adapter=await page.evaluate(data=>{
       const bytes=Uint8Array.from(atob(data),c=>c.charCodeAt(0))
       const g=ModelViewer.model(bytes.buffer),canvas=document.querySelector('canvas')

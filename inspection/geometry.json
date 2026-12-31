@@ -1,8 +1,8 @@
 {
-  "sha256": "90f6a2b30dd8b6cdc6bd540a95cd30a612020b75645c186a60e723a0e5b87fc4",
-  "bytes": 13326116,
+  "sha256": "cc41429c4e9e6a64e329d3488dda467c1b53682f467dcded73c1b0be435e6d67",
+  "bytes": 13656836,
   "meshes": 74,
-  "triangles": 276742,
+  "triangles": 283632,
   "colors": 3330,
   "groups": [
     {
@@ -952,7 +952,7 @@
     },
     {
       "name": "District - Windows",
-      "triangles": 8556,
+      "triangles": 10032,
       "min": [
         -54.117000579833984,
         1.7115000486373901,
@@ -960,7 +960,7 @@
       ],
       "max": [
         57.23699951171875,
-        28.429000854492188,
+        29.262500762939453,
         36.452999114990234
       ],
       "material": "Window satin blue"
@@ -997,7 +997,7 @@
     },
     {
       "name": "District - Far street",
-      "triangles": 8785,
+      "triangles": 14199,
       "min": [
         -53.7859992980957,
         1.694000005722046,
@@ -1005,7 +1005,7 @@
       ],
       "max": [
         57.51599884033203,
-        15.335000038146973,
+        30.78499984741211,
         -86.8239974975586
       ],
       "material": "Porcelain and plaster"
@@ -1116,16 +1116,16 @@
       "material": "Stone and paving"
     }
   ],
-  "htmlBytes": 17886617,
-  "htmlSha256": "5e0844ad180a3f27cb3b4f1891f0c759b2ed405c3923435a4511efae7c25018f",
+  "htmlBytes": 18350854,
+  "htmlSha256": "340a08f1c851c8d3e24bfb9c0020fe71431e62bd313d63e2e709deec4514927c",
   "overview": {
-    "margin": 0.0301305904959354,
-    "nearest": 177.4655716671909,
-    "farthest": 313.35794716002727
+    "margin": 0.03262681713712652,
+    "nearest": 177.46586032100248,
+    "farthest": 313.35823581383886
   },
   "lighting": {
-    "litWindowTriangles": 5534,
-    "darkWindowTriangles": 4698,
+    "litWindowTriangles": 6386,
+    "darkWindowTriangles": 5322,
     "litLampTriangles": 1004,
     "shadows": [
       {
@@ -1146,7 +1146,7 @@
       {
         "name": "入夜",
         "resolution": 3072,
-        "minMarginPx": 476.66
+        "minMarginPx": 343.09
       }
     ]
   },
@@ -1158,9 +1158,9 @@
         "name": "全景",
         "projection": "perspective",
         "target": [
-          6.904,
-          5,
-          13.713
+          6.254,
+          8.106,
+          10.156
         ],
         "out": [
           -0.20921626993945638,
@@ -1169,28 +1169,28 @@
         ],
         "a": -0.305,
         "e": 0.8,
-        "w": 155,
-        "h": 146,
+        "w": 160,
+        "h": 158,
         "distance": 227.6,
         "eye": [
-          -40.71362303822028,
-          168.27024628873139,
-          164.96493768347878
+          -41.363623038220275,
+          171.37624628873138,
+          161.4079376834788
         ],
-        "horizontalFovDeg": 54.33206763185186,
-        "verticalFovDeg": 35.56605419624334
+        "horizontalFovDeg": 58.092107532854264,
+        "verticalFovDeg": 38.28379367086793
       },
       "width": 2560,
       "height": 1600,
       "mode": 1,
       "lighting": "晴日",
-      "sha256": "15592005414a1ddf8d75d1ad33226c872033f8b4fde15e7e8a4b2a4ba5024b5f",
+      "sha256": "a66f37108237c7fed805535f1875a3fa8db3d5d6b938ec1f819e3cf54a18b84c",
       "rgb": [
-        202.51,
-        214.2,
-        207.34
+        205.39,
+        216.97,
+        210.89
       ],
-      "entropy": 4.901
+      "entropy": 4.759
     },
     {
       "file": "02_正门.png",
@@ -1219,13 +1219,13 @@
       "height": 1280,
       "mode": 1,
       "lighting": "晴日",
-      "sha256": "51358c003c20c3cfefd0da0052f96cdfce9b35979c79ef0a2eb3671ad3a6d0db",
+      "sha256": "98a237d9bd69c8c995c904ab3d61b163675cd53ff708eb7da23ec49aceeed638",
       "rgb": [
-        134.71,
-        149.36,
-        141.99
+        134.42,
+        149.06,
+        141.68
       ],
-      "entropy": 7.249
+      "entropy": 7.255
     },
     {
       "file": "03_玻璃双塔.png",
@@ -1413,9 +1413,9 @@
         "name": "全景",
         "projection": "perspective",
         "target": [
-          6.904,
-          5,
-          13.713
+          6.254,
+          8.106,
+          10.156
         ],
         "out": [
           -0.20921626993945638,
@@ -1424,28 +1424,28 @@
         ],
         "a": -0.305,
         "e": 0.8,
-        "w": 155,
-        "h": 146,
+        "w": 160,
+        "h": 158,
         "distance": 227.6,
         "eye": [
-          -40.71362303822028,
-          168.27024628873139,
-          164.96493768347878
+          -41.363623038220275,
+          171.37624628873138,
+          161.4079376834788
         ],
-        "horizontalFovDeg": 54.33206763185186,
-        "verticalFovDeg": 35.56605419624334
+        "horizontalFovDeg": 58.092107532854264,
+        "verticalFovDeg": 38.28379367086793
       },
       "width": 2560,
       "height": 1600,
       "mode": 3,
       "lighting": "入夜",
-      "sha256": "ec201ce99efc8440d8086c013229a1a331ae55e72ad913b00731f24c52e08f06",
+      "sha256": "bc48fafabb4d757587599b8327fb2b1afc3def7b6434ab69ee8e06adbe845669",
       "rgb": [
-        51.07,
-        81.02,
-        107.25
+        51.04,
+        81.24,
+        107.59
       ],
-      "entropy": 4.192
+      "entropy": 4.081
     },
     {
       "file": "09_正门日落.png",
@@ -1474,13 +1474,13 @@
       "height": 1280,
       "mode": 2,
       "lighting": "日落",
-      "sha256": "211ba1a5e380b6858bb5768e801c30120dff265c48eddc6c4222ca17dea467c0",
+      "sha256": "b1542bf9fd44e2e747982c2cdc06576cfbae28665daa6d84496e1e0e626ed153",
       "rgb": [
-        134.12,
-        111.51,
-        109
+        133.86,
+        111.21,
+        108.79
       ],
-      "entropy": 6.982
+      "entropy": 6.989
     },
     {
       "file": "10_清晨天井.png",
@@ -1624,13 +1624,13 @@
       "height": 2900,
       "mode": 1,
       "lighting": "晴日",
-      "sha256": "984d0df21d8271f3125ef5075c8812d4a2a6556d3a025be1bcedeffe1cb56e2e",
+      "sha256": "45e1bd350e096c863d3f0c16257515f16a80c16a2b723014e9fb5bc61c662319",
       "rgb": [
-        163.74,
-        177.05,
-        163.65
+        163.72,
+        177.02,
+        163.64
       ],
-      "entropy": 6.928
+      "entropy": 6.926
     },
     {
       "file": "14_双塔夜灯.png",

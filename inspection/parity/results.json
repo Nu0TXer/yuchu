@@ -1,19 +1,19 @@
 {
   "browser": "159.0.8154.113",
-  "meshSha256": "90f6a2b30dd8b6cdc6bd540a95cd30a612020b75645c186a60e723a0e5b87fc4",
+  "meshSha256": "cc41429c4e9e6a64e329d3488dda467c1b53682f467dcded73c1b0be435e6d67",
   "shots": [
     {
       "i": 0,
       "mode": 1,
       "name": "全景",
-      "delta": 1.96,
+      "delta": 1.83,
       "outlierPercent": 0
     },
     {
       "i": 1,
       "mode": 1,
       "name": "正门",
-      "delta": 4.73,
+      "delta": 4.75,
       "outlierPercent": 0.06
     },
     {
@@ -76,14 +76,14 @@
       "i": 0,
       "mode": 0,
       "name": "全景",
-      "delta": 1.76,
+      "delta": 1.64,
       "outlierPercent": 0
     },
     {
       "i": 1,
       "mode": 2,
       "name": "正门",
-      "delta": 3.57,
+      "delta": 3.59,
       "outlierPercent": 0.01
     },
     {

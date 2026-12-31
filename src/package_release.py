@@ -71,6 +71,7 @@ def project_files():
     top = (".gitignore .gitattributes deploy/pages.yml.example README.md 取景依据.md "
            "街坊实景复核.md 街区与楼位复核.md 校园实拍复核2025-2026.md 街景与航拍复核2025-2026.md "
            "建筑照片索引.md 航拍复查2023-2024.md 道路与地面复核.md 场地校核.md 航拍视频候选.md 验收记录.md requirements.txt package.json "
+           "步行远景复核.md inspection/outskirts/walk.blend "
            "pnpm-lock.yaml views.json yuhuai.glb yuhuai.blend dist/index.html")
     files = {name: ROOT / name for name in top.split()}
     # Explicit directories, with local QA images and code kept out of dist.
@@ -145,6 +146,22 @@ def check_artifacts(files):
           terrain["clearance"]["min"] >= terrain["radius"], "Walking clearance")
     walk = record("inspection/foot/report.json")
     trail = record("inspection/foot/path.json")
+    edge = record("inspection/outskirts/blender.json")
+    background = record("inspection/outskirts/report.json")
+    check(edge["passed"] and background["passed"] and not background["errors"], "Retest distant scenery")
+    check(background["source"] == edge["source"] == digest(files["src/outskirts.js"])
+          and background["glb"] == edge["glb"] == geometry["sha256"]
+          and background["htmlSha256"] == geometry["htmlSha256"], "Stale street views")
+    check(edge["blend"] == digest(files["inspection/outskirts/walk.blend"])
+          and edge["original"] == blender["blend"]
+          and edge["groups"] == background["geometry"]["groups"]
+          and edge["triangles"] == background["geometry"]["triangles"], "Walking scene mismatch")
+    check(len(background["shots"]) == 8 and "inspection/outskirts/index.html" in files
+          and background["overview"] == digest(files["inspection/outskirts/overview.jpg"]), "Street comparison")
+    for frame in background["shots"]:
+        for variant in ("old", "now"):
+            key = f"inspection/outskirts/{frame['id']}-{variant}.jpg"
+            check(frame[variant] == digest(files[key]), key)
     for suite in ("mobilefix", "repairs"):
         result = record(f"inspection/{suite}/report.json")
         check(result["passed"] and not result["errors"] and result["htmlSha256"] == digest(PAGE),
@@ -152,7 +169,8 @@ def check_artifacts(files):
         for shot in result["shots"]:
             check(shot["sha256"] == digest(files[f"inspection/{suite}/" + shot["file"]]), shot["file"])
         if suite == "mobilefix":
-            check(len(result["layout"]) >= 10 and len(result["photos"]) == 3, "Mobile coverage")
+            check(len(result["layout"]) >= 10 and len(result["photos"]) == 3
+                  and result["quickTaps"] == 8, "Mobile coverage")
         else:
             check(result["glb"] == geometry["sha256"], "Retest ground views")
     for result in (walk, trail):

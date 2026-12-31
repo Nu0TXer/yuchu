@@ -1,5 +1,5 @@
 {
-  "htmlSha256": "5e0844ad180a3f27cb3b4f1891f0c759b2ed405c3923435a4511efae7c25018f",
+  "htmlSha256": "340a08f1c851c8d3e24bfb9c0020fe71431e62bd313d63e2e709deec4514927c",
   "passed": true,
   "layout": [
     {
@@ -112,7 +112,7 @@
       "w": 1101,
       "h": 2382,
       "meanAbsChannelError": 4.715,
-      "pngSha256": "1dc2dbbda63b2d021e781b9694050afdc0f8e36e39b25ad4aa14b4610e314118",
+      "pngSha256": "25e920ef0718427bee7d3ad7e75e78e8ad8bfc146ab0b86c66b2ad875bb42ff1",
       "flagY": [
         133,
         132
@@ -136,29 +136,29 @@
       "w": 2560,
       "h": 1600,
       "meanAbsChannelError": 2.941,
-      "pngSha256": "713c94baa24d0be4ea057bb7c9cf539dc91f2cb18f18bac92aec0d26e6e69ba9"
+      "pngSha256": "9d2f9c76f1b7330741cc1bfd779a25db9e94f661797cb024be6d7c68d3fc95af"
     }
   ],
   "shots": [
     {
       "file": "compact.jpg",
-      "sha256": "6cbd1b925f36d1c837ab66645152ba69ecc4074710c321bcf9d1d3b594e258e0"
+      "sha256": "a5a69c7c43f983e7b04200752a1313db64dc7a2077668168edb660272ee5023a"
     },
     {
       "file": "push.jpg",
-      "sha256": "0389efb903631f980c0f69a2965167098775de2310835c0fc464b95f80d543f8"
+      "sha256": "04a817564b0b39e615103ee9ab4805d09be891f98e3b0bb6809ed8c8dab2c6a7"
     },
     {
       "file": "portrait-screen.jpg",
-      "sha256": "d42abac89b6d45fcd3529f639f9719fc75d75bc669f4e9c649823596c998aefd"
+      "sha256": "8cd4d77e47d7ba46e32fe64439e82d5207075f182a7c42702851d4d020cfcf89"
     },
     {
       "file": "portrait-download.jpg",
-      "sha256": "e91b4dfb4baa03d56627ebfec57d310c0df2f36bdb465776ae8902d56dbbdb46"
+      "sha256": "758541ffdb564f0551a502471a37c89ffa153682bbc0c8731659577de3f10449"
     },
     {
       "file": "landscape-screen.jpg",
-      "sha256": "ac697656bda07729598aa52d11cf454f116aa74b5f97e722b93bbc94cccc3964"
+      "sha256": "ead4e744e68dcffac7e1ec3770c9b64a113914099df0e326204404f16faa3fb3"
     },
     {
       "file": "landscape-download.jpg",
@@ -170,7 +170,7 @@
     },
     {
       "file": "desktop-download.jpg",
-      "sha256": "be3fe87d19c90adecbaa16ae22247e6567386572ab2a3da88d1e9ebcbc102dc3"
+      "sha256": "6d64677d099db0ca67c9465e3b669f509eb99b98ac3829793bcb62e71a18c3a4"
     }
   ],
   "errors": [],
@@ -186,9 +186,10 @@
       "z": 45.5
     },
     "stop": {
-      "x": 0.9139185822245337,
+      "x": 0.9220183035658684,
       "y": 1.6059999465942383,
-      "z": 45.50757809769678
+      "z": 45.50764525956522
     }
-  }
+  },
+  "quickTaps": 8
 }

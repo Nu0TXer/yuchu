@@ -1,9 +1,9 @@
 {
-  "fileSha256": "90f6a2b30dd8b6cdc6bd540a95cd30a612020b75645c186a60e723a0e5b87fc4",
+  "fileSha256": "cc41429c4e9e6a64e329d3488dda467c1b53682f467dcded73c1b0be435e6d67",
   "chromium": "159.0.8154.113",
   "revision": "179",
   "meshes": 74,
-  "triangles": 276742,
+  "triangles": 283632,
   "details": [
     {
       "name": "Stone_-_Street_island",
@@ -449,9 +449,9 @@
     {
       "name": "District_-_Windows",
       "material": "Window satin blue",
-      "triangles": 8556,
-      "positionSha256": "24400f895ef7060368fd6b112a62a407d1a855075b52b71d90e92ea4131728de",
-      "colorSha256": "2193e16de9be8e61f7a9054e92905a46c5559c210e11291e4abe53baf84ef22e"
+      "triangles": 10032,
+      "positionSha256": "9dd22309c71bc2362374f51c130322f6402657394aec9d906fdd0b6e95b25030",
+      "colorSha256": "3511bb8e0ee6f4995080d1194c6172c27b9cfef1ff9edeca03451e9e9f0dc37e"
     },
     {
       "name": "District_-_Parked_cars",
@@ -470,9 +470,9 @@
     {
       "name": "District_-_Far_street",
       "material": "Porcelain and plaster",
-      "triangles": 8785,
-      "positionSha256": "c33dd6a11abfce4dcc0f01864df2f77c434564cb4faac12f0e5f689fb0ded676",
-      "colorSha256": "cf5576ae2362cdf23598fc1235efa48ef00dfce4c43c98199467456d596d561d"
+      "triangles": 14199,
+      "positionSha256": "68d786ffc628e3118cf4742fb8b1fbef5e6daa47a55fc49d8273ffa4dd3a1a7f",
+      "colorSha256": "a88f3a598ab9b498755da130581cddad353966b7cdcff0e5479c1e16d5fcf05a"
     },
     {
       "name": "District_-_Street_arcade",
@@ -531,7 +531,7 @@
   ],
   "max": [
     59,
-    29.923999786376953,
+    30.78499984741211,
     70.72481536865234
   ]
 }

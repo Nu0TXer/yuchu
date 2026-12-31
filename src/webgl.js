@@ -69,8 +69,9 @@ function createCampusGL(canvas,viewer,g){
     vec2 f=fract(shadowPos.xy);
     float s=mix(mix(sampleLight(p),sampleLight(p+ivec2(1,0)),f.x),
                 mix(sampleLight(p+ivec2(0,1)),sampleLight(p+ivec2(1,1)),f.x),f.y);
-    float fog=distant>0.?clamp(depth*.006*haze,0.,.48):clamp(depth*.00175*haze,0.,.14);
-    frag=vec4(mix(ambient+s*direct,skyTop,fog),1.);
+    float fog=distant>0.?clamp(depth*.005*haze,0.,.58):clamp(depth*.00175*haze,0.,.14);
+    vec3 air=distant>0.?mix(skyTop,skyBottom,.75):skyTop;
+    frag=vec4(mix(ambient+s*direct,air,fog),1.);
   }`
   const skyVertex=shared+`
   void main(){
@@ -168,7 +169,7 @@ function createCampusGL(canvas,viewer,g){
   let skyline
   return function draw(o,w,h,mode,small,quick,rect){
     const c=viewer.cam(o,w,h,small,false,rect)
-    const t=viewer.themes[mode]
+    const t=viewer.themes[mode],nearby=viewer.shadow(g,t,small)
     gl.viewport(0,0,w,h)
     gl.clear(gl.DEPTH_BUFFER_BIT)
     const rgb=v=>viewer.rgb(v).map(x=>x/255)
@@ -177,7 +178,7 @@ function createCampusGL(canvas,viewer,g){
     const axis=c.b[2],minDepth=c.d+axis[0]*c.t[0]+axis[1]*(c.t[1]-6)+axis[2]*c.t[2]-g.diameter*.5
     const nearZ=c.d>=100?Math.max(viewer.NEAR,Math.min(12,minDepth)):viewer.NEAR
     const values={island:g.island,size:[w,h],center:[c.cx,c.cy],k:c.k,d:c.d,nearZ,target:c.t,eye:c.eye,X:c.b[0],Y:c.b[1],Z:c.b[2],skyTop:rgb(c.d?t.sky:t.top),skyBottom:rgb(c.d?t.horizon:t.bot),shade:t.shade,sun:t.sun,tint:t.tint.map(x=>x/255),night:mode===3?1:0,haze:t.haze}
-    values.L=viewer.basis(t.a,t.e)[2]
+    values.L=nearby.light.b[2]
     values.onFoot=c.foot?1:0
     function use({p,uniforms}){
       gl.useProgram(p)
@@ -193,7 +194,7 @@ function createCampusGL(canvas,viewer,g){
     use(background)
     gl.drawArrays(gl.TRIANGLES,0,3)
     function layer(scene,buffers){
-      const s=viewer.shadow(scene,t,scene.distant||small),{ns,light}=s
+      const s=scene.distant?viewer.shadow(scene,t,true,nearby):nearby,{ns,light}=s
       gl.bindVertexArray(buffers.vao)
       gl.bindTexture(gl.TEXTURE_2D,buffers.texture)
       if(s!==buffers.previous){
@@ -203,7 +204,10 @@ function createCampusGL(canvas,viewer,g){
       Object.assign(values,{lx:light.b[0],ly:light.b[1],L:light.b[2],shadowK:light.k,ns,distant:scene.distant?1:0})
       use(building)
       if(quick&&(!c.d||c.d>=100)&&c.k<8)gl.drawElements(gl.TRIANGLES,g.showDistrict?buffers.sparseCount:buffers.sparseCampus,gl.UNSIGNED_INT,0)
-      else gl.drawArrays(gl.TRIANGLES,0,scene.visibleSize)
+      else {
+        const start=c.foot&&scene.plinth||0
+        gl.drawArrays(gl.TRIANGLES,start,scene.visibleSize-start)
+      }
     }
     if(c.foot){
       const town=viewer.outskirts(g)
