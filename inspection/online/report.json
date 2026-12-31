@@ -1,20 +1,20 @@
 {
   "url": "https://nu0txer.github.io/yuchu/",
-  "htmlSha256": "5e0844ad180a3f27cb3b4f1891f0c759b2ed405c3923435a4511efae7c25018f",
-  "bytes": 17886617,
+  "htmlSha256": "340a08f1c851c8d3e24bfb9c0020fe71431e62bd313d63e2e709deec4514927c",
+  "bytes": 18350854,
   "errors": [],
   "views": [
     {
       "file": "start.jpg",
       "o": {
         "name": "全景",
-        "x": 6.904,
-        "y": 5,
-        "z": 13.713,
+        "x": 6.254,
+        "y": 8.106,
+        "z": 10.156,
         "a": -0.305,
         "e": 0.8,
-        "w": 155,
-        "h": 146,
+        "w": 160,
+        "h": 158,
         "caption": "沿着天山北路，望向两翼之间的蓝白双塔。",
         "tag": [
           0,
@@ -140,7 +140,7 @@
         "e": -0.22,
         "x": 0,
         "y": 4.866296226993995,
-        "z": 23.184525506753637
+        "z": 23.22752550669398
       },
       "mode": 1,
       "renderer": "WebGL2",
@@ -168,12 +168,54 @@
       "dragPan": false,
       "locked": false,
       "district": true
+    },
+    {
+      "file": "factory.jpg",
+      "o": {
+        "name": "自由步行",
+        "foot": true,
+        "projection": "perspective",
+        "d": 10,
+        "w": 13.5,
+        "h": 13.5,
+        "a": 3.14159,
+        "e": -0.06,
+        "x": -0.00002648814764491242,
+        "y": 3.185640011388684,
+        "z": 64.9820053993169
+      },
+      "mode": 1,
+      "renderer": "WebGL2",
+      "dragPan": false,
+      "locked": false,
+      "district": true
+    },
+    {
+      "file": "east.jpg",
+      "o": {
+        "name": "自由步行",
+        "foot": true,
+        "projection": "perspective",
+        "d": 10,
+        "w": 13.5,
+        "h": 13.5,
+        "a": -1.27,
+        "e": -0.26,
+        "x": 56.229998949447456,
+        "y": 5.15680546551579,
+        "z": 56.13677133692027
+      },
+      "mode": 1,
+      "renderer": "WebGL2",
+      "dragPan": false,
+      "locked": false,
+      "district": true
     }
   ],
   "browser": "159.0.8154.113",
-  "embeddedSha256": "90f6a2b30dd8b6cdc6bd540a95cd30a612020b75645c186a60e723a0e5b87fc4",
-  "received": 17886617,
-  "receivedSha256": "5e0844ad180a3f27cb3b4f1891f0c759b2ed405c3923435a4511efae7c25018f",
+  "embeddedSha256": "cc41429c4e9e6a64e329d3488dda467c1b53682f467dcded73c1b0be435e6d67",
+  "received": 18350854,
+  "receivedSha256": "340a08f1c851c8d3e24bfb9c0020fe71431e62bd313d63e2e709deec4514927c",
   "status": 200,
   "streetStops": [
     {
@@ -214,14 +256,14 @@
     "inside": {
       "x": 0,
       "y": 1.7039999961853027,
-      "z": 32.94350000005969
+      "z": 32.986500000000035
     },
     "pillar": {
-      "x": -3.1967500000000033,
+      "x": -3.1870000001788155,
       "y": 1.6979999542236328,
-      "z": 35.109750000059755
+      "z": 35.1072500000001
     },
-    "link": "https://nu0txer.github.io/yuchu/#yh/f,0,32.94350000005969,1,0,-0.22",
+    "link": "https://nu0txer.github.io/yuchu/#yh/f,0,32.986500000000035,1,0,-0.22",
     "mapGap": 28.109375,
     "mobilePhoto": [
       1101,
@@ -233,12 +275,36 @@
       "stopped": {
         "x": 0,
         "y": 1.7039999961853027,
-        "z": 32.41084999999959
+        "z": 32.41174999999965
       }
     }
   },
   "rearLink": "https://nu0txer.github.io/yuchu/#yh/f,-28.6,-92,1,0,0.15",
-  "resumeMs": 816.9999999761567,
-  "completed": "2026-12-31T12:28:16.889Z",
+  "outskirts": [
+    {
+      "id": "factory",
+      "code": "#yh/f,0,55,1,3.14159,-0.06",
+      "triangles": 153240,
+      "groups": 7,
+      "foot": {
+        "x": 0,
+        "y": 1.6059999465942383,
+        "z": 55
+      }
+    },
+    {
+      "id": "east",
+      "code": "#yh/f,47,59,1,-1.27,-0.26",
+      "triangles": 153240,
+      "groups": 7,
+      "foot": {
+        "x": 47,
+        "y": 1.6059999465942383,
+        "z": 59
+      }
+    }
+  ],
+  "resumeMs": 816.3000000476823,
+  "completed": "2026-12-31T13:01:20.295Z",
   "passed": true
 }
