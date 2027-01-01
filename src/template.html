@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#e6eff1">
+<meta name="author" content="Nu0TXer">
+<!-- © Nu0TXer · Web software GPL-3.0-only · Original campus artwork CC BY-NC-SA 4.0.
+     Visit #license for the notices, license texts and corresponding source. -->
 <meta name="description" content="从天山北路的旧校门，一路望向蓝白双塔和椭圆天井。聿怀初级中学三维校园艺术示意。">
 <link rel="icon" href="data:,">
 <title>聿初 · 汕头市聿怀初级中学</title>
@@ -367,6 +370,38 @@ button.sel,.primary,#tour{background:var(--deep);color:#fffdf2}
 @media(max-width:480px) and (max-height:560px){
  #stick,#locator{bottom:calc(var(--safeB) + 52px)}
 }
+@media(max-height:560px){
+ #credits{display:block;position:fixed;left:var(--left);top:calc(max(7px,env(safe-area-inset-top)) + 45px);width:auto}
+ #hint,#stamp span{display:none}
+ #stamp{width:34px;height:34px;padding:0;box-shadow:var(--shade);background:var(--card);border-radius:12px}
+ #stamp svg{width:17px;height:17px}
+}
+#info{padding:0;width:min(488px,93vw);max-height:90dvh;overscroll-behavior:contain;background:#fbfcf7}
+.night #info{background:#122e44}
+#info>header{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:inherit;padding:13px 16px 11px 24px;border-bottom:1px solid #7898a43d}
+#info h2{font-size:21px;margin:0;letter-spacing:.05em}
+#infoClose{padding:0;width:37px;height:37px;background:var(--tint);border-radius:50%}
+#info .inside{padding:18px 24px 20px}
+#info .byline{font-size:13px;letter-spacing:.035em;margin:3px 0 16px}
+#info .campus{font:700 23px/1.45 var(--serif);letter-spacing:.1em;color:var(--ink);margin:0}
+#info p{margin:0 0 12px;overflow-wrap:anywhere}
+#info .rights{border-left:3px solid var(--hot);padding-left:14px;margin:17px 0}
+#info .rights strong{color:var(--ink);margin-right:.6em}
+#info .rights a{display:inline-block;font-weight:600;font-size:13px}
+#info details{border-top:1px solid #7898a43d}
+#info summary{padding:12px 0;cursor:pointer;font-weight:600;color:var(--deep)}
+#info details p{font-size:13px}
+#info #sourceZip{min-height:44px;width:100%;font-weight:600}
+#info .note{font-size:12px;margin:8px 0 16px}
+#info summary:focus-visible{outline:2px solid var(--hot)}
+@media(max-width:400px),(max-height:480px){
+ #info>header{padding:8px 12px 8px 16px}
+ #info h2{font-size:18px}
+ #info .inside{padding:12px 16px}
+ #info .campus{font-size:20px}
+ #info .rights{padding-left:10px;margin:10px 0}
+ #info p{font-size:13px}
+}
 </style>
 </head>
 <body>
@@ -448,7 +483,7 @@ button.sel,.primary,#tour{background:var(--deep);color:#fffdf2}
     <button id="tour"><span id="tourText">校园导览</span><span id="progress"></span></button>
   </div>
   <div id="credits"><span id="hint">拖动平移 · 双击聚焦 · 滚轮缩放 · R 旋转</span>
-    <button id="stamp" title="作品说明"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.4"/></svg>校园艺术示意 · 取景依据</button>
+    <button id="stamp" title="关于与许可" aria-label="关于与许可" aria-haspopup="dialog" aria-controls="info"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.4"/></svg><span>校园艺术示意 · 关于与许可</span></button>
   </div>
 </div>
 <section id="footHud" hidden aria-label="第一人称步行">
@@ -470,14 +505,30 @@ button.sel,.primary,#tour{background:var(--deep);color:#fffdf2}
   </div>
 </section>
 <div id="toast" hidden role="status"></div>
-<dialog id="info" class="dialogBox">
-  <h2>聿初</h2><p>汕头市聿怀初级中学 · 天山北路 18 号</p>
+<dialog id="info" class="dialogBox" aria-labelledby="infoTitle">
+  <header><h2 id="infoTitle">关于与许可</h2>
+    <button id="infoClose" aria-label="关闭，继续漫游" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+  </header>
+  <div class="inside">
+  <p class="campus">聿初</p>
+  <p class="byline">汕头市聿怀初级中学 · 天山北路 18 号</p>
+  <p>从白色校门穿过天井，走到跑道边，回望日落里的教学楼。这幅三维校园以 2019 年前后为原型，是个人创作的艺术示意。</p>
+  <div class="rights">
+    <p><strong>程序代码</strong><a href="https://spdx.org/licenses/GPL-3.0-only.html" target="_blank" rel="noreferrer">GPL-3.0-only ↗</a><br>可按协议修改和再分发，程序不提供担保。</p>
+    <p><strong>原创模型与画面</strong><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans" target="_blank" rel="noreferrer">CC BY-NC-SA 4.0 ↗</a><br>限非商业使用。分享时请署名、附许可并说明改动，改编作品按相同方式共享。</p>
+  </div>
+  <button class="primary" id="sourceZip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载网页源码与模型</button>
+  <p class="note">© Nu0TXer · ZIP 内含两份许可原文及构建说明。校方标识、字体与参考影像等第三方权利另计。</p>
+  <details><summary>漫游指南</summary>
   <p>按 F 或点「步行」，从天山北路走进校园。电脑用 WASD 移动，按住 Shift 加速。手机左手推摇杆，右手拖动环视。点右下角小地图查看位置，蓝线从地球仪右侧通往操场。按 Esc 返回。步行范围限模型内的室外和开放通道。</p>
   <p>按 J 或点路线图标开启「沿街看」。拖动滑杆沿天山北路、春江路移到校后，点地名直达。拖动画面环看，滚轮或双指缩放。按 Esc 返回原视角。这是一条架空取景路线。</p>
-  <p>以 2019 年前后为主。沿用旧照中的浅蓝门梁和白栅门，前廊采用 2018 年艺术节画面中的棕色格栅与高悬校训。两者是否同年共存仍待确认。用示意图、三期卫星影像和街景核对位置。楼高、高差、天井进深、书球离墙距离及后楼分界均为估算。周边只画相邻街坊，未加入后来建成的天桥。</p>
   <p>全景采用自然透视。拖动平移，双击或轻点两下选择旋转中心。校外平视等近景默认转头或环绕。滚轮或双指捏合缩放。双指、鼠标右键或 Shift 加拖动随时平移。P 平移，R 旋转。数字 0–9 选景，M 切换正交俯视与原视角，L 切换地标，B 显示或隐藏周边街区。导览中按空格暂停，拖动即可接管。</p>
+  </details>
+  <details id="references"><summary>取景依据</summary>
+  <p>沿用旧照中的浅蓝门梁和白栅门，前廊采用 2018 年艺术节画面中的棕色格栅与高悬校训。两者是否同年共存仍待确认。位置参考示意图、三期卫星影像和街景。楼高、高差、天井进深、书球离墙距离及后楼分界均为估算。周边只画相邻街坊，未加入后来建成的天桥。</p>
   <p class="sources"><a href="https://www.sohu.com/a/334062226_120053440" target="_blank" rel="noreferrer">2019 年示意图 ↗</a><a href="https://so1.360tres.com/t01df129602cebb900a.jpg" target="_blank" rel="noreferrer">旧校门照片 ↗</a><a href="https://so1.360tres.com/t01eac58d3aff3b7e95.jpg" target="_blank" rel="noreferrer">早期雕塑近照 ↗</a><a href="https://so1.360tres.com/t013ac4ba90053db589.jpg" target="_blank" rel="noreferrer">运动场早期照片 ↗</a><a href="https://www.bilibili.com/video/BV1Ap411f7se/" target="_blank" rel="noreferrer">2018 艺术节 ↗</a><a href="https://www.sohu.com/a/302984379_120053440" target="_blank" rel="noreferrer">场边回望 ↗</a><a href="https://livingatlas.arcgis.com/wayback/#active=4756&amp;mapCenter=116.7153%2C23.3933%2C19" target="_blank" rel="noreferrer">历史卫星影像 ↗</a><a href="https://static.nfnews.com/content/202004/28/c3466897.html" target="_blank" rel="noreferrer">前廊侧视 ↗</a><a href="https://livingatlas.arcgis.com/wayback/#active=12718&amp;mapCenter=116.7153%2C23.3933%2C19" target="_blank" rel="noreferrer">2025 卫星影像 ↗</a><a href="https://www.bilibili.com/video/BV1FiZVBJEJi/?t=900" target="_blank" rel="noreferrer">2026 天山北路 ↗</a></p>
-  <button class="primary" onclick="this.parentNode.close()">继续漫游</button>
+  </details>
+  </div>
 </dialog>
 <dialog id="export" class="dialogBox"><h2 id="et"></h2>
   <img alt="当前校园角度" id="photo" hidden>
@@ -494,5 +545,6 @@ button.sel,.primary,#tour{background:var(--deep);color:#fffdf2}
 /*FOOTING*/
 /*FOOT*/</script>
 <script id="data" type="text/plain">/*PAYLOAD*/</script>
+<script id="webSource" type="text/plain">/*WEB_SOURCE*/</script>
 <script>/*CONTROL*/</script>
 </body></html>

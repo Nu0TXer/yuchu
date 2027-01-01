@@ -4,6 +4,7 @@ import argparse
 import base64
 from hashlib import sha256
 from html.parser import HTMLParser
+from io import BytesIO
 import json
 from pathlib import Path
 import re
@@ -13,6 +14,7 @@ from zipfile import ZipFile, ZIP_STORED, ZIP_DEFLATED
 ROOT = Path(__file__).resolve().parents[1]
 PAGE = ROOT / "dist/index.html"
 RELEASE = ROOT.parent / "交付" / "自由步行版"
+NOTICES = ("LICENSE", "LICENSES/CC-BY-NC-SA-4.0.txt", "LICENSING.md")
 
 
 def check(condition, message):
@@ -50,7 +52,9 @@ def check_site():
     check(text.count('id="routeGlyph"') == 1, "Missing or duplicate route icon")
     payload = re.findall(r'<script id="data" type="text/plain">([A-Za-z0-9+/=]+)</script>', text)
     check(len(payload) == 1, "Missing or duplicated model")
-    page_code = text.replace(payload[0], "", 1).lower()
+    source = re.findall(r'<script id="webSource" type="text/plain">([A-Za-z0-9+/=]+\.[A-Za-z0-9+/=]+)</script>', text)
+    check(len(source) == 1, "Missing or duplicated source bundle")
+    page_code = text.replace(payload[0], "", 1).replace(source[0], "", 1).lower()
     check(all(k not in page_code for k in ("file://", ":\\", "stjz", "<iframe", "@import")),
           "Unexpected local path or external dependency")
     # Match the browser function but allow GLSL texelFetch in the shadow shader.
@@ -62,18 +66,28 @@ def check_site():
     check(not meta.get("images") and all("uri" not in item for item in meta["buffers"]),
           "External model data")
     check(model == (ROOT / "yuhuai.glb").read_bytes(), "The site embeds a different model")
+    before, after = (base64.b64decode(part, validate=True) for part in source[0].split("."))
+    expected = (*NOTICES, "SOURCE.md", "views.json", "src/build.py", "src/template.html",
+                "src/outskirts.js", "src/renderer.js", "src/webgl.js", "src/footing.js",
+                "src/foot.js", "src/control.js", "yuhuai.glb")
+    with ZipFile(BytesIO(before + model + after)) as web:
+        check(sorted(web.namelist()) == sorted(expected), "Unexpected web source files")
+        for name in expected:
+            data = model if name == "yuhuai.glb" else (ROOT/name).read_text(encoding="utf8").encode("utf8")
+            check(web.read(name) == data, "Stale web source: " + name)
+    check('id="sourceZip"' in text and 'id="stamp"' in text, "Missing source download")
     check("<title>聿初 · 汕头市聿怀初级中学</title>" in text, "Wrong title")
     check(digest(PAGE) == record("inspection/browser/report.json")["htmlSha256"], "Retest the site")
     print("Verified dist/index.html", PAGE.stat().st_size, digest(PAGE))
 
 
 def project_files():
-    top = (".gitignore .gitattributes deploy/pages.yml.example README.md 取景依据.md "
+    top = (".gitignore .gitattributes deploy/pages.yml.example README.md BUILD.md SOURCE.md 取景依据.md "
            "街坊实景复核.md 街区与楼位复核.md 校园实拍复核2025-2026.md 街景与航拍复核2025-2026.md "
            "建筑照片索引.md 航拍复查2023-2024.md 道路与地面复核.md 场地校核.md 航拍视频候选.md 验收记录.md requirements.txt package.json "
            "步行远景复核.md inspection/outskirts/walk.blend "
            "pnpm-lock.yaml views.json yuhuai.glb yuhuai.blend dist/index.html")
-    files = {name: ROOT / name for name in top.split()}
+    files = {name: ROOT / name for name in (*top.split(), *NOTICES)}
     # Explicit directories, with local QA images and code kept out of dist.
     rules = {
         "src": {".html", ".py", ".js"},
@@ -253,7 +267,8 @@ def main():
     outputs = [
         stand,
         archive("yuhuai-pages.zip", {"index.html": PAGE}),
-        archive("聿初_高清图集.zip", {k: f for k, f in files.items() if k.startswith(("previews/", "renders/"))}),
+        archive("聿初_高清图集.zip", {k: f for k, f in files.items()
+                                   if k in NOTICES or k.startswith(("previews/", "renders/"))}),
         archive("聿初_完整工程.zip", {"Yuhuai/" + k: f for k, f in files.items()}),
     ]
     (RELEASE / "SHA256SUMS.txt").write_text(

@@ -1,5 +1,5 @@
 {
-  "htmlSha256": "9fe5f7024d33a49704dd999def043147047e9f261cb99ce01c85a8f36b7467d2",
+  "htmlSha256": "b35c93086e76e0711a10200600c7c2cc893001dc78450023765895744694654c",
   "errors": [],
   "waypoints": [
     {
@@ -69,7 +69,7 @@
   "shots": [
     {
       "file": "start.jpg",
-      "sha256": "371f95a296e720fa2bae52a46ebb87230a333ef19dd6607e05e26d9f85c5c843",
+      "sha256": "24985c4ebb0f54b1553f3bd45e0785d162786b7a72138a9ffb22aa8c65ae9256",
       "code": "#yh/f,0,45.5,1,0,-0.22"
     },
     {

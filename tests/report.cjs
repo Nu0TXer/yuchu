@@ -129,7 +129,7 @@ ${img('three/overview.jpg','Three.js 独立预览')}<p><a href="three/report.jso
 ${img('parity/cpu-left_gl-right.jpg','CPU 与 GPU 同视角比较')}<p><a href="parity/results.json">查看逐项偏差</a></p></div>
 </div>
 </section></main>
-<footer><a href="geometry.json">几何与光照记录</a>　<a href="../yuhuai.glb">GLB</a>　<a href="../yuhuai.blend">Blender 工程</a>　<a href="../README.md">使用说明</a>
+<footer><a href="geometry.json">几何与光照记录</a>　<a href="../yuhuai.glb">GLB</a>　<a href="../yuhuai.blend">Blender 工程</a>　<a href="../README.md">项目介绍</a>　<a href="../BUILD.md">构建指南</a>　<a href="../LICENSING.md">许可与署名</a>
 <p>GLB　SHA-256　${g.sha256}<br>HTML　SHA-256　${g.htmlSha256}</p></footer>
 <script>
 const rows=${JSON.stringify(pairs)},get=id=>document.getElementById(id)

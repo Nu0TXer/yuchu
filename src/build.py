@@ -1,9 +1,11 @@
 """Embed the canonical geometry and camera data in one offline HTML document."""
 import base64
+import io
 import json
 import math
 from pathlib import Path
 import struct
+from zipfile import ZipFile, ZipInfo
 
 folder = Path(__file__).resolve().parent
 root = folder.parent
@@ -30,9 +32,35 @@ for i,v in enumerate(views):
     assert v['projection'] == ('perspective' if i in (0,4,7,8,9) else 'orthographic')
     if v['projection']=='perspective': assert v['d']>0 and math.isfinite(v['d'])
 scenes = 'const CampusViews=' + json.dumps(views,ensure_ascii=False,indent=2) + ';\n'
-(folder/'scenes.js').write_text(scenes,encoding='utf8')
+(folder/'scenes.js').write_text(scenes,encoding='utf8',newline='\n')
+
+# Ship only the inputs of this web build. Never glob the private workspace.
+# ZIP_STORED with fixed dates and LF keeps a rebuild byte-identical. Split the
+# archive around the existing GLB so the HTML only needs one copy of the model.
+scripts = ('outskirts','renderer','webgl','footing','foot','control')
+public = ('LICENSE','LICENSES/CC-BY-NC-SA-4.0.txt','LICENSING.md','SOURCE.md',
+          'views.json','src/build.py','src/template.html',*(f'src/{s}.js' for s in scripts))
+def write_entry(archive, name, payload):
+    entry = ZipInfo(name)
+    entry.create_system = 3
+    entry.external_attr = 0o100644 << 16
+    archive.writestr(entry, payload)
+
+stream = io.BytesIO()
+with ZipFile(stream, 'w') as archive:
+    for name in public:
+        src = root / name
+        if src.resolve() != src:
+            raise ValueError('Unexpected symlink in web source: '+name)
+        write_entry(archive, name, src.read_text(encoding='utf8').encode('utf8'))
+    write_entry(archive, 'yuhuai.glb', data)
+bundle = stream.getvalue()
+start = bundle.index(data)
+parts = (bundle[:start], bundle[start+len(data):])
 out = (folder/'template.html').read_text(encoding='utf8')
-for key in ('scenes','outskirts','renderer','webgl','footing','foot','control','payload'):
+assert out.count('/*WEB_SOURCE*/') == 1
+out = out.replace('/*WEB_SOURCE*/', '.'.join(base64.b64encode(b).decode('ascii') for b in parts))
+for key in ('scenes',*scripts,'payload'):
     marker='/*'+key.upper()+'*/'
     assert out.count(marker) == 1
     text=base64.b64encode(data).decode('ascii') if key=='payload' else (folder/(key+'.js')).read_text(encoding='utf8')

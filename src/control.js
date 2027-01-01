@@ -590,7 +590,17 @@ el('tour').onclick=()=>{
   frame(elapsed);sync();draw(!reduced);raf=requestAnimationFrame(tick)
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
-el('stamp').onclick=()=>{pause();el('info').showModal()}
+function showInfo(){
+  pause()
+  if(el('info').open)return
+  el('info').showModal()
+  el('info').scrollTop=0
+}
+el('stamp').onclick=showInfo
+el('infoClose').onclick=()=>el('info').close()
+el('info').onclose=()=>{
+  if(location.hash==='#license')history.replaceState(null,'',location.href.split('#')[0])
+}
 addEventListener('keydown',e=>{
   if(document.querySelector('dialog[open]')||e.metaKey||e.ctrlKey||e.altKey)return
   if(e.key.toLowerCase()==='f'||foot&&e.key==='Escape'){
@@ -672,6 +682,8 @@ function readView(){
   return true
 }
 addEventListener('hashchange',()=>{
+  if(location.hash==='#license'){showInfo();return}
+  if(el('info').open)el('info').close()
   if(foot)leaveFoot()
   if(street)leaveStreet()
   cancel();previous=null
@@ -761,16 +773,31 @@ function useCPU(){
   gpu=null;ctx=land.getContext('2d',{alpha:false})
   bindCanvas()
 }
-function boot(){
-  let data=el('data').textContent.trim()
-  let binary
-  if(Uint8Array.fromBase64)binary=Uint8Array.fromBase64(data)
-  else{
-    const bytes=atob(data)
-    binary=new Uint8Array(bytes.length)
-    for(let i=0;i<bytes.length;i++)binary[i]=bytes.charCodeAt(i)
+function decode64(data){
+  if(Uint8Array.fromBase64)return Uint8Array.fromBase64(data)
+  const bytes=atob(data),binary=new Uint8Array(bytes.length)
+  for(let i=0;i<bytes.length;i++)binary[i]=bytes.charCodeAt(i)
+  return binary
+}
+function prepareSource(model){
+  // Reuse the model payload between the ZIP header and its central directory.
+  const [before,after]=el('webSource').textContent.split('.').map(decode64)
+  const archive=new Blob([before,model,after],{type:'application/zip'})
+  el('webSource').remove()
+  el('sourceZip').onclick=()=>{
+    const link=document.createElement('a')
+    link.href=URL.createObjectURL(archive)
+    link.download='yuchu-web-source.zip'
+    el('info').appendChild(link)
+    link.click()
+    link.remove()
+    setTimeout(()=>URL.revokeObjectURL(link.href),60000)
   }
-  data=null;el('data').remove()
+}
+function boot(){
+  let binary=decode64(el('data').textContent.trim())
+  el('data').remove()
+  prepareSource(binary)
   g=viewer.model(binary.buffer)
   readView();sync()
   binary=null
@@ -784,6 +811,7 @@ function boot(){
   }else useCPU()
   draw()
   el('start').hidden=true;ready=true
+  if(location.hash==='#license')showInfo()
 }
 try{boot()}catch(error){el('start').textContent='无法读取三维校园，请使用新版浏览器。';console.error(error)}
 

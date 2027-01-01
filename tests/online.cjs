@@ -61,6 +61,23 @@ async function test(){
     for(const k of ['x','y','z','w','h','d','a','e'])assert.equal(initial.o[k],overview[k])
     assert.equal(await tab.title(),'聿初 · 汕头市聿怀初级中学')
     await shot('start.jpg')
+    // Check what visitors receive, without relying on access to the private repo.
+    await tab.goto(address+'#license')
+    await tab.locator('#info[open]').waitFor()
+    const terms=await tab.locator('#info').innerText()
+    assert.match(terms,/GPL-3\.0-only/)
+    assert.match(terms,/CC BY-NC-SA 4\.0/)
+    await tab.screenshot({type:'jpeg',quality:91,path:path.join(out,'license.jpg')})
+    const [bundle]=await Promise.all([tab.waitForEvent('download'),tab.click('#sourceZip')])
+    assert.equal(bundle.suggestedFilename(),'yuchu-web-source.zip')
+    const download=fs.readFileSync(await bundle.path())
+    const [head,tail]=html.toString('utf8').match(/id="webSource" type="text\/plain">([^<]+)/)[1].split('.')
+    const expected=Buffer.concat([Buffer.from(head,'base64'),fs.readFileSync(path.join(root,'yuhuai.glb')),Buffer.from(tail,'base64')])
+    assert(download.equals(expected))
+    report.webSource={file:bundle.suggestedFilename(),sha256:digest(download),bytes:download.length}
+    await tab.click('#infoClose')
+    assert.deepEqual((await state()).o,initial.o)
+    console.log('PASS published source bundle',report.webSource.sha256)
     await tab.click('#street')
     await tab.waitForFunction(()=>yh.state().street===0)
     report.streetStops=[]

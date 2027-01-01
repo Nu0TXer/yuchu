@@ -108,84 +108,84 @@
     "width": 568,
     "height": 320,
     "view": "overview",
-    "buttons": 32,
+    "buttons": 33,
     "issues": []
   },
   {
     "width": 568,
     "height": 320,
     "view": "compare",
-    "buttons": 28,
+    "buttons": 29,
     "issues": []
   },
   {
     "width": 568,
     "height": 320,
     "view": "perspective",
-    "buttons": 27,
-    "issues": []
-  },
-  {
-    "width": 667,
-    "height": 375,
-    "view": "overview",
-    "buttons": 32,
-    "issues": []
-  },
-  {
-    "width": 667,
-    "height": 375,
-    "view": "compare",
     "buttons": 28,
     "issues": []
   },
   {
     "width": 667,
     "height": 375,
-    "view": "perspective",
-    "buttons": 27,
-    "issues": []
-  },
-  {
-    "width": 844,
-    "height": 390,
     "view": "overview",
-    "buttons": 32,
+    "buttons": 33,
     "issues": []
   },
   {
-    "width": 844,
-    "height": 390,
+    "width": 667,
+    "height": 375,
     "view": "compare",
+    "buttons": 29,
+    "issues": []
+  },
+  {
+    "width": 667,
+    "height": 375,
+    "view": "perspective",
     "buttons": 28,
     "issues": []
   },
   {
     "width": 844,
     "height": 390,
-    "view": "perspective",
-    "buttons": 27,
-    "issues": []
-  },
-  {
-    "width": 915,
-    "height": 412,
     "view": "overview",
-    "buttons": 32,
+    "buttons": 33,
     "issues": []
   },
   {
-    "width": 915,
-    "height": 412,
+    "width": 844,
+    "height": 390,
     "view": "compare",
+    "buttons": 29,
+    "issues": []
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "view": "perspective",
     "buttons": 28,
     "issues": []
   },
   {
     "width": 915,
     "height": 412,
+    "view": "overview",
+    "buttons": 33,
+    "issues": []
+  },
+  {
+    "width": 915,
+    "height": 412,
+    "view": "compare",
+    "buttons": 29,
+    "issues": []
+  },
+  {
+    "width": 915,
+    "height": 412,
     "view": "perspective",
-    "buttons": 27,
+    "buttons": 28,
     "issues": []
   },
   {
