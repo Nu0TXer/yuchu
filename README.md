@@ -35,7 +35,7 @@
 
 ## 离线浏览与创作
 
-- **[下载离线单页](https://github.com/Nu0TXer/yuchu/raw/refs/heads/main/dist/index.html)**　用浏览器打开下载的 `index.html` 即可游览，无需安装。
+- **[离线单页](https://github.com/Nu0TXer/yuchu/raw/refs/heads/main/dist/index.html)**　如果链接打开后显示源码，请将网页另存为 `index.html`。用浏览器打开保存的文件即可离线游览。
 - **[下载网页源码与模型](https://nu0txer.github.io/yuchu/#license)**　在「关于与许可」中获取 ZIP，按[单页构建说明](SOURCE.md)生成网页。
 - **[下载完整工程](https://github.com/Nu0TXer/yuchu/archive/refs/heads/main.zip)**　解压后用 Blender 打开 `yuhuai.blend`。建模、渲染和测试方法见[工程指南](BUILD.md)。
 
