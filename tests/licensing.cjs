@@ -70,7 +70,7 @@ async function inspect(browser, width, height, scratch, expectedHash) {
   try {
     await page.goto(pageURL)
     await page.waitForFunction(() => window.yh?.state().ready)
-    assert.equal(await page.title(), '聿初 · 汕头市聿怀初级中学')
+    assert.equal(await page.title(), '聿初｜汕头市聿怀初级中学三维校园漫游')
     const stamp = await page.isVisible('#stamp')
     assert(stamp, 'Missing about button')
     if (stamp) {

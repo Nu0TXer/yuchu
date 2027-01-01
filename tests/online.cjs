@@ -1,14 +1,53 @@
-// Optional last step after publishing. No account, cookies or external content.
-const {fs,path,root,assert,launch,save,dir}=require('./util.cjs')
+// Run with --local against src/serve.py before publishing, or anonymously on Pages.
+const {fs,path,root,assert,launch,save,dir,sharp}=require('./util.cjs')
 const {digest}=require('./model.cjs')
 const overview=require('../views.json')[0]
-const address='https://nu0txer.github.io/yuchu/'
+const canonical='https://nu0txer.github.io/yuchu/'
+const local=process.argv.includes('--local')
+const address=local?'http://127.0.0.1:8080/yuchu/':canonical
 const html=fs.readFileSync(path.join(root,'dist/index.html'))
 const report={url:address,htmlSha256:digest(html),bytes:html.length,errors:[],views:[]}
+
+async function preview(browser){
+  // Parse just the start of the verified HTTP response as a crawler would.
+  // The viewer and its embedded model must not be needed to discover the card.
+  const page=await browser.newPage({javaScriptEnabled:false,serviceWorkers:'block'})
+  try{
+    const head=html.subarray(0,8192).toString('utf8').split('<style>')[0]
+    await page.setContent(head+'</head><body></body></html>')
+    const meta=key=>page.locator('meta['+(key.startsWith('og:')?'property':'name')+'="'+key+'"]').getAttribute('content',{timeout:2000})
+    const title=await page.title(),description=await meta('description')
+    const file='yuchu-social-preview.jpg',image=canonical+file,alt=await meta('og:image:alt')
+    assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href',{timeout:2000}),canonical)
+    assert.equal(await meta('og:url'),canonical)
+    assert.equal(await meta('og:type'),'website')
+    assert.equal(await meta('og:locale'),'zh_CN')
+    assert.equal(await meta('twitter:card'),'summary_large_image')
+    assert(description.includes('聿初') && alt.includes('校园'))
+    for(const prefix of ['og','twitter']){
+      assert.equal(await meta(prefix+':title'),title)
+      assert.equal(await meta(prefix+':description'),description)
+      assert.equal(await meta(prefix+':image'),image)
+      assert.equal(await meta(prefix+':image:alt'),alt)
+    }
+    const result=await page.request.get(address+file,{maxRedirects:0,timeout:45000})
+    assert.equal(result.status(),200)
+    assert.equal(result.headers()['content-type'],await meta('og:image:type'))
+    const bytes=await result.body()
+    assert(bytes.equals(fs.readFileSync(path.join(root,'dist',file))))
+    const {width,height,format}=await sharp(bytes).metadata()
+    assert.deepEqual([width,height,format],[1280,640,'jpeg'])
+    assert.equal(await meta('og:image:width'),String(width))
+    assert.equal(await meta('og:image:height'),String(height))
+    report.preview={title,description,image,alt,width,height,bytes:bytes.length,sha256:digest(bytes)}
+    console.log('PASS static social preview',title,width,height,report.preview.sha256)
+  }finally{await page.close()}
+}
+
 async function test(){
   const browser=await launch()
   try{
-    const out=dir('inspection/online')
+    const out=dir(local?'work/online-local':'inspection/online')
     report.browser=browser.version()
     const tab=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce',serviceWorkers:'block'})
     tab.on('pageerror',e=>report.errors.push(e.message))
@@ -35,6 +74,7 @@ async function test(){
     assert.equal(report.received,html.length)
     console.log(report.status,report.received,report.receivedSha256)
     assert.equal(report.receivedSha256,report.htmlSha256,'Published page differs from dist')
+    await preview(browser)
     const checkModel=async()=>{
       assert.equal(report.embeddedSha256,digest(fs.readFileSync(path.join(root,'yuhuai.glb'))))
       await tab.waitForFunction(()=>window.yh?.state().ready)
@@ -59,7 +99,7 @@ async function test(){
     assert(initial.dragPan&&initial.district&&initial.loc===0)
     assert(initial.locked&&initial.o.projection==='perspective'&&initial.o.d>0)
     for(const k of ['x','y','z','w','h','d','a','e'])assert.equal(initial.o[k],overview[k])
-    assert.equal(await tab.title(),'聿初 · 汕头市聿怀初级中学')
+    assert.equal(await tab.title(),'聿初｜汕头市聿怀初级中学三维校园漫游')
     await shot('start.jpg')
     // Check what visitors receive, without relying on access to the private repo.
     await tab.goto(address+'#license')

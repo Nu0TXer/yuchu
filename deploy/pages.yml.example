@@ -26,7 +26,7 @@ jobs:
         run: |
           test -s dist/index.html
           test ! -L dist/index.html
-          test "$(find dist -mindepth 1 | wc -l)" -eq 1
+          test -s dist/yuchu-social-preview.jpg
           python3 src/package_release.py --check-site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4

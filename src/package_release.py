@@ -13,6 +13,8 @@ from zipfile import ZipFile, ZIP_STORED, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGE = ROOT / "dist/index.html"
+COVER = PAGE.with_name("yuchu-social-preview.jpg")
+SITE = "https://nu0txer.github.io/yuchu/"
 RELEASE = ROOT.parent / "交付" / "自由步行版"
 NOTICES = ("LICENSE", "LICENSES/CC-BY-NC-SA-4.0.txt", "LICENSING.md")
 
@@ -31,9 +33,22 @@ def record(name):
 
 
 class SiteParser(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.meta = {}
+        self.canonical = []
+
     def handle_starttag(self, tag, attrs):
+        fields = dict(attrs)
+        if tag == "meta":
+            name = fields.get("property") or fields.get("name")
+            if name:
+                check(name not in self.meta, "Duplicate metadata: " + name)
+                self.meta[name] = fields.get("content")
         for key, value in attrs:
-            if key == "href" and tag == "a":
+            if key == "href" and tag == "link" and fields.get("rel") == "canonical":
+                self.canonical.append(value)
+            elif key == "href" and tag == "a":
                 check(value.startswith("https://"), value)
             elif tag == "use" and key == "href":
                 # SVG fragment references stay inside the offline document.
@@ -43,12 +58,23 @@ class SiteParser(HTMLParser):
 
 
 def check_site():
-    check(list(PAGE.parent.iterdir()) == [PAGE], "dist may only contain index.html")
-    check(not PAGE.is_symlink() and not PAGE.parent.is_symlink(), "Unexpected link")
+    check(set(PAGE.parent.iterdir()) == {PAGE, COVER}, "Expected only index.html and the social preview")
+    check(all(p.is_file() and p.resolve() == p for p in (PAGE, COVER)), "Unexpected link")
+    check(COVER.read_bytes().startswith(b"\xff\xd8\xff") and COVER.stat().st_size < 1_000_000, "Invalid JPEG")
     text = PAGE.read_bytes().decode("utf8")
     parser = SiteParser()
     parser.feed(text)
     parser.close()
+    meta = parser.meta
+    check(parser.canonical == [SITE] and meta["og:url"] == SITE, "Wrong public URL")
+    check(meta["og:title"] == meta["twitter:title"] and f'<title>{meta["og:title"]}</title>' in text,
+          "Share title differs from page title")
+    check(meta["description"] and meta["description"] == meta["og:description"] == meta["twitter:description"],
+          "Inconsistent descriptions")
+    check(meta["og:image"] == meta["twitter:image"] == SITE + COVER.name, "Wrong cover URL")
+    check(meta["og:image:alt"] and meta["og:image:alt"] == meta["twitter:image:alt"], "Missing cover caption")
+    check((meta["og:image:type"], meta["og:image:width"], meta["og:image:height"]) == ("image/jpeg", "1280", "640")
+          and meta["twitter:card"] == "summary_large_image", "Wrong preview format")
     check(text.count('id="routeGlyph"') == 1, "Missing or duplicate route icon")
     payload = re.findall(r'<script id="data" type="text/plain">([A-Za-z0-9+/=]+)</script>', text)
     check(len(payload) == 1, "Missing or duplicated model")
@@ -76,7 +102,7 @@ def check_site():
             data = model if name == "yuhuai.glb" else (ROOT/name).read_text(encoding="utf8").encode("utf8")
             check(web.read(name) == data, "Stale web source: " + name)
     check('id="sourceZip"' in text and 'id="stamp"' in text, "Missing source download")
-    check("<title>聿初 · 汕头市聿怀初级中学</title>" in text, "Wrong title")
+    check("<title>聿初｜汕头市聿怀初级中学三维校园漫游</title>" in text, "Wrong title")
     check(digest(PAGE) == record("inspection/browser/report.json")["htmlSha256"], "Retest the site")
     print("Verified dist/index.html", PAGE.stat().st_size, digest(PAGE))
 
@@ -88,6 +114,7 @@ def project_files():
            "步行远景复核.md inspection/outskirts/walk.blend "
            "pnpm-lock.yaml views.json yuhuai.glb yuhuai.blend dist/index.html")
     files = {name: ROOT / name for name in (*top.split(), *NOTICES)}
+    files[COVER.relative_to(ROOT).as_posix()] = COVER
     # Explicit directories, with local QA images and code kept out of dist.
     rules = {
         "src": {".html", ".py", ".js"},
@@ -266,7 +293,7 @@ def main():
     check(digest(stand) == digest(PAGE), "Offline file mismatch")
     outputs = [
         stand,
-        archive("yuhuai-pages.zip", {"index.html": PAGE}),
+        archive("yuhuai-pages.zip", {PAGE.name: PAGE, COVER.name: COVER}),
         archive("聿初_高清图集.zip", {k: f for k, f in files.items()
                                    if k in NOTICES or k.startswith(("previews/", "renders/"))}),
         archive("聿初_完整工程.zip", {"Yuhuai/" + k: f for k, f in files.items()}),

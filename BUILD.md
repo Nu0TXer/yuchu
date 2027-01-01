@@ -166,7 +166,7 @@ python src/package_release.py
 | 文件 | 内容 |
 | --- | --- |
 | `聿初_2019校园_离线版.html` | 与 `dist/index.html` 逐字节一致 |
-| `yuhuai-pages.zip` | 根目录只有 `index.html` |
+| `yuhuai-pages.zip` | 根目录含 `index.html` 和分享封面 `yuchu-social-preview.jpg` |
 | `聿初_高清图集.zip` | `renders`、`previews` 和授权文件，解压后打开 `renders/index.html` |
 | `聿初_完整工程.zip` | 一层 `Yuhuai`，含源代码、模型、图集、历次对照、剖面、来源笔记、检查记录、工作流与发布目录 |
 | `SHA256SUMS.txt` | 上述四个文件的 SHA-256 |
@@ -177,14 +177,20 @@ python src/package_release.py
 python src/serve.py --port 8080
 ```
 
-浏览器打开 [http://127.0.0.1:8080/yuchu/](http://127.0.0.1:8080/yuchu/)。本机也保留旧预览路径 `/yuhuai/`，便于复核原验收记录。两条路径都只提供同一份网页。
+浏览器打开 [http://127.0.0.1:8080/yuchu/](http://127.0.0.1:8080/yuchu/)。本机也保留旧预览路径 `/yuhuai/`，两条路径都提供同一份网页。在另一终端运行 `node tests/online.cjs --local` 可预检分享卡片、封面响应、漫游与链接重载。预检结果保存在 `work/online-local/`。
+
+### 分享视角
+
+网页标题、简介、Open Graph 和 Twitter 卡片信息在 [网页模板](src/template.html) 的 `<head>` 中。首页、沿街和步行链接共用[校园全景封面](dist/yuchu-social-preview.jpg)。链接中的 `#yh/…` 由浏览器读取，用于恢复取景和光线。漫游无需加载封面，离线使用只需保存 HTML。
+
+自行部署到其他地址时，请同步更换模板中的规范网址和分享图片的 HTTPS 绝对地址，再运行 `python src/build.py`。单页源码包可重建 HTML，发布分享封面时还需从完整工程取得 JPEG。
 
 ### 正式网站与完整工程
 
 [网站](https://nu0txer.github.io/yuchu/)面向所有访客，无需登录。网页包含脚本、完整 GLB 与许可信息。访客可在「关于与许可」中下载网页源码。需要 Blender 文件和建模脚本时，请从 [GitHub 仓库](https://github.com/Nu0TXer/yuchu)下载完整工程。
 
 - `main` 保存完整工程，推送到这里不会更新网站。
-- `gh-pages` 是独立发布分支，GitHub Pages 从根目录发布。只包含与 `dist/index.html` 字节一致的 `index.html` 和空标记 `.nojekyll`。网站启用了 HTTPS。
-- 更新网站时先从 `main` 构建并完成验证，再单独更新发布分支中的 `index.html`。请勿将整个主分支合入发布分支。[备用模板](deploy/pages.yml.example)没有启用。
+- `gh-pages` 是独立发布分支，GitHub Pages 从根目录发布。根目录只放 `dist/` 中的网页和封面，以及空标记 `.nojekyll`。网站启用了 HTTPS。
+- 更新网站时先从 `main` 构建并完成验证，再把网页和封面一起同步到发布分支。请勿将整个主分支合入发布分支。[备用模板](deploy/pages.yml.example)没有启用。
 
 发布后可选运行 `node tests/online.cjs`。该步骤会匿名访问正式站点，要求站点与本地单文件相同。查看[公网验收记录](inspection/online/report.json)，或直接打开实测视角，试试[从操场开始拖动](https://nu0txer.github.io/yuchu/#yh/0,1,13.14999,1.721,-38.78,-0.69,1.3548,76.86,109.62,0,0,0,0)和[在春江大厦旁沿街看](https://nu0txer.github.io/yuchu/#yh/j,400,1,0.7,0.012,25)。

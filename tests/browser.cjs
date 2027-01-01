@@ -77,7 +77,7 @@ async function open(p,url) {
   const ms=Date.now()-start
   assert.equal(await p.locator('.mark h1').textContent(),'聿初')
   assert.equal(await p.locator('.mark svg').count(),0)
-  assert.equal(await p.title(),'聿初 · 汕头市聿怀初级中学')
+  assert.equal(await p.title(),'聿初｜汕头市聿怀初级中学三维校园漫游')
   assert.equal(await p.locator('#locs button').count(),views.length)
   assert.equal(await p.locator('dialog[open]').count(),0)
   return {ms,s}
@@ -370,6 +370,9 @@ async function online(browser){
   await p.reload()
   await ready(p)
   assert.equal(await code(p),high)
+  await p.click('#share')
+  log.subpathShare=await p.evaluate(()=>window.capturedShare||document.querySelector('#linkbox')?.value)
+  assert.equal(log.subpathShare,report.origin+'/yuchu/'+high)
   await shot(p,log,'crossroads')
   log.oblique=await code(p)
   await p.close()

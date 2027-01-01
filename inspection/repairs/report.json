@@ -1,14 +1,14 @@
 {
-  "htmlSha256": "b35c93086e76e0711a10200600c7c2cc893001dc78450023765895744694654c",
+  "htmlSha256": "6f6cd75077fe65cc98c86a8cb8bb042646488ce3603d3fdec99f0e82ac3287b9",
   "glb": "531d69a56d706e9df921a23ccf7b9ddbff4861c90093f861538415742709d614",
   "shots": [
     {
       "file": "pause.jpg",
-      "sha256": "5239aa42a759ada6af60d07453b4ce6514b4e6c179fb9ffbf947c86feddca9ab"
+      "sha256": "3e46954a1eb67a731ced93d11c23faa4ca4a73dc6db534ee89bd29531172bf12"
     },
     {
       "file": "return.jpg",
-      "sha256": "ee8a2c9b39911a403780cba7b822e5bef7e9af38c5b819a0ff94ed122c5937a3"
+      "sha256": "37765ac3bbcde071ac6981925cd3c35cfb407fa827bf9e698254284ed91cb592"
     },
     {
       "file": "post.jpg",
@@ -20,16 +20,16 @@
     },
     {
       "file": "overview.jpg",
-      "sha256": "b20317ef7ac02eabcc20003e70a96c007f4202eceb69909fa342f727d195e41a"
+      "sha256": "b70471ea0074b01fc4be45f6e758e9fd29707c3ee9982b6063ff5eb37f15b916"
     }
   ],
   "errors": [],
   "passed": true,
   "tour": {
-    "paused": 7362.300000095367,
-    "returned": 7362.300000095367,
-    "running": 7765.300000190735,
-    "secondReturn": 7765.300000190735
+    "paused": 7393.299999999999,
+    "returned": 7393.299999999999,
+    "running": 7817.600000190734,
+    "secondReturn": 7817.600000190734
   },
   "edge": "#yh/f,-28.6,-92,1,0,0.15"
 }

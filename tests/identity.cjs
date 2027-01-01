@@ -94,7 +94,7 @@ function walk(folder=''){
 walk()
 for(const name of ['src/template.html','dist/index.html']){
   const html=read(name)
-  check(html.includes('<title>'+brand+' · '+school+'</title>'),name+' 标题不符')
+  check(html.includes('<title>'+brand+'｜'+school+'三维校园漫游</title>'),name+' 标题不符')
   check(html.includes('<h1>'+brand+'</h1>')&&html.includes('<p>'+school+'</p>'),name+' 校名或副标题不符')
 }
 for(const name of ['src/control.js','dist/index.html']){
