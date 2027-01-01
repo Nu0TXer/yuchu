@@ -179,9 +179,9 @@ python src/serve.py --port 8080
 
 浏览器打开 [http://127.0.0.1:8080/yuchu/](http://127.0.0.1:8080/yuchu/)。本机也保留旧预览路径 `/yuhuai/`，便于复核原验收记录。两条路径都只提供同一份网页。
 
-### 正式网站与私有工程
+### 正式网站与完整工程
 
-[网站](https://nu0txer.github.io/yuchu/)面向所有访客，无需登录。网页包含脚本、完整 GLB 与许可信息。访客可在「关于与许可」中下载网页源码。完整工程保留在私有仓库。
+[网站](https://nu0txer.github.io/yuchu/)面向所有访客，无需登录。网页包含脚本、完整 GLB 与许可信息。访客可在「关于与许可」中下载网页源码。需要 Blender 文件和建模脚本时，请从 [GitHub 仓库](https://github.com/Nu0TXer/yuchu)下载完整工程。
 
 - `main` 保存完整工程，推送到这里不会更新网站。
 - `gh-pages` 是独立发布分支，GitHub Pages 从根目录发布。只包含与 `dist/index.html` 字节一致的 `index.html` 和空标记 `.nojekyll`。网站启用了 HTTPS。
